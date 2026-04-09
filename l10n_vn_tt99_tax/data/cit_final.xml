@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cit_final_report" model="account.report">
+        <field name="name">Quyet toan thue TNDN</field>
+        <field name="name@vi_VN">Quyet toan thue TNDN</field>
+        <field name="root_report_id" ref="account_reports.generic_tax_report"/>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+</odoo>

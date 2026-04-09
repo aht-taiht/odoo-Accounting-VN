@@ -1,0 +1,21 @@
+{
+    'name': 'Vietnam - Thong tu 99 Ledgers',
+    'version': '19.0.1.0.0',
+    'category': 'Accounting/Localizations',
+    'description': 'Accounting ledgers for Thong tu 99/2025/TT-BTC: S03a General Journal, S02c Cash Book, S07 Sales, S08 Purchase, S10 Receivable, S21 Payable, S31 Bank',
+    'depends': ['account_reports', 'l10n_vn_tt99_core'],
+    'data': [
+        'data/ledgers_report.xml',
+        'data/ledgers_actions.xml',
+        'report/s03a_general_journal.xml',
+        'report/s02c_cash_book.xml',
+        'report/s07_sales_book.xml',
+        'report/s08_purchase_book.xml',
+        'report/s10_receivable.xml',
+        'report/s21_payable.xml',
+        'report/s31_bank.xml',
+        'views/ledger_views.xml',
+        'security/ir.model.access.csv',
+    ],
+    'license': 'LGPL-3',
+}

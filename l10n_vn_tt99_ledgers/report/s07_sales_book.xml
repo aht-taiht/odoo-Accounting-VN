@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- S07 - Sales Book Report Template -->
+    <template id="s07_sales_book_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">SALES BOOK</h2>
+                        <p class="text-center">S07 - So ban hang</p>
+                        <p class="text-center">(Ban tieng Anh)</p>
+                        <p><strong>From:</strong> <span t-esc="date_from"/></p>
+                        <p><strong>To:</strong> <span t-esc="date_to"/></p>
+                        <table class="table table-bordered table-sm">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Date</th>
+                                    <th>Invoice No</th>
+                                    <th>Partner</th>
+                                    <th class="text-end">Subtotal</th>
+                                    <th class="text-end">VAT</th>
+                                    <th class="text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.get('lines', [])" t-as="line">
+                                    <tr>
+                                        <td t-esc="line_index + 1"/>
+                                        <td t-esc="line.get('date', '')"/>
+                                        <td t-esc="line.get('invoice_number', '')"/>
+                                        <td t-esc="line.get('partner_name', '')"/>
+                                        <td class="text-end" t-esc="line.get('subtotal', 0)" t-options='{"widget": "monetary", "display_currency": doc.company_id.currency_id}'/>
+                                        <td class="text-end" t-esc="line.get('tax_amount', 0)" t-options='{"widget": "monetary", "display_currency": doc.company_id.currency_id}'/>
+                                        <td class="text-end" t-esc="line.get('total', 0)" t-options='{"widget": "monetary", "display_currency": doc.company_id.currency_id}'/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot>
+                                <tr class="fw-bold">
+                                    <td colspan="4" class="text-end">Total</td>
+                                    <td class="text-end" t-esc="doc.get('total_subtotal', 0)" t-options='{"widget": "monetary", "display_currency": doc.company_id.currency_id}'/>
+                                    <td class="text-end" t-esc="doc.get('total_tax', 0)" t-options='{"widget": "monetary", "display_currency": doc.company_id.currency_id}'/>
+                                    <td class="text-end" t-esc="doc.get('total_amount', 0)" t-options='{"widget": "monetary", "display_currency": doc.company_id.currency_id}'/>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_s07_sales_book" model="ir.actions.report">
+        <field name="name">Sales Book (S07)</field>
+        <field name="model">account.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_vn_tt99_ledgers.s07_sales_book_template</field>
+        <field name="report_file">l10n_vn_tt99_ledgers.s07_sales_book_template</field>
+    </record>
+</odoo>

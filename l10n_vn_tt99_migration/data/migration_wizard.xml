@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_tt99_migration_wizard" model="ir.actions.act_window">
+        <field name="name">Chuyen doi so du TT99</field>
+        <field name="res_model">l10n_vn_tt99.migration.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

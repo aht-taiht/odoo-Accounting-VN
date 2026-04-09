@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="balance_sheet_b01dn" model="account.report">
+        <field name="name">Bao cao tinh hinh tai chinh</field>
+        <field name="name@vi_VN">Bao cao tinh hinh tai chinh (B 01-DN)</field>
+        <field name="root_report_id" ref="account_reports.balance_sheet"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="default_opening_date_filter">month</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_balance_sheet_handler"/>
+        <field name="column_ids">
+            <record id="b01dn_code_col" model="account.report.column">
+                <field name="name">Ma</field>
+                <field name="name@vi_VN">Ma</field>
+                <field name="expression_label">code</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="b01dn_thuyetminh_col" model="account.report.column">
+                <field name="name">Thuyet minh</field>
+                <field name="name@vi_VN">Thuyet minh</field>
+                <field name="expression_label">notes</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="b01dn_current_col" model="account.report.column">
+                <field name="name">So cuoi nam</field>
+                <field name="name@vi_VN">So cuoi nam</field>
+                <field name="expression_label">current</field>
+            </record>
+            <record id="b01dn_previous_col" model="account.report.column">
+                <field name="name">So dau nam</field>
+                <field name="name@vi_VN">So dau nam</field>
+                <field name="expression_label">previous</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <!-- Section A: TAI SAN NGAN HAN -->
+            <record id="b01dn_line_A" model="account.report.line">
+                <field name="name">A. TAI SAN NGAN HAN</field>
+                <field name="name@vi_VN">A. TAI SAN NGAN HAN</field>
+                <field name="code">A</field>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="aggregation_formula">A_I + A_II + A_III + A_IV + A_V + A_VI</field>
+                <field name="children_ids">
+                    <!-- A.I Tien va cac khoan tuong duong tien -->
+                    <record id="b01dn_line_A_I" model="account.report.line">
+                        <field name="name">I. Tien va cac khoan tuong duong tien</field>
+                        <field name="name@vi_VN">I. Tien va cac khoan tuong duong tien</field>
+                        <field name="code">A-I</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">110 + 111 + 112</field>
+                        <field name="children_ids">
+                            <record id="b01dn_line_110" model="account.report.line">
+                                <field name="name">1. Tien</field>
+                                <field name="name@vi_VN">1. Tien</field>
+                                <field name="code">110</field>
+                                <field name="hierarchy_level" eval="2"/>
+                                <field name="aggregation_formula">111 + 112</field>
+                            </record>
+                            <record id="b01dn_line_111" model="account.report.line">
+                                <field name="name">Tien mat</field>
+                                <field name="name@vi_VN">Tien mat</field>
+                                <field name="code">111</field>
+                                <field name="hierarchy_level" eval="3"/>
+                                <field name="aggregation_formula">1111_balance + 1112_balance + 1113_balance</field>
+                            </record>
+                            <record id="b01dn_line_112" model="account.report.line">
+                                <field name="name">Cac khoan tuong duong tien</field>
+                                <field name="name@vi_VN">Cac khoan tuong duong tien</field>
+                                <field name="code">112</field>
+                                <field name="hierarchy_level" eval="3"/>
+                                <field name="aggregation_formula">1121_balance + 1122_balance + 1123_balance - 1129_balance</field>
+                            </record>
+                        </field>
+                    </record>
+                    <!-- A.II Dau tu tai chinh ngan han -->
+                    <record id="b01dn_line_A_II" model="account.report.line">
+                        <field name="name">II. Dau tu tai chinh ngan han</field>
+                        <field name="name@vi_VN">II. Dau tu tai chinh ngan han</field>
+                        <field name="code">A-II</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">121 - 129</field>
+                        <field name="children_ids">
+                            <record id="b01dn_line_121" model="account.report.line">
+                                <field name="name">Chung khoan kinh doanh</field>
+                                <field name="name@vi_VN">Chung khoan kinh doanh</field>
+                                <field name="code">121</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_129" model="account.report.line">
+                                <field name="name">Du phong giam gia dau tu tai chinh ngan han</field>
+                                <field name="name@vi_VN">Du phong giam gia dau tu tai chinh ngan han</field>
+                                <field name="code">129</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                        </field>
+                    </record>
+                    <!-- A.III Cac khoan phai thu ngan han -->
+                    <record id="b01dn_line_A_III" model="account.report.line">
+                        <field name="name">III. Cac khoan phai thu ngan han</field>
+                        <field name="name@vi_VN">III. Cac khoan phai thu ngan han</field>
+                        <field name="code">A-III</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">131n + 133n + 134n + 135n + 136n + 137n + 138n - 139</field>
+                        <field name="children_ids">
+                            <record id="b01dn_line_131" model="account.report.line">
+                                <field name="name">Phai thu ngan han cua khach hang</field>
+                                <field name="name@vi_VN">1. Phai thu ngan han cua khach hang</field>
+                                <field name="code">131</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_133" model="account.report.line">
+                                <field name="name">Thue GTGT duoc khau tru</field>
+                                <field name="name@vi_VN">2. Thue GTGT duoc khau tru</field>
+                                <field name="code">133</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_134" model="account.report.line">
+                                <field name="name">Phai thu noi bo ngan han</field>
+                                <field name="name@vi_VN">3. Phai thu noi bo ngan han</field>
+                                <field name="code">134</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_135" model="account.report.line">
+                                <field name="name">Phai thu theo tien do ke hoach hop dong xay dung</field>
+                                <field name="name@vi_VN">4. Phai thu theo tien do ke hoach hop dong xay dung</field>
+                                <field name="code">135</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_136" model="account.report.line">
+                                <field name="name">Phai thu ve cho tai san, san pham, hang hoa da giao</field>
+                                <field name="name@vi_VN">5. Phai thu ve cho tai san, SP, HH da giao chua nhan tien</field>
+                                <field name="code">136</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_137" model="account.report.line">
+                                <field name="name">Du phong phai thu ngan han khoi doi</field>
+                                <field name="name@vi_VN">6. Du phong phai thu ngan han khoi doi</field>
+                                <field name="code">137</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_138" model="account.report.line">
+                                <field name="name">Tai san co thieu, du cho ngan han</field>
+                                <field name="name@vi_VN">7. Tai san co thieu, du cho ngan han</field>
+                                <field name="code">138</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_139" model="account.report.line">
+                                <field name="name">Du phong phai thu ngan han khoi doi</field>
+                                <field name="name@vi_VN">Du phong phai thu ngan han khoi doi</field>
+                                <field name="code">139</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                        </field>
+                    </record>
+                    <!-- A.IV Hang ton kho -->
+                    <record id="b01dn_line_A_IV" model="account.report.line">
+                        <field name="name">IV. Hang ton kho</field>
+                        <field name="name@vi_VN">IV. Hang ton kho</field>
+                        <field name="code">A-IV</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">151 + 152 + 153 + 154 + 155 + 156 + 157 + 158 - 159</field>
+                        <field name="children_ids">
+                            <record id="b01dn_line_151" model="account.report.line">
+                                <field name="name">Hang mua dang di duong</field>
+                                <field name="name@vi_VN">1. Hang mua dang di duong</field>
+                                <field name="code">151</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_152" model="account.report.line">
+                                <field name="name">Nguyen lieu, vat lieu ton kho</field>
+                                <field name="name@vi_VN">2. Nguyen lieu, vat lieu ton kho</field>
+                                <field name="code">152</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_153" model="account.report.line">
+                                <field name="name">Cong cu, dung cu ton kho</field>
+                                <field name="name@vi_VN">3. Cong cu, dung cu ton kho</field>
+                                <field name="code">153</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_154" model="account.report.line">
+                                <field name="name">Chi phi san xuat kinh doanh do dang</field>
+                                <field name="name@vi_VN">4. Chi phi san xuat kinh doanh do dang</field>
+                                <field name="code">154</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_155" model="account.report.line">
+                                <field name="name">Chi phi san xuat chung do dang</field>
+                                <field name="name@vi_VN">5. Chi phi san xuat chung do dang</field>
+                                <field name="code">155</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_156" model="account.report.line">
+                                <field name="name">San pham, hang hoa ton kho</field>
+                                <field name="name@vi_VN">6. San pham, hang hoa ton kho</field>
+                                <field name="code">156</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_157" model="account.report.line">
+                                <field name="name">Bat dong san san sang ban</field>
+                                <field name="name@vi_VN">7. Bat dong san san sang ban</field>
+                                <field name="code">157</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_158" model="account.report.line">
+                                <field name="name">Hang hoa di ki gui ban</field>
+                                <field name="name@vi_VN">8. Hang hoa di ki gui ban</field>
+                                <field name="code">158</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                            <record id="b01dn_line_159" model="account.report.line">
+                                <field name="name">Du phong giam gia hang ton kho</field>
+                                <field name="name@vi_VN">Du phong giam gia hang ton kho</field>
+                                <field name="code">159</field>
+                                <field name="hierarchy_level" eval="2"/>
+                            </record>
+                        </field>
+                    </record>
+                    <!-- A.V Tai san sinh hoc ngan han -->
+                    <record id="b01dn_line_A_V" model="account.report.line">
+                        <field name="name">V. Tai san sinh hoc ngan han</field>
+                        <field name="name@vi_VN">V. Tai san sinh hoc ngan han</field>
+                        <field name="code">A-V</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">161 - 169</field>
+                    </record>
+                    <!-- A.VI Tai san ngan han khac -->
+                    <record id="b01dn_line_A_VI" model="account.report.line">
+                        <field name="name">VI. Tai san ngan han khac</field>
+                        <field name="name@vi_VN">VI. Tai san ngan han khac</field>
+                        <field name="code">A-VI</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">141 + 144 + 145 - 149</field>
+                    </record>
+                </field>
+            </record>
+            <!-- Section B: TAI SAN DAI HAN -->
+            <record id="b01dn_line_B" model="account.report.line">
+                <field name="name">B. TAI SAN DAI HAN</field>
+                <field name="name@vi_VN">B. TAI SAN DAI HAN</field>
+                <field name="code">B</field>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="aggregation_formula">B_I + B_II + B_III + B_IV + B_V</field>
+                <field name="children_ids">
+                    <!-- B.I Tai san co dinh -->
+                    <record id="b01dn_line_B_I" model="account.report.line">
+                        <field name="name">I. Tai san co dinh</field>
+                        <field name="name@vi_VN">I. Tai san co dinh</field>
+                        <field name="code">B-I</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">211a + 212a + 213a + 214a + 215a + 217a</field>
+                    </record>
+                    <!-- B.II Bat dong san dau tu -->
+                    <record id="b01dn_line_B_II" model="account.report.line">
+                        <field name="name">II. Bat dong san dau tu</field>
+                        <field name="name@vi_VN">II. Bat dong san dau tu</field>
+                        <field name="code">B-II</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">213a + 214a - 219</field>
+                    </record>
+                    <!-- B.III Dau tu tai chinh dai han -->
+                    <record id="b01dn_line_B_III" model="account.report.line">
+                        <field name="name">III. Dau tu tai chinh dai han</field>
+                        <field name="name@vi_VN">III. Dau tu tai chinh dai han</field>
+                        <field name="code">B-III</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">221 + 222 + 223 + 224 + 225 + 226 + 227 + 228 - 229</field>
+                    </record>
+                    <!-- B.IV Tai san sinh hoc dai han -->
+                    <record id="b01dn_line_B_IV" model="account.report.line">
+                        <field name="name">IV. Tai san sinh hoc dai han</field>
+                        <field name="name@vi_VN">IV. Tai san sinh hoc dai han</field>
+                        <field name="code">B-IV</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">261 - 269</field>
+                    </record>
+                    <!-- B.V Tai san dai han khac -->
+                    <record id="b01dn_line_B_V" model="account.report.line">
+                        <field name="name">V. Tai san dai han khac</field>
+                        <field name="name@vi_VN">V. Tai san dai han khac</field>
+                        <field name="code">B-V</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">241 - 249 + 268 + 242</field>
+                    </record>
+                </field>
+            </record>
+            <!-- Section C: NO PHAI TRA -->
+            <record id="b01dn_line_C" model="account.report.line">
+                <field name="name">C. NO PHAI TRA</field>
+                <field name="name@vi_VN">C. NO PHAI TRA</field>
+                <field name="code">C</field>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="aggregation_formula">C_I + C_II</field>
+                <field name="children_ids">
+                    <!-- C.I No ngan han -->
+                    <record id="b01dn_line_C_I" model="account.report.line">
+                        <field name="name">I. No ngan han</field>
+                        <field name="name@vi_VN">I. No ngan han</field>
+                        <field name="code">C-I</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">311 + 312 + 315 + 321n + 322n + 323n + 324n + 326n + 327n + 328n + 331n + 333n + 334n + 335n + 336n + 337n + 338n + 339 + 341n + 342n + 343n + 347n + 348n + 349n</field>
+                    </record>
+                    <!-- C.II No dai han -->
+                    <record id="b01dn_line_C_II" model="account.report.line">
+                        <field name="name">II. No dai han</field>
+                        <field name="name@vi_VN">II. No dai han</field>
+                        <field name="code">C-II</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">341d + 342d + 343d + 347d + 348d + 349d + 331d + 333d + 334d + 335d + 336d + 337d + 338d + 321d + 322d + 323d + 324d + 326d + 327d + 328d</field>
+                    </record>
+                </field>
+            </record>
+            <!-- Section D: VON CHU SO HUU -->
+            <record id="b01dn_line_D" model="account.report.line">
+                <field name="name">D. VON CHU SO HUU</field>
+                <field name="name@vi_VN">D. VON CHU SO HUU</field>
+                <field name="code">D</field>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="aggregation_formula">D_I + D_II + D_III + D_IV + D_V</field>
+                <field name="children_ids">
+                    <!-- D.I Von dau tu cua chu so huu -->
+                    <record id="b01dn_line_D_I" model="account.report.line">
+                        <field name="name">I. Von dau tu cua chu so huu</field>
+                        <field name="name@vi_VN">I. Von dau tu cua chu so huu</field>
+                        <field name="code">D-I</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">411</field>
+                    </record>
+                    <!-- D.II Quy -->
+                    <record id="b01dn_line_D_II" model="account.report.line">
+                        <field name="name">II. Quy</field>
+                        <field name="name@vi_VN">II. Quy</field>
+                        <field name="code">D-II</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">412 + 413 + 414</field>
+                    </record>
+                    <!-- D.III Loi nhuan chua phan phoi -->
+                    <record id="b01dn_line_D_III" model="account.report.line">
+                        <field name="name">III. Loi nhuan chua phan phoi</field>
+                        <field name="name@vi_VN">III. Loi nhuan chua phan phoi</field>
+                        <field name="code">D-III</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">421</field>
+                    </record>
+                    <!-- D.IV Chênh lech ty gia hoi doai -->
+                    <record id="b01dn_line_D_IV" model="account.report.line">
+                        <field name="name">IV. Chenh lech ty gia hoi doai</field>
+                        <field name="name@vi_VN">IV. Chenh lech ty gia hoi doai</field>
+                        <field name="code">D-IV</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">415</field>
+                    </record>
+                    <!-- D.V Von chu so huu khac -->
+                    <record id="b01dn_line_D_V" model="account.report.line">
+                        <field name="name">V. Von chu so huu khac</field>
+                        <field name="name@vi_VN">V. Von chu so huu khac</field>
+                        <field name="code">D-V</field>
+                        <field name="hierarchy_level" eval="1"/>
+                        <field name="aggregation_formula">416 + 417 + 418 + 419</field>
+                    </record>
+                </field>
+            </record>
+        </field>
+    </record>
+</odoo>

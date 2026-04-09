@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cash_flow_b03dn" model="account.report">
+        <field name="name">Bao cao luu chuyen tien te</field>
+        <field name="name@vi_VN">Bao cao luu chuyen tien te (B 03-DN)</field>
+        <field name="root_report_id" ref="account_reports.cash_flow_report"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="default_opening_date_filter">month</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_cash_flow_handler"/>
+        <field name="column_ids">
+            <record id="b03dn_code_col" model="account.report.column">
+                <field name="name">Ma</field>
+                <field name="name@vi_VN">Ma</field>
+                <field name="expression_label">code</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="b03dn_thuyetminh_col" model="account.report.column">
+                <field name="name">Thuyet minh</field>
+                <field name="name@vi_VN">Thuyet minh</field>
+                <field name="expression_label">notes</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="b03dn_current_col" model="account.report.column">
+                <field name="name">Nam nay</field>
+                <field name="name@vi_VN">Nam nay</field>
+                <field name="expression_label">current</field>
+            </record>
+            <record id="b03dn_previous_col" model="account.report.column">
+                <field name="name">Nam truoc</field>
+                <field name="name@vi_VN">Nam truoc</field>
+                <field name="expression_label">previous</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <!-- I. LUU CHUYEN TIEN TU HOAT DONG KINH DOANH -->
+            <record id="b03dn_line_I" model="account.report.line">
+                <field name="name">I. Luu chuyen tien tu hoat dong kinh doanh</field>
+                <field name="name@vi_VN">I. Luu chuyen tien tu hoat dong kinh doanh</field>
+                <field name="code">I</field>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="children_ids">
+                    <record id="b03dn_line_I_1" model="account.report.line">
+                        <field name="name">1. LN tr truoc thue va cac khoan DK</field>
+                        <field name="name@vi_VN">1. Loi nhuan tr truoc thue va cac khoan dieu chinh</field>
+                        <field name="code">I-01</field>
+                        <field name="hierarchy_level" eval="1"/>
+                    </record>
+                </field>
+            </record>
+            <!-- II. LUU CHUYEN TIEN TU HOAT DONG DAU TU -->
+            <record id="b03dn_line_II" model="account.report.line">
+                <field name="name">II. Luu chuyen tien tu hoat dong dau tu</field>
+                <field name="name@vi_VN">II. Luu chuyen tien tu hoat dong dau tu</field>
+                <field name="code">II</field>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="children_ids">
+                    <record id="b03dn_line_II_1" model="account.report.line">
+                        <field name="name">1. Tien chi de mua SXC TSCD</field>
+                        <field name="name@vi_VN">1. Tien chi de mua san xuat, xay dung TSCD</field>
+                        <field name="code">II-01</field>
+                        <field name="hierarchy_level" eval="1"/>
+                    </record>
+                </field>
+            </record>
+            <!-- III. LUU CHUYEN TIEN TU HOAT DONG TAI CHINH -->
+            <record id="b03dn_line_III" model="account.report.line">
+                <field name="name">III. Luu chuyen tien tu hoat dong tai chinh</field>
+                <field name="name@vi_VN">III. Luu chuyen tien tu hoat dong tai chinh</field>
+                <field name="code">III</field>
+                <field name="hierarchy_level" eval="0"/>
+                <field name="children_ids">
+                    <record id="b03dn_line_III_1" model="account.report.line">
+                        <field name="name">1. Tien thu tu phat hanh co phieu</field>
+                        <field name="name@vi_VN">1. Tien thu tu phat hanh co phieu hoac gop von cua chu so huu</field>
+                        <field name="code">III-01</field>
+                        <field name="hierarchy_level" eval="1"/>
+                    </record>
+                </field>
+            </record>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- S03a - General Journal (So chi ke toan tong hop) -->
+    <record id="s03a_general_journal" model="account.report">
+        <field name="name">General Journal</field>
+        <field name="name@vi_VN">So tong hop</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="default_opening_date_filter">month</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s03a_general_journal_handler"/>
+        <field name="column_ids">
+            <record id="s03a_date_col" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="name@vi_VN">Ngay</field>
+                <field name="expression_label">date</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="s03a_voucher_col" model="account.report.column">
+                <field name="name">Voucher</field>
+                <field name="name@vi_VN">Chung tu</field>
+                <field name="expression_label">voucher</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s03a_debit_col" model="account.report.column">
+                <field name="name">Debit</field>
+                <field name="name@vi_VN">No</field>
+                <field name="expression_label">debit</field>
+            </record>
+            <record id="s03a_credit_col" model="account.report.column">
+                <field name="name">Credit</field>
+                <field name="name@vi_VN">Co</field>
+                <field name="expression_label">credit</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="s03a_line_header" model="account.report.line">
+                <field name="name">General Journal Lines</field>
+                <field name="name@vi_VN">Chi tiet so tong hop</field>
+                <field name="code">S03A</field>
+            </record>
+        </field>
+    </record>
+
+    <!-- S02c - Cash Book (So tien mat) -->
+    <record id="s02c_cash_book" model="account.report">
+        <field name="name">Cash Book</field>
+        <field name="name@vi_VN">So tien mat</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="default_opening_date_filter">month</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s02c_cash_book_handler"/>
+        <field name="column_ids">
+            <record id="s02c_date_col" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="name@vi_VN">Ngay</field>
+                <field name="expression_label">date</field>
+            </record>
+            <record id="s02c_voucher_col" model="account.report.column">
+                <field name="name">Voucher</field>
+                <field name="name@vi_VN">Chung tu</field>
+                <field name="expression_label">voucher</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s02c_debit_col" model="account.report.column">
+                <field name="name">Debit</field>
+                <field name="name@vi_VN">No</field>
+                <field name="expression_label">debit</field>
+            </record>
+            <record id="s02c_credit_col" model="account.report.column">
+                <field name="name">Credit</field>
+                <field name="name@vi_VN">Co</field>
+                <field name="expression_label">credit</field>
+            </record>
+            <record id="s02c_balance_col" model="account.report.column">
+                <field name="name">Balance</field>
+                <field name="name@vi_VN">So du</field>
+                <field name="expression_label">balance</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="s02c_line_header" model="account.report.line">
+                <field name="name">Cash Book Lines</field>
+                <field name="name@vi_VN">Chi tiet so tien mat</field>
+                <field name="code">S02C</field>
+            </record>
+        </field>
+    </record>
+
+    <!-- S07 - Sales Book (So ban hang) -->
+    <record id="s07_sales_book" model="account.report">
+        <field name="name">Sales Book</field>
+        <field name="name@vi_VN">So ban hang</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="default_opening_date_filter">month</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s07_sales_book_handler"/>
+        <field name="column_ids">
+            <record id="s07_date_col" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="name@vi_VN">Ngay</field>
+                <field name="expression_label">date</field>
+            </record>
+            <record id="s07_invoice_col" model="account.report.column">
+                <field name="name">Invoice</field>
+                <field name="name@vi_VN">Hoa don</field>
+                <field name="expression_label">invoice</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s07_partner_col" model="account.report.column">
+                <field name="name">Partner</field>
+                <field name="name@vi_VN">Doi tac</field>
+                <field name="expression_label">partner</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s07_total_col" model="account.report.column">
+                <field name="name">Total</field>
+                <field name="name@vi_VN">Tong</field>
+                <field name="expression_label">total</field>
+            </record>
+            <record id="s07_tax_col" model="account.report.column">
+                <field name="name">VAT</field>
+                <field name="name@vi_VN">Thue GTGT</field>
+                <field name="expression_label">tax</field>
+            </record>
+            <record id="s07_amount_col" model="account.report.column">
+                <field name="name">Amount</field>
+                <field name="name@vi_VN">Tien chua thue</field>
+                <field name="expression_label">amount</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="s07_line_header" model="account.report.line">
+                <field name="name">Sales Book Lines</field>
+                <field name="name@vi_VN">Chi tiet so ban hang</field>
+                <field name="code">S07</field>
+            </record>
+        </field>
+    </record>
+
+    <!-- S08 - Purchase Book (So mua hang) -->
+    <record id="s08_purchase_book" model="account.report">
+        <field name="name">Purchase Book</field>
+        <field name="name@vi_VN">So mua hang</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="default_opening_date_filter">month</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s08_purchase_book_handler"/>
+        <field name="column_ids">
+            <record id="s08_date_col" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="name@vi_VN">Ngay</field>
+                <field name="expression_label">date</field>
+            </record>
+            <record id="s08_invoice_col" model="account.report.column">
+                <field name="name">Invoice</field>
+                <field name="name@vi_VN">Hoa don</field>
+                <field name="expression_label">invoice</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s08_partner_col" model="account.report.column">
+                <field name="name">Partner</field>
+                <field name="name@vi_VN">Doi tac</field>
+                <field name="expression_label">partner</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s08_total_col" model="account.report.column">
+                <field name="name">Total</field>
+                <field name="name@vi_VN">Tong</field>
+                <field name="expression_label">total</field>
+            </record>
+            <record id="s08_tax_col" model="account.report.column">
+                <field name="name">VAT</field>
+                <field name="name@vi_VN">Thue GTGT</field>
+                <field name="expression_label">tax</field>
+            </record>
+            <record id="s08_amount_col" model="account.report.column">
+                <field name="name">Amount</field>
+                <field name="name@vi_VN">Tien chua thue</field>
+                <field name="expression_label">amount</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="s08_line_header" model="account.report.line">
+                <field name="name">Purchase Book Lines</field>
+                <field name="name@vi_VN">Chi tiet so mua hang</field>
+                <field name="code">S08</field>
+            </record>
+        </field>
+    </record>
+
+    <!-- S10 - Receivable Ledger (So phai thu khach hang) -->
+    <record id="s10_receivable" model="account.report">
+        <field name="name">Receivable Ledger</field>
+        <field name="name@vi_VN">So chi tiet phai thu khach hang</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="default_opening_date_filter">month</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s10_receivable_handler"/>
+        <field name="column_ids">
+            <record id="s10_date_col" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="name@vi_VN">Ngay</field>
+                <field name="expression_label">date</field>
+            </record>
+            <record id="s10_partner_col" model="account.report.column">
+                <field name="name">Partner</field>
+                <field name="name@vi_VN">Khach hang</field>
+                <field name="expression_label">partner</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s10_voucher_col" model="account.report.column">
+                <field name="name">Voucher</field>
+                <field name="name@vi_VN">Chung tu</field>
+                <field name="expression_label">voucher</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s10_desc_col" model="account.report.column">
+                <field name="name">Description</field>
+                <field name="name@vi_VN">Noi dung</field>
+                <field name="expression_label">desc</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s10_debit_col" model="account.report.column">
+                <field name="name">Debit</field>
+                <field name="name@vi_VN">No</field>
+                <field name="expression_label">debit</field>
+            </record>
+            <record id="s10_credit_col" model="account.report.column">
+                <field name="name">Credit</field>
+                <field name="name@vi_VN">Co</field>
+                <field name="expression_label">credit</field>
+            </record>
+            <record id="s10_balance_col" model="account.report.column">
+                <field name="name">Balance</field>
+                <field name="name@vi_VN">So du</field>
+                <field name="expression_label">balance</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="s10_line_header" model="account.report.line">
+                <field name="name">Receivable Lines</field>
+                <field name="name@vi_VN">Chi tiet soi phai thu</field>
+                <field name="code">S10</field>
+            </record>
+        </field>
+    </record>
+
+    <!-- S21 - Payable Ledger (So phai tra nha cung cap) -->
+    <record id="s21_payable" model="account.report">
+        <field name="name">Payable Ledger</field>
+        <field name="name@vi_VN">So chi tiet phai tra nha cung cap</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="default_opening_date_filter">month</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s21_payable_handler"/>
+        <field name="column_ids">
+            <record id="s21_date_col" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="name@vi_VN">Ngay</field>
+                <field name="expression_label">date</field>
+            </record>
+            <record id="s21_partner_col" model="account.report.column">
+                <field name="name">Partner</field>
+                <field name="name@vi_VN">Nha cung cap</field>
+                <field name="expression_label">partner</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s21_voucher_col" model="account.report.column">
+                <field name="name">Voucher</field>
+                <field name="name@vi_VN">Chung tu</field>
+                <field name="expression_label">voucher</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s21_desc_col" model="account.report.column">
+                <field name="name">Description</field>
+                <field name="name@vi_VN">Noid dung</field>
+                <field name="expression_label">desc</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s21_debit_col" model="account.report.column">
+                <field name="name">Debit</field>
+                <field name="name@vi_VN">No</field>
+                <field name="expression_label">debit</field>
+            </record>
+            <record id="s21_credit_col" model="account.report.column">
+                <field name="name">Credit</field>
+                <field name="name@vi_VN">Co</field>
+                <field name="expression_label">credit</field>
+            </record>
+            <record id="s21_balance_col" model="account.report.column">
+                <field name="name">Balance</field>
+                <field name="name@vi_VN">So du</field>
+                <field name="expression_label">balance</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="s21_line_header" model="account.report.line">
+                <field name="name">Payable Lines</field>
+                <field name="name@vi_VN">Chi tiet so phai tra</field>
+                <field name="code">S21</field>
+            </record>
+        </field>
+    </record>
+
+    <!-- S31 - Bank Ledger (So tien gui ngan hang) -->
+    <record id="s31_bank" model="account.report">
+        <field name="name">Bank Ledger</field>
+        <field name="name@vi_VN">So tien gui ngan hang</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="default_opening_date_filter">month</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s31_bank_handler"/>
+        <field name="column_ids">
+            <record id="s31_date_col" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="name@vi_VN">Ngay</field>
+                <field name="expression_label">date</field>
+            </record>
+            <record id="s31_voucher_col" model="account.report.column">
+                <field name="name">Voucher</field>
+                <field name="name@vi_VN">Chung tu</field>
+                <field name="expression_label">voucher</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s31_desc_col" model="account.report.column">
+                <field name="name">Description</field>
+                <field name="name@vi_VN">Noi dung</field>
+                <field name="expression_label">desc</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="s31_debit_col" model="account.report.column">
+                <field name="name">Debit</field>
+                <field name="name@vi_VN">No</field>
+                <field name="expression_label">debit</field>
+            </record>
+            <record id="s31_credit_col" model="account.report.column">
+                <field name="name">Credit</field>
+                <field name="name@vi_VN">Co</field>
+                <field name="expression_label">credit</field>
+            </record>
+            <record id="s31_balance_col" model="account.report.column">
+                <field name="name">Balance</field>
+                <field name="name@vi_VN">So du</field>
+                <field name="expression_label">balance</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="s31_line_header" model="account.report.line">
+                <field name="name">Bank Ledger Lines</field>
+                <field name="name@vi_VN">Chi tiet so tien gui</field>
+                <field name="code">S31</field>
+            </record>
+        </field>
+    </record>
+</odoo>

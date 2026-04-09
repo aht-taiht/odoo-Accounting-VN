@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Receipt Voucher Print -->
+    <record id="action_report_receipt_voucher" model="ir.actions.report">
+        <field name="name">In phieu thu (01-TT)</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_vn_tt99_documents.report_receipt_voucher_template</field>
+        <field name="report_file">l10n_vn_tt99_documents.report_receipt_voucher_template</field>
+        <field name="print_report_name">'Phieu thu - %s' % (object.name)</field>
+    </record>
+
+    <!-- Payment Voucher Print -->
+    <record id="action_report_payment_voucher" model="ir.actions.report">
+        <field name="name">In phieu chi (02-TT)</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_vn_tt99_documents.report_payment_voucher_template</field>
+        <field name="report_file">l10n_vn_tt99_documents.report_payment_voucher_template</field>
+        <field name="print_report_name">'Phieu chi - %s' % (object.name)</field>
+    </record>
+
+    <!-- Warehouse Slip In Print -->
+    <record id="action_report_warehouse_slip_in" model="ir.actions.report">
+        <field name="name">In phieu nhap kho (01-VT)</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_vn_tt99_documents.report_warehouse_slip_in_template</field>
+        <field name="report_file">l10n_vn_tt99_documents.report_warehouse_slip_in_template</field>
+        <field name="print_report_name">'Phieu nhap kho - %s' % (object.name)</field>
+    </record>
+
+    <!-- Warehouse Slip Out Print -->
+    <record id="action_report_warehouse_slip_out" model="ir.actions.report">
+        <field name="name">In phieu xuat kho (02-VT)</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_vn_tt99_documents.report_warehouse_slip_out_template</field>
+        <field name="report_file">l10n_vn_tt99_documents.report_warehouse_slip_out_template</field>
+        <field name="print_report_name">'Phieu xuat kho - %s' % (object.name)</field>
+    </record>
+
+    <!-- Payroll Sheet Print -->
+    <record id="action_report_payroll_sheet" model="ir.actions.report">
+        <field name="name">In bang luong (01-LDTL)</field>
+        <field name="model">l10n_vn_tt99.payroll_sheet</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_vn_tt99_documents.report_payroll_sheet_template</field>
+        <field name="report_file">l10n_vn_tt99_documents.report_payroll_sheet_template</field>
+        <field name="print_report_name">'Bang luong - %s' % (object.name)</field>
+    </record>
+
+    <!-- Fixed Asset Handover Print -->
+    <record id="action_report_asset_handover" model="ir.actions.report">
+        <field name="name">In bien ban giao nhan TSCD (01-TSCD)</field>
+        <field name="model">l10n_vn_tt99.fixed_asset_handover</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_vn_tt99_documents.report_asset_handover_template</field>
+        <field name="report_file">l10n_vn_tt99_documents.report_asset_handover_template</field>
+        <field name="print_report_name">'Bien ban giao nhan - %s' % (object.name)</field>
+    </record>
+</odoo>

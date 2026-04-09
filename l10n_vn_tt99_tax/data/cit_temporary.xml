@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cit_temporary_report" model="account.report">
+        <field name="name">To khai thue TNDN tam tinh</field>
+        <field name="name@vi_VN">To khai thue TNDN tam tinh</field>
+        <field name="root_report_id" ref="account_reports.generic_tax_report"/>
+        <field name="country_id" ref="base.vn"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="False"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="column_ids">
+            <record id="cit_tmp_code" model="account.report.column">
+                <field name="name">Ma</field>
+                <field name="name@vi_VN">Ma</field>
+                <field name="expression_label">code</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="cit_tmp_amount" model="account.report.column">
+                <field name="name">So tien</field>
+                <field name="name@vi_VN">So tien</field>
+                <field name="expression_label">amount</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root TT99 Menu under Accounting -->
+    <menuitem id="menu_tt99_root"
+              name="TT99"
+              parent="account.menu_finance"
+              sequence="1"/>
+
+    <!-- Bao cao tai chinh -->
+    <menuitem id="menu_tt99_bao_cao_tai_chinh"
+              name="Bao cao tai chinh"
+              parent="menu_tt99_root"
+              action="action_tt99_bao_cao_tai_chinh"
+              sequence="10"/>
+
+    <!-- Bao cao thue -->
+    <menuitem id="menu_tt99_bao_cao_thue"
+              name="Bao cao thue"
+              parent="menu_tt99_root"
+              action="action_tt99_bao_cao_thue"
+              sequence="20"/>
+
+    <!-- Chung tu ke toan -->
+    <menuitem id="menu_tt99_chung_tu_ke_toan"
+              name="Chung tu ke toan"
+              parent="menu_tt99_root"
+              action="action_tt99_chung_tu_ke_toan"
+              sequence="30"/>
+
+    <!-- So ke toan -->
+    <menuitem id="menu_tt99_so_ke_toan"
+              name="So ke toan"
+              parent="menu_tt99_root"
+              action="action_tt99_so_ke_toan"
+              sequence="40"/>
+
+    <!-- Placeholder Actions -->
+    <record id="action_tt99_bao_cao_tai_chinh" model="ir.actions.act_window">
+        <field name="name">Bao cao tai chinh</field>
+        <field name="res_model">tt99.bao.cao.tai.chinh</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_tt99_bao_cao_thue" model="ir.actions.act_window">
+        <field name="name">Bao cao thue</field>
+        <field name="res_model">tt99.bao.cao.thue</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_tt99_chung_tu_ke_toan" model="ir.actions.act_window">
+        <field name="name">Chung tu ke toan</field>
+        <field name="res_model">tt99.chung.tu.ke.toan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_tt99_so_ke_toan" model="ir.actions.act_window">
+        <field name="name">So ke toan</field>
+        <field name="res_model">tt99.so.ke.toan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

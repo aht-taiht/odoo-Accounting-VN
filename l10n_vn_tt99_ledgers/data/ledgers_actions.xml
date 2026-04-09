@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- S03a - General Journal Action -->
+    <record id="action_s03a_general_journal" model="ir.actions.client">
+        <field name="name">General Journal (So tong hop)</field>
+        <field name="tag">account_report</field>
+        <field name="params" type="dict">
+            <field name="report_ref">l10n_vn_tt99_ledgers.s03a_general_journal</field>
+        </field>
+    </record>
+
+    <!-- S02c - Cash Book Action -->
+    <record id="action_s02c_cash_book" model="ir.actions.client">
+        <field name="name">Cash Book (So tien mat)</field>
+        <field name="tag">account_report</field>
+        <field name="params" type="dict">
+            <field name="report_ref">l10n_vn_tt99_ledgers.s02c_cash_book</field>
+        </field>
+    </record>
+
+    <!-- S07 - Sales Book Action -->
+    <record id="action_s07_sales_book" model="ir.actions.client">
+        <field name="name">Sales Book (So ban hang)</field>
+        <field name="tag">account_report</field>
+        <field name="params" type="dict">
+            <field name="report_ref">l10n_vn_tt99_ledgers.s07_sales_book</field>
+        </field>
+    </record>
+
+    <!-- S08 - Purchase Book Action -->
+    <record id="action_s08_purchase_book" model="ir.actions.client">
+        <field name="name">Purchase Book (So mua hang)</field>
+        <field name="tag">account_report</field>
+        <field name="params" type="dict">
+            <field name="report_ref">l10n_vn_tt99_ledgers.s08_purchase_book</field>
+        </field>
+    </record>
+
+    <!-- S10 - Receivable Ledger Action -->
+    <record id="action_s10_receivable" model="ir.actions.client">
+        <field name="name">Receivable Ledger (So chi tiet phai thu)</field>
+        <field name="tag">account_report</field>
+        <field name="params" type="dict">
+            <field name="report_ref">l10n_vn_tt99_ledgers.s10_receivable</field>
+        </field>
+    </record>
+
+    <!-- S21 - Payable Ledger Action -->
+    <record id="action_s21_payable" model="ir.actions.client">
+        <field name="name">Payable Ledger (So chi tiet phai tra)</field>
+        <field name="tag">account_report</field>
+        <field name="params" type="dict">
+            <field name="report_ref">l10n_vn_tt99_ledgers.s21_payable</field>
+        </field>
+    </record>
+
+    <!-- S31 - Bank Ledger Action -->
+    <record id="action_s31_bank" model="ir.actions.client">
+        <field name="name">Bank Ledger (So tien gui ngan hang)</field>
+        <field name="tag">account_report</field>
+        <field name="params" type="dict">
+            <field name="report_ref">l10n_vn_tt99_ledgers.s31_bank</field>
+        </field>
+    </record>
+</odoo>
