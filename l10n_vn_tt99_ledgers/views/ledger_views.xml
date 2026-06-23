@@ -2,9 +2,9 @@
 <odoo>
     <!-- Ledger Menu -->
     <menuitem id="menu_l10n_vn_tt99_ledgers"
-              name="Ledgers"
-              parent="account_reports.account_reports_audit_reports_menu"
-              sequence="10"/>
+              name="TT99 Ledgers"
+              parent="account_reports.account_reports_audit_menu"
+              sequence="100"/>
 
     <menuitem id="menu_s03a_general_journal"
               name="General Journal (S03a)"

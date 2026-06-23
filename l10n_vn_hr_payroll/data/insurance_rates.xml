@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vietnam 2026 Insurance Rates - BHXH -->
+
+    <record id="rule_bhxh_employee" model="hr.rule.parameter">
+        <field name="name">BHXH Employee Rate</field>
+        <field name="code">bhxh_rate_employee</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <record id="rule_bhxh_employee_value" model="hr.rule.parameter.value">
+        <field name="parameter_value">8.0</field>
+        <field name="rule_parameter_id" ref="l10n_vn_hr_payroll.rule_bhxh_employee"/>
+        <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_bhxh_employer" model="hr.rule.parameter">
+        <field name="name">BHXH Employer Rate</field>
+        <field name="code">bhxh_rate_employer</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <record id="rule_bhxh_employer_value" model="hr.rule.parameter.value">
+        <field name="parameter_value">17.0</field>
+        <field name="rule_parameter_id" ref="l10n_vn_hr_payroll.rule_bhxh_employer"/>
+        <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
+    </record>
+
+    <!-- Health Insurance (BHYT) -->
+    <record id="rule_bhyt_employee" model="hr.rule.parameter">
+        <field name="name">BHYT Employee Rate</field>
+        <field name="code">bhyt_rate_employee</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <record id="rule_bhyt_employee_value" model="hr.rule.parameter.value">
+        <field name="parameter_value">1.5</field>
+        <field name="rule_parameter_id" ref="l10n_vn_hr_payroll.rule_bhyt_employee"/>
+        <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_bhyt_employer" model="hr.rule.parameter">
+        <field name="name">BHYT Employer Rate</field>
+        <field name="code">bhyt_rate_employer</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <record id="rule_bhyt_employer_value" model="hr.rule.parameter.value">
+        <field name="parameter_value">3.0</field>
+        <field name="rule_parameter_id" ref="l10n_vn_hr_payroll.rule_bhyt_employer"/>
+        <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
+    </record>
+
+    <!-- Unemployment Insurance (BHTN) -->
+    <record id="rule_bhtn_employee" model="hr.rule.parameter">
+        <field name="name">BHTN Employee Rate</field>
+        <field name="code">bhtn_rate_employee</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <record id="rule_bhtn_employee_value" model="hr.rule.parameter.value">
+        <field name="parameter_value">1.0</field>
+        <field name="rule_parameter_id" ref="l10n_vn_hr_payroll.rule_bhtn_employee"/>
+        <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_bhtn_employer" model="hr.rule.parameter">
+        <field name="name">BHTN Employer Rate</field>
+        <field name="code">bhtn_rate_employer</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <record id="rule_bhtn_employer_value" model="hr.rule.parameter.value">
+        <field name="parameter_value">1.0</field>
+        <field name="rule_parameter_id" ref="l10n_vn_hr_payroll.rule_bhtn_employer"/>
+        <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
+    </record>
+
+    <!-- Union Fee -->
+    <record id="rule_union_fee_employee" model="hr.rule.parameter">
+        <field name="name">Union Fee Employee Rate</field>
+        <field name="code">union_fee_rate_employee</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <record id="rule_union_fee_employee_value" model="hr.rule.parameter.value">
+        <field name="parameter_value">1.0</field>
+        <field name="rule_parameter_id" ref="l10n_vn_hr_payroll.rule_union_fee_employee"/>
+        <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
+    </record>
+
+    <record id="rule_union_fee_employer" model="hr.rule.parameter">
+        <field name="name">Union Fee Employer Rate</field>
+        <field name="code">union_fee_rate_employer</field>
+        <field name="country_id" ref="base.vn"/>
+    </record>
+    <record id="rule_union_fee_employer_value" model="hr.rule.parameter.value">
+        <field name="parameter_value">2.0</field>
+        <field name="rule_parameter_id" ref="l10n_vn_hr_payroll.rule_union_fee_employer"/>
+        <field name="date_from" eval="datetime(2026, 1, 1).date()"/>
+    </record>
+</odoo>

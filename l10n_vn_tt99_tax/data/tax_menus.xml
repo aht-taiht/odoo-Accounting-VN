@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tax Report Actions -->
+
+    <!-- Form 01A/GTGT Action -->
+    <record id="action_form_01a_gtgt_report" model="ir.actions.client">
+        <field name="name">To khai thue GTGT 01A/GTGT</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('form_01a_gtgt_report')}"/>
+    </record>
+
+    <!-- CIT Temporary Action -->
+    <record id="action_cit_temporary_report" model="ir.actions.client">
+        <field name="name">To khai TNDN tam tinh</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('cit_temporary_report')}"/>
+    </record>
+
+    <!-- CIT Final Action -->
+    <record id="action_cit_final_report" model="ir.actions.client">
+        <field name="name">Quyet toan TNDN nam</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('cit_final_report')}"/>
+    </record>
+
+    <!-- PIT Report Action -->
+    <record id="action_pit_report" model="ir.actions.client">
+        <field name="name">To khai thue TNCN</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('pit_report')}"/>
+    </record>
+
+    <!-- VAT Invoice Listing Action -->
+    <record id="action_vat_invoice_listing" model="ir.actions.client">
+        <field name="name">Bang ke hoa don GTGT</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('vat_invoice_sales_report')}"/>
+    </record>
+
+    <!-- Tax Report Menu Items under TT99 Tax menu -->
+    <menuitem id="menu_tax_form_01a_gtgt"
+              name="01A-GTGT - Khau tru"
+              parent="l10n_vn_tt99_core.menu_tt99_bao_cao_thue"
+              action="action_form_01a_gtgt_report"
+              sequence="10"/>
+
+    <menuitem id="menu_tax_cit_temporary"
+              name="TNDN tam tinh (Quy)"
+              parent="l10n_vn_tt99_core.menu_tt99_bao_cao_thue"
+              action="action_cit_temporary_report"
+              sequence="20"/>
+
+    <menuitem id="menu_tax_cit_final"
+              name="Quyet toan TNDN (Nam)"
+              parent="l10n_vn_tt99_core.menu_tt99_bao_cao_thue"
+              action="action_cit_final_report"
+              sequence="30"/>
+
+    <menuitem id="menu_tax_pit"
+              name="TNCN - Thang/Quy/Nam"
+              parent="l10n_vn_tt99_core.menu_tt99_bao_cao_thue"
+              action="action_pit_report"
+              sequence="40"/>
+
+    <menuitem id="menu_tax_vat_listing"
+              name="Bang ke hoa don GTGT"
+              parent="l10n_vn_tt99_core.menu_tt99_bao_cao_thue"
+              action="action_vat_invoice_listing"
+              sequence="50"/>
+</odoo>

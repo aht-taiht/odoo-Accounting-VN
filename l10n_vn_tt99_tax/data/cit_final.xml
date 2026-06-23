@@ -2,8 +2,41 @@
 <odoo>
     <record id="cit_final_report" model="account.report">
         <field name="name">Quyet toan thue TNDN</field>
-        <field name="name@vi_VN">Quyet toan thue TNDN</field>
-        <field name="root_report_id" ref="account_reports.generic_tax_report"/>
+        <field name="name@vi_VN">Quyết toán thuế TNDN năm</field>
+        <field name="root_report_id" ref="account.generic_tax_report"/>
         <field name="country_id" ref="base.vn"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="False"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_cit_final_handler"/>
+        <field name="column_ids">
+            <record id="cit_final_code" model="account.report.column">
+                <field name="name">Ma</field>
+                <field name="name@vi_VN">Mã số</field>
+                <field name="expression_label">code</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="cit_final_amount" model="account.report.column">
+                <field name="name">So tien</field>
+                <field name="name@vi_VN">Số tiền</field>
+                <field name="expression_label">amount</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="cit_final_section_A" model="account.report.line">
+                <field name="name">A. Thu nhập và chi phí</field>
+                <field name="name@vi_VN">A. Thu nhập và chi phí</field>
+                <field name="code">A</field>
+                <field name="hierarchy_level" eval="0"/>
+            </record>
+            <record id="cit_final_section_B" model="account.report.line">
+                <field name="name">B. Thuế TNDN</field>
+                <field name="name@vi_VN">B. Thuế TNDN</field>
+                <field name="code">B</field>
+                <field name="hierarchy_level" eval="0"/>
+            </record>
+        </field>
     </record>
 </odoo>

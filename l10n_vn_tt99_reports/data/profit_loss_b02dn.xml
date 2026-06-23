@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="profit_loss_b02dn" model="account.report">
+        <field name="name">Bao cao ket qua hoat dong kinh doanh</field>
+        <field name="name@vi_VN">Báo cáo kết quả hoạt động kinh doanh (B 02-DN)</field>
+        <field name="root_report_id" ref="account_reports.profit_and_loss"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_profit_loss_handler"/>
+        <field name="column_ids">
+            <record id="b02dn_current_col" model="account.report.column">
+                <field name="name">Nam nay</field>
+                <field name="name@vi_VN">Năm nay</field>
+                <field name="expression_label">current</field>
+            </record>
+            <record id="b02dn_previous_col" model="account.report.column">
+                <field name="name">Nam truoc</field>
+                <field name="name@vi_VN">Năm trước</field>
+                <field name="expression_label">previous</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="b02dn_section_main" model="account.report.line">
+                <field name="name">Ket qua hoat dong kinh doanh</field>
+                <field name="name@vi_VN">Kết quả hoạt động kinh doanh</field>
+                <field name="code">MAIN</field>
+                <field name="hierarchy_level" eval="0"/>
+            </record>
+        </field>
+    </record>
+</odoo>

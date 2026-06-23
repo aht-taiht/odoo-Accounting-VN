@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- PIT Brackets 2026 — 5-bracket progressive system -->
+        <!-- Effective from 01/01/2026 per amended Personal Income Tax Law -->
+
+        <!-- Bậc 1: Up to 10M → 5% -->
+        <record id="pit_bracket_1" model="l10n_vn.pit.bracket">
+            <field name="name">Bậc 1 — Đến 10 triệu</field>
+            <field name="threshold_from">0</field>
+            <field name="threshold_to">10000000</field>
+            <field name="rate">5</field>
+            <field name="effective_date">2026-01-01</field>
+        </record>
+
+        <!-- Bậc 2: Over 10M to 30M → 10% -->
+        <record id="pit_bracket_2" model="l10n_vn.pit.bracket">
+            <field name="name">Bậc 2 — Trên 10 đến 30 triệu</field>
+            <field name="threshold_from">10000000</field>
+            <field name="threshold_to">30000000</field>
+            <field name="rate">10</field>
+            <field name="effective_date">2026-01-01</field>
+        </record>
+
+        <!-- Bậc 3: Over 30M to 60M → 20% -->
+        <record id="pit_bracket_3" model="l10n_vn.pit.bracket">
+            <field name="name">Bậc 3 — Trên 30 đến 60 triệu</field>
+            <field name="threshold_from">30000000</field>
+            <field name="threshold_to">60000000</field>
+            <field name="rate">20</field>
+            <field name="effective_date">2026-01-01</field>
+        </record>
+
+        <!-- Bậc 4: Over 60M to 100M → 30% -->
+        <record id="pit_bracket_4" model="l10n_vn.pit.bracket">
+            <field name="name">Bậc 4 — Trên 60 đến 100 triệu</field>
+            <field name="threshold_from">60000000</field>
+            <field name="threshold_to">100000000</field>
+            <field name="rate">30</field>
+            <field name="effective_date">2026-01-01</field>
+        </record>
+
+        <!-- Bậc 5: Over 100M → 35% (last bracket, no upper limit) -->
+        <record id="pit_bracket_5" model="l10n_vn.pit.bracket">
+            <field name="name">Bậc 5 — Trên 100 triệu</field>
+            <field name="threshold_from">100000000</field>
+            <field name="is_last_bracket" eval="True"/>
+            <field name="rate">35</field>
+            <field name="effective_date">2026-01-01</field>
+        </record>
+    </data>
+</odoo>

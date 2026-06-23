@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- Payroll Sheet views -->
-    <record id="view_tt99_payroll_sheet_tree" model="ir.ui.view">
-        <field name="name">l10n_vn_tt99.payroll_sheet.tree</field>
+    <record id="view_tt99_payroll_sheet_list" model="ir.ui.view">
+        <field name="name">l10n_vn_tt99.payroll_sheet.list</field>
         <field name="model">l10n_vn_tt99.payroll_sheet</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="name"/>
                 <field name="month"/>
                 <field name="total_amount"/>
                 <field name="state"/>
-            </tree>
+            </list>
         </field>
     </record>
     <record id="view_tt99_payroll_sheet_form" model="ir.ui.view">
@@ -18,23 +18,36 @@
         <field name="model">l10n_vn_tt99.payroll_sheet</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="month"/>
-                        <field name="total_amount"/>
+                        <group>
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="month"/>
+                        </group>
+                        <group>
+                            <field name="department_id"/>
+                            <field name="total_amount"/>
+                            <field name="prepared_by"/>
+                            <field name="approved_by"/>
+                        </group>
                     </group>
                     <notebook>
                         <page string="Dong luong">
                             <field name="line_ids">
-                                <tree editable="bottom">
+                                <list editable="bottom">
                                     <field name="employee_id"/>
+                                    <field name="position"/>
                                     <field name="salary_base"/>
                                     <field name="allowance"/>
                                     <field name="deduction"/>
                                     <field name="bonus"/>
                                     <field name="total"/>
-                                </tree>
+                                    <field name="note"/>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -42,29 +55,29 @@
             </form>
         </field>
     </record>
-    <record id="view_tt99_payroll_sheet_line_tree" model="ir.ui.view">
-        <field name="name">l10n_vn_tt99.payroll_sheet.line.tree</field>
+    <record id="view_tt99_payroll_sheet_line_list" model="ir.ui.view">
+        <field name="name">l10n_vn_tt99.payroll_sheet.line.list</field>
         <field name="model">l10n_vn_tt99.payroll_sheet_line</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="sheet_id"/>
                 <field name="employee_id"/>
                 <field name="salary_base"/>
                 <field name="total"/>
-            </tree>
+            </list>
         </field>
     </record>
 
     <!-- Fixed Asset Handover views -->
-    <record id="view_tt99_asset_handover_tree" model="ir.ui.view">
-        <field name="name">l10n_vn_tt99.fixed_asset_handover.tree</field>
+    <record id="view_tt99_asset_handover_list" model="ir.ui.view">
+        <field name="name">l10n_vn_tt99.fixed_asset_handover.list</field>
         <field name="model">l10n_vn_tt99.fixed_asset_handover</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="name"/>
                 <field name="date"/>
                 <field name="asset_id"/>
-            </tree>
+            </list>
         </field>
     </record>
     <record id="view_tt99_asset_handover_form" model="ir.ui.view">
@@ -90,7 +103,67 @@
     </record>
     <record id="view_tt99_asset_handover_action" model="ir.actions.act_window">
         <field name="name">Bien ban TSCD</field>
-        <field name="model">l10n_vn_tt99.fixed_asset_handover</field>
-        <field name="view_mode">tree,form</field>
+        <field name="res_model">l10n_vn_tt99.fixed_asset_handover</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Fixed Asset Liquidation views -->
+    <record id="view_tt99_asset_liquidation_list" model="ir.ui.view">
+        <field name="name">l10n_vn_tt99.fixed_asset_liquidation.list</field>
+        <field name="model">l10n_vn_tt99.fixed_asset_liquidation</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="asset_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_tt99_asset_liquidation_form" model="ir.ui.view">
+        <field name="name">l10n_vn_tt99.fixed_asset_liquidation.form</field>
+        <field name="model">l10n_vn_tt99.fixed_asset_liquidation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_post" type="object" string="Post"
+                            class="btn-primary" invisible="state != 'confirmed'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="asset_id"/>
+                            <field name="reason"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_tt99_asset_liquidation" model="ir.actions.act_window">
+        <field name="name">Bien ban thanh ly TSCD</field>
+        <field name="res_model">l10n_vn_tt99.fixed_asset_liquidation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Payroll Sheet action -->
+    <record id="action_tt99_payroll_sheet" model="ir.actions.act_window">
+        <field name="name">Bang luong</field>
+        <field name="res_model">l10n_vn_tt99.payroll_sheet</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Asset Handover action alias -->
+    <record id="action_tt99_asset_handover" model="ir.actions.act_window">
+        <field name="name">Bien ban ban giao TSCD</field>
+        <field name="res_model">l10n_vn_tt99.fixed_asset_handover</field>
+        <field name="view_mode">list,form</field>
     </record>
 </odoo>

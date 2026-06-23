@@ -3,7 +3,7 @@
     <record id="form_01a_gtgt_report" model="account.report">
         <field name="name">To khai thue GTGT 01A/GTGT</field>
         <field name="name@vi_VN">To khai thue GTGT 01A/GTGT</field>
-        <field name="root_report_id" ref="account_reports.generic_tax_report"/>
+        <field name="root_report_id" ref="account.generic_tax_report"/>
         <field name="country_id" ref="base.vn"/>
         <field name="filter_date_range" eval="True"/>
         <field name="filter_unfold_all" eval="False"/>

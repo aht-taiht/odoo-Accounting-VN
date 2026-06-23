@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_retail_method"
+              name="Retail Method"
+              parent="l10n_vn_tt99_core.menu_tt99_root"
+              sequence="60"/>
+    <menuitem id="menu_retail_periods"
+              name="Retail Periods"
+              parent="menu_retail_method"
+              action="action_retail_period_config"/>
+</odoo>

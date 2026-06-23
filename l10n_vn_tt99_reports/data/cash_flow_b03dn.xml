@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cash_flow_b03dn" model="account.report">
+        <field name="name">Bao cao luu chuyen tien te</field>
+        <field name="name@vi_VN">Báo cáo lưu chuyển tiền tệ (B 03-DN)</field>
+        <field name="root_report_id" ref="account_reports.cash_flow_report"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_cash_flow_handler"/>
+        <field name="column_ids">
+            <record id="b03dn_current_col" model="account.report.column">
+                <field name="name">Nam nay</field>
+                <field name="name@vi_VN">Năm nay</field>
+                <field name="expression_label">current</field>
+            </record>
+            <record id="b03dn_previous_col" model="account.report.column">
+                <field name="name">Nam truoc</field>
+                <field name="name@vi_VN">Năm trước</field>
+                <field name="expression_label">previous</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="b03dn_section_I" model="account.report.line">
+                <field name="name">I. LUU CHUYEN TIEN TU HOAT DONG KINH DOANH</field>
+                <field name="name@vi_VN">I. LƯU CHUYỂN TIỀN TỪ HOẠT ĐỘNG KINH DOANH</field>
+                <field name="code">I</field>
+                <field name="hierarchy_level" eval="0"/>
+            </record>
+        </field>
+    </record>
+</odoo>

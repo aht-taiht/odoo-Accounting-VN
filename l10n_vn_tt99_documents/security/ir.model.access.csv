@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_payroll_sheet_user,access_l10n_vn_tt99.payroll_sheet,model_l10n_vn_tt99_payroll_sheet,account.group_account_user,1,1,1,0
+access_payroll_sheet_line_user,access_l10n_vn_tt99.payroll.sheet.line,model_l10n_vn_tt99_payroll_sheet_line,account.group_account_user,1,1,1,0
+access_fixed_asset_handover_user,access_l10n_vn_tt99.fixed_asset_handover,model_l10n_vn_tt99_fixed_asset_handover,account.group_account_user,1,1,1,0
+access_fixed_asset_liquidation_user,access_l10n_vn_tt99.fixed_asset_liquidation,model_l10n_vn_tt99_fixed_asset_liquidation,account.group_account_user,1,1,1,0

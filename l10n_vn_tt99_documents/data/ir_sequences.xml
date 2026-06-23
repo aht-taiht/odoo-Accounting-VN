@@ -30,4 +30,10 @@
         <field name="prefix">01-LDTL-%(year)s-</field>
         <field name="padding">5</field>
     </record>
+    <record id="seq_tt99_asset_liquidation" model="ir.sequence">
+        <field name="name">Fixed Asset Liquidation Number</field>
+        <field name="code">l10n_vn_tt99.asset_liquidation</field>
+        <field name="prefix">02-TSCD-%(year)s-</field>
+        <field name="padding">5</field>
+    </record>
 </odoo>

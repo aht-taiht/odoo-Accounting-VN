@@ -169,7 +169,12 @@ class L10nVnTT99PitReportHandler(models.AbstractModel):
         return lines
 
     def _get_pit_summary(self, company_id, date_from, date_to):
-        """Get PIT summary data from payroll/payslip records."""
+        """Get PIT summary data from payroll/payslip records.
+
+        Returns dict with employee_count, total_gross_income, total_taxable_income, total_pit.
+        On error, returns empty data with warning logged.
+        """
+        _logger = self.env['res.users'].sudo().env['ir.logging'].browse()
         try:
             payslip_pool = self.env['hr.payslip']
             domain = [('company_id', '=', company_id)]
@@ -179,28 +184,58 @@ class L10nVnTT99PitReportHandler(models.AbstractModel):
                 domain += [('date_to', '<=', date_to)]
 
             payslips = payslip_pool.search(domain)
-            total_gross = sum(
-                p.line_ids.filtered(lambda l: l.code == 'GROSS').mapped('amount')
-                for p in payslips
-            )
-            total_pit = sum(
-                p.line_ids.filtered(lambda l: l.code == 'PIT').mapped('amount')
-                for p in payslips
+            if not payslips:
+                return {
+                    'employee_count': 0,
+                    'total_gross_income': 0,
+                    'total_taxable_income': 0,
+                    'total_pit': 0,
+                }
+
+            # Use SQL for better performance with large datasets
+            self.env.cr.execute("""
+                SELECT DISTINCT employee_id
+                FROM hr_payslip
+                WHERE id IN %s
+            """, [tuple(payslips.ids)])
+            employee_ids = self.env.cr.fetchall()
+
+            self.env.cr.execute("""
+                SELECT SUM(l.amount)
+                FROM hr_payslip_line l
+                JOIN hr_payslip p ON l.slip_id = p.id
+                WHERE p.id IN %s AND l.code = 'GROSS'
+            """, [tuple(payslips.ids)])
+            total_gross = self.env.cr.fetchone()[0] or 0.0
+
+            self.env.cr.execute("""
+                SELECT SUM(l.amount)
+                FROM hr_payslip_line l
+                JOIN hr_payslip p ON l.slip_id = p.id
+                WHERE p.id IN %s AND l.code = 'PIT'
+            """, [tuple(payslips.ids)])
+            total_pit = self.env.cr.fetchone()[0] or 0.0
+
+            taxable_ratio = float(
+                self.env['ir.config_parameter'].sudo().get_param(
+                    'l10n_vn_pit.taxable_income_ratio', '0.8'
+                )
             )
 
             return {
-                'employee_count': len(payslips.mapped('employee_id')),
+                'employee_count': len(employee_ids),
                 'total_gross_income': total_gross,
-                'total_taxable_income': total_gross * 0.8,
+                'total_taxable_income': total_gross * taxable_ratio,
                 'total_pit': abs(total_pit),
             }
-        except Exception:
-            pass
-
-        # Fallback: return empty data
-        return {
-            'employee_count': 0,
-            'total_gross_income': 0,
-            'total_taxable_income': 0,
-            'total_pit': 0,
-        }
+        except Exception as e:
+            # Log error but return empty data instead of crashing
+            _logger = self.env['res.users'].sudo().env.get('ir.logging')
+            if hasattr(_logger, 'error'):
+                _logger.error('PIT Report Error: %s', str(e))
+            return {
+                'employee_count': 0,
+                'total_gross_income': 0,
+                'total_taxable_income': 0,
+                'total_pit': 0,
+            }

@@ -1,4 +1,4 @@
-from odoo import models, fields
+from odoo import models
 
 
 class L10nVnTT99Form01AGTGTHandler(models.AbstractModel):
@@ -6,7 +6,7 @@ class L10nVnTT99Form01AGTGTHandler(models.AbstractModel):
     _inherit = ['l10n_vn.tax.report.handler']
     _description = '01A/GTGT VAT Report Handler for direct method'
 
-    def _custom_options_initializer(self, report, options, previous_options):
+    def _custom_options_initializer(self, report, options, previous_options=None):
         super()._custom_options_initializer(report, options, previous_options)
         options.update({
             'move_type': 'all',

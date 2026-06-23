@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="financial_notes_b09dn" model="account.report">
+        <field name="name">Ban thuyet minh BCTC</field>
+        <field name="name@vi_VN">Bản thuyết minh Báo cáo tài chính (B 09-DN)</field>
+        <field name="root_report_id" ref="account_reports.general_ledger_report"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_financial_notes_handler"/>
+        <field name="column_ids">
+            <record id="b09dn_value_col" model="account.report.column">
+                <field name="name">Gia tri</field>
+                <field name="name@vi_VN">Giá trị</field>
+                <field name="expression_label">value</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="b09dn_section_I" model="account.report.line">
+                <field name="name">I. THONG TIN CHUNG</field>
+                <field name="name@vi_VN">I. THÔNG TIN CHUNG VỀ DOANH NGHIỆP</field>
+                <field name="code">I</field>
+                <field name="hierarchy_level" eval="0"/>
+            </record>
+        </field>
+    </record>
+</odoo>

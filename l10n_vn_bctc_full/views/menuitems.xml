@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_bctc_full"
+              name="BCTC Chi Tiết"
+              parent="l10n_vn_tt99_core.menu_tt99_root"
+              sequence="75"/>
+    <menuitem id="menu_detail_ledger"
+              name="Nhập xuất tồn theo mặt hàng"
+              parent="menu_bctc_full"
+              action="action_detail_ledger"/>
+</odoo>

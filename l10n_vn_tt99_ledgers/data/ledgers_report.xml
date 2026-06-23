@@ -8,7 +8,7 @@
         <field name="filter_unfold_all" eval="True"/>
         <field name="filter_journals" eval="False"/>
         <field name="filter_multi_company">selector</field>
-        <field name="default_opening_date_filter">month</field>
+        <field name="default_opening_date_filter">this_month</field>
         <field name="country_id" ref="base.vn"/>
         <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s03a_general_journal_handler"/>
         <field name="column_ids">
@@ -16,7 +16,7 @@
                 <field name="name">Date</field>
                 <field name="name@vi_VN">Ngay</field>
                 <field name="expression_label">date</field>
-                <field name="figure_type">float</field>
+                <field name="figure_type">string</field>
             </record>
             <record id="s03a_voucher_col" model="account.report.column">
                 <field name="name">Voucher</field>
@@ -36,10 +36,11 @@
             </record>
         </field>
         <field name="line_ids">
-            <record id="s03a_line_header" model="account.report.line">
+            <record id="s03a_line_section" model="account.report.line">
                 <field name="name">General Journal Lines</field>
                 <field name="name@vi_VN">Chi tiet so tong hop</field>
-                <field name="code">S03A</field>
+                <field name="code">SECTION</field>
+                <field name="hierarchy_level" eval="0"/>
             </record>
         </field>
     </record>
@@ -51,7 +52,7 @@
         <field name="filter_date_range" eval="True"/>
         <field name="filter_unfold_all" eval="True"/>
         <field name="filter_multi_company">selector</field>
-        <field name="default_opening_date_filter">month</field>
+        <field name="default_opening_date_filter">this_month</field>
         <field name="country_id" ref="base.vn"/>
         <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s02c_cash_book_handler"/>
         <field name="column_ids">
@@ -83,10 +84,11 @@
             </record>
         </field>
         <field name="line_ids">
-            <record id="s02c_line_header" model="account.report.line">
+            <record id="s02c_line_section" model="account.report.line">
                 <field name="name">Cash Book Lines</field>
                 <field name="name@vi_VN">Chi tiet so tien mat</field>
-                <field name="code">S02C</field>
+                <field name="code">SECTION</field>
+                <field name="hierarchy_level" eval="0"/>
             </record>
         </field>
     </record>
@@ -98,7 +100,7 @@
         <field name="filter_date_range" eval="True"/>
         <field name="filter_unfold_all" eval="True"/>
         <field name="filter_multi_company">selector</field>
-        <field name="default_opening_date_filter">month</field>
+        <field name="default_opening_date_filter">this_month</field>
         <field name="country_id" ref="base.vn"/>
         <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s07_sales_book_handler"/>
         <field name="column_ids">
@@ -136,10 +138,11 @@
             </record>
         </field>
         <field name="line_ids">
-            <record id="s07_line_header" model="account.report.line">
+            <record id="s07_line_section" model="account.report.line">
                 <field name="name">Sales Book Lines</field>
                 <field name="name@vi_VN">Chi tiet so ban hang</field>
-                <field name="code">S07</field>
+                <field name="code">SECTION</field>
+                <field name="hierarchy_level" eval="0"/>
             </record>
         </field>
     </record>
@@ -151,7 +154,7 @@
         <field name="filter_date_range" eval="True"/>
         <field name="filter_unfold_all" eval="True"/>
         <field name="filter_multi_company">selector</field>
-        <field name="default_opening_date_filter">month</field>
+        <field name="default_opening_date_filter">this_month</field>
         <field name="country_id" ref="base.vn"/>
         <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s08_purchase_book_handler"/>
         <field name="column_ids">
@@ -189,10 +192,11 @@
             </record>
         </field>
         <field name="line_ids">
-            <record id="s08_line_header" model="account.report.line">
+            <record id="s08_line_section" model="account.report.line">
                 <field name="name">Purchase Book Lines</field>
                 <field name="name@vi_VN">Chi tiet so mua hang</field>
-                <field name="code">S08</field>
+                <field name="code">SECTION</field>
+                <field name="hierarchy_level" eval="0"/>
             </record>
         </field>
     </record>
@@ -204,7 +208,7 @@
         <field name="filter_date_range" eval="True"/>
         <field name="filter_unfold_all" eval="True"/>
         <field name="filter_multi_company">selector</field>
-        <field name="default_opening_date_filter">month</field>
+        <field name="default_opening_date_filter">this_month</field>
         <field name="country_id" ref="base.vn"/>
         <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s10_receivable_handler"/>
         <field name="column_ids">
@@ -248,10 +252,11 @@
             </record>
         </field>
         <field name="line_ids">
-            <record id="s10_line_header" model="account.report.line">
+            <record id="s10_line_section" model="account.report.line">
                 <field name="name">Receivable Lines</field>
-                <field name="name@vi_VN">Chi tiet soi phai thu</field>
-                <field name="code">S10</field>
+                <field name="name@vi_VN">Chi tiet so phai thu</field>
+                <field name="code">SECTION</field>
+                <field name="hierarchy_level" eval="0"/>
             </record>
         </field>
     </record>
@@ -263,7 +268,7 @@
         <field name="filter_date_range" eval="True"/>
         <field name="filter_unfold_all" eval="True"/>
         <field name="filter_multi_company">selector</field>
-        <field name="default_opening_date_filter">month</field>
+        <field name="default_opening_date_filter">this_month</field>
         <field name="country_id" ref="base.vn"/>
         <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s21_payable_handler"/>
         <field name="column_ids">
@@ -307,10 +312,11 @@
             </record>
         </field>
         <field name="line_ids">
-            <record id="s21_line_header" model="account.report.line">
+            <record id="s21_line_section" model="account.report.line">
                 <field name="name">Payable Lines</field>
                 <field name="name@vi_VN">Chi tiet so phai tra</field>
-                <field name="code">S21</field>
+                <field name="code">SECTION</field>
+                <field name="hierarchy_level" eval="0"/>
             </record>
         </field>
     </record>
@@ -322,7 +328,7 @@
         <field name="filter_date_range" eval="True"/>
         <field name="filter_unfold_all" eval="True"/>
         <field name="filter_multi_company">selector</field>
-        <field name="default_opening_date_filter">month</field>
+        <field name="default_opening_date_filter">this_month</field>
         <field name="country_id" ref="base.vn"/>
         <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_s31_bank_handler"/>
         <field name="column_ids">
@@ -360,10 +366,11 @@
             </record>
         </field>
         <field name="line_ids">
-            <record id="s31_line_header" model="account.report.line">
+            <record id="s31_line_section" model="account.report.line">
                 <field name="name">Bank Ledger Lines</field>
                 <field name="name@vi_VN">Chi tiet so tien gui</field>
-                <field name="code">S31</field>
+                <field name="code">SECTION</field>
+                <field name="hierarchy_level" eval="0"/>
             </record>
         </field>
     </record>

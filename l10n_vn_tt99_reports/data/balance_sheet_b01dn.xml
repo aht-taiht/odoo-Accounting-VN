@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="balance_sheet_b01dn" model="account.report">
+        <field name="name">Bao cao tinh hinh tai chinh</field>
+        <field name="name@vi_VN">Báo cáo tình hình tài chính (B 01-DN)</field>
+        <field name="root_report_id" ref="account_reports.balance_sheet"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="country_id" ref="base.vn"/>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_balance_sheet_handler"/>
+        <field name="column_ids">
+            <record id="b01dn_code_col" model="account.report.column">
+                <field name="name">Ma</field>
+                <field name="name@vi_VN">Mã số</field>
+                <field name="expression_label">code</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="b01dn_notes_col" model="account.report.column">
+                <field name="name">Thuyet minh</field>
+                <field name="name@vi_VN">Thuyết minh</field>
+                <field name="expression_label">notes</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="b01dn_current_col" model="account.report.column">
+                <field name="name">So cuoi nam</field>
+                <field name="name@vi_VN">Số cuối năm</field>
+                <field name="expression_label">current</field>
+            </record>
+            <record id="b01dn_previous_col" model="account.report.column">
+                <field name="name">So dau nam</field>
+                <field name="name@vi_VN">Số đầu năm</field>
+                <field name="expression_label">previous</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="b01dn_section_A" model="account.report.line">
+                <field name="name">A. TAI SAN NGAN HAN</field>
+                <field name="name@vi_VN">A. TÀI SẢN NGẮN HẠN</field>
+                <field name="code">A</field>
+                <field name="hierarchy_level" eval="0"/>
+            </record>
+        </field>
+    </record>
+</odoo>

@@ -2,41 +2,30 @@
 <odoo>
     <record id="vat_invoice_sales_report" model="account.report">
         <field name="name">Bang ke hoa don GTGT ban ra</field>
-        <field name="name@vi_VN">Bang ke hoa don GTGT ban ra</field>
-        <field name="root_report_id" ref="account_reports.generic_tax_report"/>
+        <field name="name@vi_VN">Bảng kê hóa đơn GTGT bán ra</field>
+        <field name="root_report_id" ref="account.generic_tax_report"/>
         <field name="country_id" ref="base.vn"/>
         <field name="filter_date_range" eval="True"/>
         <field name="filter_unfold_all" eval="False"/>
         <field name="filter_show_draft" eval="True"/>
         <field name="filter_multi_company">selector</field>
+        <field name="custom_handler_model_id" ref="model_l10n_vn_tt99_vat_invoice_listing_handler"/>
         <field name="column_ids">
-            <record id="invoice_listing_so_hd" model="account.report.column">
-                <field name="name">So hoa don</field>
-                <field name="name@vi_VN">So hoa don</field>
-                <field name="expression_label">invoice_number</field>
-                <field name="figure_type">string</field>
-            </record>
-            <record id="invoice_listing_ngay_hd" model="account.report.column">
-                <field name="name">Ngay hoa don</field>
-                <field name="name@vi_VN">Ngay hoa don</field>
-                <field name="expression_label">invoice_date</field>
-                <field name="figure_type">date</field>
-            </record>
-            <record id="invoice_listing_mst_kh" model="account.report.column">
-                <field name="name">MST khach hang</field>
-                <field name="name@vi_VN">MST khach hang</field>
-                <field name="expression_label">partner_vat</field>
-                <field name="figure_type">string</field>
+            <record id="invoice_listing_count" model="account.report.column">
+                <field name="name">So HD</field>
+                <field name="name@vi_VN">Số HĐ</field>
+                <field name="expression_label">count</field>
+                <field name="figure_type">integer</field>
             </record>
             <record id="invoice_listing_base_amount" model="account.report.column">
                 <field name="name">Gia chua thue</field>
-                <field name="name@vi_VN">Gia chua thue</field>
+                <field name="name@vi_VN">Giá chưa thuế</field>
                 <field name="expression_label">base_amount</field>
                 <field name="figure_type">monetary</field>
             </record>
             <record id="invoice_listing_vat_amount" model="account.report.column">
                 <field name="name">Thue GTGT</field>
-                <field name="name@vi_VN">Thue GTGT</field>
+                <field name="name@vi_VN">Thuế GTGT</field>
                 <field name="expression_label">tax_amount</field>
                 <field name="figure_type">monetary</field>
             </record>

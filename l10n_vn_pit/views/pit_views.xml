@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PIT Bracket views -->
+    <record id="view_pit_bracket_list" model="ir.ui.view">
+        <field name="name">l10n_vn.pit.bracket.list</field>
+        <field name="model">l10n_vn.pit.bracket</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="threshold_from"/>
+                <field name="threshold_to" invisible="is_last_bracket"/>
+                <field name="is_last_bracket"/>
+                <field name="rate"/>
+                <field name="effective_date"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pit_bracket_form" model="ir.ui.view">
+        <field name="name">l10n_vn.pit.bracket.form</field>
+        <field name="model">l10n_vn.pit.bracket</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="threshold_from"/>
+                        <field name="threshold_to" invisible="is_last_bracket"/>
+                        <field name="is_last_bracket"/>
+                        <field name="rate"/>
+                        <field name="effective_date"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- PIT Brackets Action -->
+    <record id="action_pit_brackets" model="ir.actions.act_window">
+        <field name="name">PIT Tax Brackets</field>
+        <field name="res_model">l10n_vn.pit.bracket</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- PIT Menu Items -->
+    <menuitem id="menu_pit_root"
+              name="PIT"
+              parent="account.menu_finance_configuration"
+              sequence="50"
+              groups="account.group_account_manager"/>
+
+    <menuitem id="menu_pit_brackets"
+              name="PIT Brackets"
+              parent="menu_pit_root"
+              action="action_pit_brackets"
+              sequence="10"/>
+
+    <!-- Employee PIT Configuration -->
+    <record id="view_employee_form_inherit_pit" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.pit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="PIT Configuration" name="pit_config">
+                    <group>
+                        <group string="PIT Calculation">
+                            <field name="pit_calculation_method"/>
+                            <field name="pit_fixed_rate"
+                                   invisible="pit_calculation_method != 'fixed'"
+                                   required="pit_calculation_method == 'fixed'"/>
+                            <field name="pit_exempt_reason"
+                                   invisible="pit_calculation_method != 'exempt'"/>
+                        </group>
+                        <group string="Deductions">
+                            <field name="pit_dependents_count"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

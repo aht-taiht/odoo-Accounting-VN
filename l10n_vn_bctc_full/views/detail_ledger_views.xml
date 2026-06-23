@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_detail_ledger_tree" model="ir.ui.view">
+        <field name="name">l10n_vn_bctc_full.detail_ledger.tree</field>
+        <field name="model">l10n_vn_bctc_full.detail_ledger</field>
+        <field name="arch" type="xml">
+            <list string="Detail Ledger">
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="category_id"/>
+                <field name="document_number"/>
+                <field name="document_type"/>
+                <field name="quantity_start"/>
+                <field name="quantity_in"/>
+                <field name="quantity_out"/>
+                <field name="quantity_end"/>
+                <field name="unit_cost"/>
+                <field name="total_cost"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_detail_ledger_form" model="ir.ui.view">
+        <field name="name">l10n_vn_bctc_full.detail_ledger.form</field>
+        <field name="model">l10n_vn_bctc_full.detail_ledger</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="product_id"/>
+                            <field name="category_id"/>
+                        </group>
+                        <group>
+                            <field name="document_number"/>
+                            <field name="document_type"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Quantity">
+                            <field name="quantity_start"/>
+                            <field name="quantity_in"/>
+                            <field name="quantity_out"/>
+                            <field name="quantity_end" readonly="1"/>
+                        </group>
+                        <group string="Cost">
+                            <field name="unit_cost"/>
+                            <field name="total_cost" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="company_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_detail_ledger" model="ir.actions.act_window">
+        <field name="name">Detail Ledger</field>
+        <field name="res_model">l10n_vn_bctc_full.detail_ledger</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

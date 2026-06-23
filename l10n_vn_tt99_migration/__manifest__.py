@@ -2,12 +2,12 @@
     'name': 'Vietnam TT99 Migration Wizard',
     'version': '19.0.1.0.0',
     'category': 'Accounting/Localisation',
-    'summary': 'Chuyen doi so du ke toan theo Thong tu 99/2024/TT-BTC',
+    'summary': 'Chuyen doi so du ke toan theo Thong tu 99/2025/TT-BTC',
     'description': """
         ======================================
         Vietnam TT99 Migration Wizard
         ======================================
-        Migrate account balances to comply with TT99/2024/TT-BTC
+        Migrate account balances to comply with TT99/2025/TT-BTC
 
         Transfers:
         - 3388 -> 332 (Co tuc)
@@ -15,11 +15,12 @@
         - 441 -> 4118 (Von khac)
         - 466 -> 4118 (Von khac)
     """,
-    'author': 'Custom',
+    'author': 'Your Company',
     'website': '',
     'license': 'LGPL-3',
     'depends': [
         'account',
+        'l10n_vn_tt99_core',
     ],
     'data': [
         'security/ir.model.access.csv',

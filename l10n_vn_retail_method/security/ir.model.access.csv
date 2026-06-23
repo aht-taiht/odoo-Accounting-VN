@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_retail_period_config_user,retail.period.config.user,model_retail_period_config,account.group_account_user,1,1,1,0
+access_retail_provision_user,retail.provision.user,model_retail_provision,account.group_account_user,1,1,1,0
+access_compute_cogs_wizard_user,compute.cogs.wizard.user,model_compute_cogs_wizard,account.group_account_manager,1,1,1,1

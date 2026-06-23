@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="b01dn_print">
+        <t t-set="report_name" t-value="'BÁO CÁO TÌNH HÌNH TÀI CHÍNH'"/>
+        <t t-set="report_code" t-value="'B 01-DN'"/>
+        <t t-call="account_reports.internal_layout">
+            <div class="article">
+                <!-- Company Header Info -->
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <strong>Đơn vị báo cáo:</strong> <span t-out="res_company.name or ''"/>
+                    </div>
+                    <div class="col-6 text-end">
+                        <span t-out="report_code"/> - Thông tư 99/2025/TT-BTC
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <strong>Địa chỉ:</strong> <span t-out="res_company.partner_id.street or ''"/>
+                    </div>
+                </div>
+
+                <!-- Report Title -->
+                <h3 class="text-center mb-3"><t t-out="report_name"/></h3>
+                <p class="text-center mb-3">
+                    <strong>Kỳ kế toán:</strong>
+                    <t t-if="options.get('date')">
+                        từ ngày <span t-out="options['date'].get('date_from', '')"/> đến ngày <span t-out="options['date'].get('date_to', '')"/>
+                    </t>
+                </p>
+
+                <!-- Data Table -->
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                            <th class="text-center align-middle" style="width: 25%">TÀI SẢN</th>
+                            <th class="text-center align-middle" style="width: 10%">Mã số</th>
+                            <th class="text-center align-middle" style="width: 12%">Thuyết minh</th>
+                            <th class="text-center align-middle" style="width: 26%">Số cuối năm</th>
+                            <th class="text-center align-middle" style="width: 26%">Số đầu năm</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="report.line_ids" t-as="line">
+                            <!-- Section Header (level 0) - A, B, C, D -->
+                            <t t-if="line.hierarchy_level == 0">
+                                <tr class="fw-bold">
+                                    <td colspan="5" class="bg-light">
+                                        <t t-out="line.name"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <!-- Total lines (level 1, contains 'total' in id) -->
+                            <t t-elif="line.hierarchy_level == 1 and 'total' in (line.id or '')">
+                                <tr class="fw-bold">
+                                    <td><t t-out="line.name"/></td>
+                                    <td class="text-center"><t t-out="line.code or ''"/></td>
+                                    <td></td>
+                                    <td class="text-end">
+                                        <t t-set="col_curr" t-value="line.columns[2] if len(line.columns) > 2 else None"/>
+                                        <t t-if="col_curr and col_curr.get('name')" t-out="format_value(col_curr['name'], currency_obj=res_company.currency_id)"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <t t-set="col_prev" t-value="line.columns[3] if len(line.columns) > 3 else (line.columns[1] if len(line.columns) > 1 else None)"/>
+                                        <t t-if="col_prev and col_prev.get('name')" t-out="format_value(col_prev['name'], currency_obj=res_company.currency_id)"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <!-- Subtotal lines (level 1, I, II, III...) -->
+                            <t t-elif="line.hierarchy_level == 1">
+                                <tr class="fw-bold">
+                                    <td><t t-out="line.name"/></td>
+                                    <td class="text-center"><t t-out="line.code or ''"/></td>
+                                    <td></td>
+                                    <td class="text-end">
+                                        <t t-set="col_curr" t-value="line.columns[2] if len(line.columns) > 2 else None"/>
+                                        <t t-if="col_curr and col_curr.get('name')" t-out="format_value(col_curr['name'], currency_obj=res_company.currency_id)"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <t t-set="col_prev" t-value="line.columns[3] if len(line.columns) > 3 else (line.columns[1] if len(line.columns) > 1 else None)"/>
+                                        <t t-if="col_prev and col_prev.get('name')" t-out="format_value(col_prev['name'], currency_obj=res_company.currency_id)"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <!-- Detail lines (level 2+) -->
+                            <t t-else="">
+                                <tr>
+                                    <td><t t-out="line.name"/></td>
+                                    <td class="text-center"><t t-out="line.code or ''"/></td>
+                                    <td></td>
+                                    <td class="text-end">
+                                        <t t-set="col_curr" t-value="line.columns[2] if len(line.columns) > 2 else None"/>
+                                        <t t-if="col_curr and col_curr.get('name')" t-out="format_value(col_curr['name'], currency_obj=res_company.currency_id)"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <t t-set="col_prev" t-value="line.columns[3] if len(line.columns) > 3 else (line.columns[1] if len(line.columns) > 1 else None)"/>
+                                        <t t-if="col_prev and col_prev.get('name')" t-out="format_value(col_prev['name'], currency_obj=res_company.currency_id)"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Footer -->
+                <div class="row mt-4">
+                    <div class="col-6">
+                        <p class="mb-0"><strong>Người lập biểu:</strong></p>
+                        <p class="text-muted">(Ký, họ tên)</p>
+                    </div>
+                    <div class="col-6">
+                        <p class="mb-0"><strong>Kế toán trưởng:</strong></p>
+                        <p class="text-muted">(Ký, họ tên)</p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
