@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Nhom tai khoan (phuc vu xac dinh tai khoan doi ung) -->
+    <record id="tag_cash" model="l10n_vn_tt99.account.tag">
+        <field name="name">Tien mat</field>
+        <field name="code">CASH</field>
+    </record>
+    <record id="tag_bank" model="l10n_vn_tt99.account.tag">
+        <field name="name">Tien gui ngan hang</field>
+        <field name="code">BANK</field>
+    </record>
+    <record id="tag_ar" model="l10n_vn_tt99.account.tag">
+        <field name="name">Phai thu khach hang</field>
+        <field name="code">AR</field>
+    </record>
+    <record id="tag_ap" model="l10n_vn_tt99.account.tag">
+        <field name="name">Phai tra nha cung cap</field>
+        <field name="code">AP</field>
+    </record>
+    <record id="tag_inventory" model="l10n_vn_tt99.account.tag">
+        <field name="name">Hang ton kho</field>
+        <field name="code">INV</field>
+    </record>
+    <record id="tag_revenue" model="l10n_vn_tt99.account.tag">
+        <field name="name">Doanh thu</field>
+        <field name="code">REV</field>
+    </record>
+    <record id="tag_expense" model="l10n_vn_tt99.account.tag">
+        <field name="name">Chi phi / Gia von</field>
+        <field name="code">EXP</field>
+    </record>
+    <record id="tag_tax" model="l10n_vn_tt99.account.tag">
+        <field name="name">Thue</field>
+        <field name="code">TAX</field>
+    </record>
+    <record id="tag_equity" model="l10n_vn_tt99.account.tag">
+        <field name="name">Von / Quy</field>
+        <field name="code">EQ</field>
+    </record>
+</odoo>

@@ -45,43 +45,43 @@ class TestL10nVnTT99LedgerHandlers(common.TransactionCase):
     def test_general_journal_handler_model(self):
         """Test S03a general journal handler exists and has required methods."""
         handler = self.env['l10n_vn_tt99.s03a_general_journal.handler']
-        self.assertTrue(handler)
+        self.assertIsNotNone(handler)
         self.assertIn('_dynamic_lines_generator', dir(handler))
 
     def test_cash_book_handler_model(self):
         """Test S02c cash book handler exists and has required methods."""
         handler = self.env['l10n_vn_tt99.s02c_cash_book.handler']
-        self.assertTrue(handler)
+        self.assertIsNotNone(handler)
         self.assertIn('_dynamic_lines_generator', dir(handler))
 
     def test_sales_book_handler_model(self):
         """Test S07 sales book handler exists and has required methods."""
         handler = self.env['l10n_vn_tt99.s07_sales_book.handler']
-        self.assertTrue(handler)
+        self.assertIsNotNone(handler)
         self.assertIn('_dynamic_lines_generator', dir(handler))
 
     def test_purchase_book_handler_model(self):
         """Test S08 purchase book handler exists and has required methods."""
         handler = self.env['l10n_vn_tt99.s08_purchase_book.handler']
-        self.assertTrue(handler)
+        self.assertIsNotNone(handler)
         self.assertIn('_dynamic_lines_generator', dir(handler))
 
     def test_receivable_handler_model(self):
         """Test S10 receivable ledger handler exists and has required methods."""
         handler = self.env['l10n_vn_tt99.s10_receivable.handler']
-        self.assertTrue(handler)
+        self.assertIsNotNone(handler)
         self.assertIn('_dynamic_lines_generator', dir(handler))
 
     def test_payable_handler_model(self):
         """Test S21 payable ledger handler exists and has required methods."""
         handler = self.env['l10n_vn_tt99.s21_payable.handler']
-        self.assertTrue(handler)
+        self.assertIsNotNone(handler)
         self.assertIn('_dynamic_lines_generator', dir(handler))
 
     def test_bank_handler_model(self):
         """Test S31 bank ledger handler exists and has required methods."""
         handler = self.env['l10n_vn_tt99.s31_bank.handler']
-        self.assertTrue(handler)
+        self.assertIsNotNone(handler)
         self.assertIn('_dynamic_lines_generator', dir(handler))
 
     def test_general_journal_empty_period(self):

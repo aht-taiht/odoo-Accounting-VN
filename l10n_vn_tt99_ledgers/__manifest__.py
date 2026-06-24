@@ -4,7 +4,7 @@
     'category': 'Accounting/Localizations',
     'description': 'Accounting ledgers for Thong tu 99/2025/TT-BTC: S03a General Journal, S02c Cash Book, S07 Sales, S08 Purchase, S10 Receivable, S21 Payable, S31 Bank',
     'author': 'Your Company',
-    'depends': ['account_reports', 'l10n_vn_tt99_core'],
+    'depends': ['account_reports', 'l10n_vn_tt99_core', 'l10n_vn_tt99_counterpart'],
     'data': [
         'security/ir.model.access.csv',
         'data/ledgers_report.xml',

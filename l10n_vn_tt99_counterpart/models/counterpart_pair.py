@@ -1,0 +1,28 @@
+# -*- coding: utf-8 -*-
+from odoo import fields, models
+
+
+class L10nVnTT99CounterpartPair(models.Model):
+    """Cap doi ung phan ra tu mot but toan: (TK No, TK Co, so tien).
+
+    Nguon su that duy nhat cho So Cai / So chi tiet TK. Mot ban ghi the hien quan
+    he song phuong -> ca hai so (ben No va ben Co) doc cung mot dong, khong trung.
+    """
+
+    _name = 'l10n_vn_tt99.counterpart.pair'
+    _description = 'TT99 Counterpart Pair'
+    _order = 'date, move_id, id'
+
+    move_id = fields.Many2one(
+        'account.move', required=True, ondelete='cascade', index=True)
+    date = fields.Date(related='move_id.date', store=True, index=True)
+    company_id = fields.Many2one(
+        'res.company', related='move_id.company_id', store=True, index=True)
+    debit_account_id = fields.Many2one(
+        'account.account', required=True, index=True, string='TK No')
+    credit_account_id = fields.Many2one(
+        'account.account', required=True, index=True, string='TK Co')
+    debit_line_id = fields.Many2one('account.move.line', ondelete='cascade')
+    credit_line_id = fields.Many2one('account.move.line', ondelete='cascade')
+    amount = fields.Monetary()
+    currency_id = fields.Many2one('res.currency', related='company_id.currency_id')

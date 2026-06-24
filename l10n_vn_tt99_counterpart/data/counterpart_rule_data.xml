@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Bang config tag<->tag mac dinh. sequence nho = uu tien cao.
+         Quan he mot-nhieu: moi nhom nguon co the doi ung nhieu nhom. -->
+
+    <!-- Tien mat -->
+    <record id="rule_cash_rev" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_cash"/>
+        <field name="counterpart_tag_id" ref="tag_revenue"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="rule_cash_ar" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_cash"/>
+        <field name="counterpart_tag_id" ref="tag_ar"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="rule_cash_ap" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_cash"/>
+        <field name="counterpart_tag_id" ref="tag_ap"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="rule_cash_exp" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_cash"/>
+        <field name="counterpart_tag_id" ref="tag_expense"/>
+        <field name="sequence">40</field>
+    </record>
+    <record id="rule_cash_tax" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_cash"/>
+        <field name="counterpart_tag_id" ref="tag_tax"/>
+        <field name="sequence">50</field>
+    </record>
+
+    <!-- Tien gui ngan hang (tuong tu tien mat) -->
+    <record id="rule_bank_rev" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_bank"/>
+        <field name="counterpart_tag_id" ref="tag_revenue"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="rule_bank_ar" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_bank"/>
+        <field name="counterpart_tag_id" ref="tag_ar"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="rule_bank_ap" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_bank"/>
+        <field name="counterpart_tag_id" ref="tag_ap"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- Phai thu khach hang -->
+    <record id="rule_ar_rev" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_ar"/>
+        <field name="counterpart_tag_id" ref="tag_revenue"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="rule_ar_tax" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_ar"/>
+        <field name="counterpart_tag_id" ref="tag_tax"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- Phai tra nha cung cap -->
+    <record id="rule_ap_inv" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_ap"/>
+        <field name="counterpart_tag_id" ref="tag_inventory"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="rule_ap_exp" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_ap"/>
+        <field name="counterpart_tag_id" ref="tag_expense"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="rule_ap_tax" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_ap"/>
+        <field name="counterpart_tag_id" ref="tag_tax"/>
+        <field name="sequence">30</field>
+    </record>
+</odoo>

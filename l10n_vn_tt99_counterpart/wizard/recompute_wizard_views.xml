@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_counterpart_recompute_wizard_form" model="ir.ui.view">
+        <field name="name">l10n_vn_tt99.counterpart.recompute.wizard.form</field>
+        <field name="model">l10n_vn_tt99.counterpart.recompute.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Tinh lai TK doi ung">
+                <group>
+                    <field name="company_id"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <p class="text-muted">
+                    De trong tu/den ngay = tinh lai toan bo but toan da ghi so cua cong ty.
+                </p>
+                <footer>
+                    <button name="action_recompute" type="object" string="Tinh lai"
+                            class="btn-primary"/>
+                    <button string="Huy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_counterpart_recompute_wizard" model="ir.actions.act_window">
+        <field name="name">Tinh lai TK doi ung</field>
+        <field name="res_model">l10n_vn_tt99.counterpart.recompute.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_tt99_counterpart_recompute"
+              parent="menu_tt99_counterpart_config"
+              action="action_counterpart_recompute_wizard"
+              sequence="40"/>
+</odoo>
