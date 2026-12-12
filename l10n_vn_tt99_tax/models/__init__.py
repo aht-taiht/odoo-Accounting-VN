@@ -1,3 +1,4 @@
+from . import cit_common
 from . import report_columns
 # -*- coding: utf-8 -*-
 from . import form_01a_gtgt_handler

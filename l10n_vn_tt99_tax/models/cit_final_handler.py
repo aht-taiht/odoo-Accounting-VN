@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 from odoo import models, _
-from datetime import datetime
+from datetime import date, datetime
 
 
 class L10nVnTT99CitFinalHandler(models.AbstractModel):
     _name = 'l10n_vn_tt99.cit_final.handler'
-    _inherit = ['l10n_vn.tax.report.handler', 'l10n_vn_tt99.report.columns.mixin']
+    _inherit = ['l10n_vn.tax.report.handler', 'l10n_vn_tt99.report.columns.mixin', 'l10n_vn_tt99.cit.mixin']
     _description = 'CIT Final Tax Report Handler (Quyết toán TNDN năm)'
 
     def _custom_options_initializer(self, report, options, previous_options=None):
@@ -28,16 +28,15 @@ class L10nVnTT99CitFinalHandler(models.AbstractModel):
         """
         date_from = options.get('date', {}).get('date_from')
         date_to = options.get('date', {}).get('date_to')
-        company_id = self.env.company.id
 
         if isinstance(date_from, str):
             date_from = datetime.strptime(date_from, '%Y-%m-%d').date()
         if isinstance(date_to, str):
             date_to = datetime.strptime(date_to, '%Y-%m-%d').date()
 
-        domain = [('company_id', '=', company_id), ('parent_state', '=', 'posted')]
-        if date_from and date_to:
-            domain += [('date', '>=', date_from), ('date', '<=', date_to)]
+        company = self.env.company
+        domain = self._l10n_vn_cit_domain(company, date_from, date_to)
+        rate = self._l10n_vn_cit_rate(company, date_from or date.today().replace(month=1, day=1))
 
         balances = self._get_account_balances(domain)
         lines = []
@@ -107,13 +106,13 @@ class L10nVnTT99CitFinalHandler(models.AbstractModel):
 
         # 5. Thuế TNDN tính ra (20%)
         idx += 1
-        thue_tndn_tinh_ra = max(thu_nhap_tinh_thue * 0.20, 0)
-        lines.append((idx, self._l10n_vn_line(report, options, 'line_10', _('Thuế TNDN tính ra (20%)'), 1, amount=thue_tndn_tinh_ra)))
+        thue_tndn_tinh_ra = max(thu_nhap_tinh_thue * rate, 0)
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_10', _('Thuế TNDN tính ra (%(rate)s%%)', rate=f'{rate * 100:g}'), 1, amount=thue_tndn_tinh_ra)))
 
         # 6. Thuế TNDN đã nộp trong năm (tạm tính các quý)
         idx += 1
-        # TK 243 - Thuế TNDN tạm nộp trong năm
-        thue_da_nop = abs(balances.get('243', 0))
+        # Phát sinh Nợ TK 3334 trong kỳ (243 là tài sản thuế TNDN hoãn lại, không phải thuế đã nộp)
+        thue_da_nop = self._l10n_vn_cit_paid(company, date_from, date_to)
         lines.append((idx, self._l10n_vn_line(report, options, 'line_11', _('Thuế TNDN đã nộp trong năm'), 1, amount=thue_da_nop)))
 
         # 7. Thuế TNDN còn phải nộp (hoặc nộp thừa)

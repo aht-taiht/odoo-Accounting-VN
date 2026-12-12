@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 from odoo import models, _
-from datetime import datetime
+from datetime import date, datetime
 
 
 class L10nVnTT99CitTemporaryHandler(models.AbstractModel):
     _name = 'l10n_vn_tt99.cit_temporary.handler'
-    _inherit = ['l10n_vn.tax.report.handler', 'l10n_vn_tt99.report.columns.mixin']
+    _inherit = ['l10n_vn.tax.report.handler', 'l10n_vn_tt99.report.columns.mixin', 'l10n_vn_tt99.cit.mixin']
     _description = 'CIT Temporary Tax Report Handler (TNDN tạm tính quý)'
 
     def _custom_options_initializer(self, report, options, previous_options=None):
@@ -26,16 +26,15 @@ class L10nVnTT99CitTemporaryHandler(models.AbstractModel):
         """
         date_from = options.get('date', {}).get('date_from')
         date_to = options.get('date', {}).get('date_to')
-        company_id = self.env.company.id
 
         if isinstance(date_from, str):
             date_from = datetime.strptime(date_from, '%Y-%m-%d').date()
         if isinstance(date_to, str):
             date_to = datetime.strptime(date_to, '%Y-%m-%d').date()
 
-        domain = [('company_id', '=', company_id), ('parent_state', '=', 'posted')]
-        if date_from and date_to:
-            domain += [('date', '>=', date_from), ('date', '<=', date_to)]
+        company = self.env.company
+        domain = self._l10n_vn_cit_domain(company, date_from, date_to)
+        rate = self._l10n_vn_cit_rate(company, date_from or date.today().replace(month=1, day=1))
 
         balances = self._get_account_balances(domain)
         lines = []
@@ -72,10 +71,8 @@ class L10nVnTT99CitTemporaryHandler(models.AbstractModel):
         lines.append((idx, self._l10n_vn_line(report, options, 'section_B', _('B. Các khoản điều chỉnh tăng'), 0)))
 
         # Các khoản chi không được trừ theo TT99
-        # TK 6429 - Chi phí không được khấu trừ
-        dieu_chinh_tang = balances.get('6429', 0) if '6429' in balances else 0
-        if not dieu_chinh_tang:
-            dieu_chinh_tang = 0
+        # Chi phí không được trừ: chưa có nguồn số liệu (TK 6429 không có trong hệ thống TK); nhập tay ở GĐ3.
+        dieu_chinh_tang = 0
 
         idx += 1
         lines.append((idx, self._l10n_vn_line(report, options, 'line_B1', _('1. Chi phí không được khấu trừ'), 1, amount=dieu_chinh_tang)))
@@ -94,10 +91,10 @@ class L10nVnTT99CitTemporaryHandler(models.AbstractModel):
         thu_nhap_chiu_thue = thu_nhap_tinh_thue + dieu_chinh_tang - thu_nhap_mien_thue
         lines.append((idx, self._l10n_vn_line(report, options, 'total_D', _('D. Thu nhập chịu thuế (A + B - C)'), 0, amount=thu_nhap_chiu_thue)))
 
-        # E. Thuế TNDN phải nộp (20% standard rate)
+        # E. Thuế TNDN phải nộp: thuế suất theo doanh thu năm trước (Luật 67/2025/QH15 Đ10), không âm
         idx += 1
-        thue_tndn_phai_nop = thu_nhap_chiu_thue * 0.20
-        lines.append((idx, self._l10n_vn_line(report, options, 'total_E', _('E. Thuế TNDN phải nộp (20%)'), 0, amount=thue_tndn_phai_nop)))
+        thue_tndn_phai_nop = max(thu_nhap_chiu_thue * rate, 0)
+        lines.append((idx, self._l10n_vn_line(report, options, 'total_E', _('E. Thuế TNDN phải nộp (%(rate)s%%)', rate=f'{rate * 100:g}'), 0, amount=thue_tndn_phai_nop)))
 
         return lines
 
