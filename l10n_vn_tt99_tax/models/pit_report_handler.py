@@ -5,7 +5,7 @@ from datetime import datetime
 
 class L10nVnTT99PitReportHandler(models.AbstractModel):
     _name = 'l10n_vn_tt99.pit_report.handler'
-    _inherit = ['l10n_vn.tax.report.handler']
+    _inherit = ['l10n_vn.tax.report.handler', 'l10n_vn_tt99.report.columns.mixin']
     _description = 'PIT Report Handler (Thuế thu nhập cá nhân)'
 
     def _custom_options_initializer(self, report, options, previous_options=None):
@@ -78,93 +78,43 @@ class L10nVnTT99PitReportHandler(models.AbstractModel):
         lines = []
         idx = 0
 
-        def col(value, css=None):
-            result = {'name': value if value else 0}
-            if css:
-                result['css_class'] = css
-            return [result]
 
         # Section A: Summary of PIT liability
         idx += 1
-        lines.append((idx, {
-            'id': 'section~A',
-            'name': _('A. Tổng hợp thuế TNCN'),
-            'level': 0,
-            'columns': col(0),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'section_A', _('A. Tổng hợp thuế TNCN'), 0)))
 
         # Get PIT data from payroll
         pit_data = self._get_pit_summary(company_id, date_from, date_to)
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~A1',
-            'name': _('1. Tổng số lao động'),
-            'level': 1,
-            'columns': col(pit_data.get('employee_count', 0)),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_A1', _('1. Tổng số lao động'), 1, income=pit_data.get('employee_count', 0))))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~A2',
-            'name': _('2. Tổng thu nhập trước thuế'),
-            'level': 1,
-            'columns': col(pit_data.get('total_gross_income', 0)),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_A2', _('2. Tổng thu nhập trước thuế'), 1, income=pit_data.get('total_gross_income', 0))))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~A3',
-            'name': _('3. Tổng thu nhập chịu thuế'),
-            'level': 1,
-            'columns': col(pit_data.get('total_taxable_income', 0)),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_A3', _('3. Tổng thu nhập chịu thuế'), 1, income=pit_data.get('total_taxable_income', 0))))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~A4',
-            'name': _('4. Tổng thuế TNCN phải nộp'),
-            'level': 1,
-            'columns': col(pit_data.get('total_pit', 0), 'bold'),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_A4', _('4. Tổng thuế TNCN phải nộp'), 1, tax=pit_data.get('total_pit', 0))))
 
         # Section B: Tax brackets breakdown
         idx += 1
-        lines.append((idx, {
-            'id': 'section~B',
-            'name': _('B. Thuế TNCN theo biểu thuế lũy tiến'),
-            'level': 0,
-            'columns': col(0),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'section_B', _('B. Thuế TNCN theo biểu thuế lũy tiến'), 0)))
 
         brackets = self._get_pit_brackets(company_id)
 
         for code, name, floor, ceiling in brackets:
             idx += 1
             bracket_tax = pit_data.get(f'bracket_{code}', 0)
-            lines.append((idx, {
-                'id': f'line~B_{code}',
-                'name': name,
-                'level': 1,
-                'columns': col(bracket_tax),
-            }))
+            lines.append((idx, self._l10n_vn_line(report, options, f'line_B_{code}', name, 1, tax=bracket_tax)))
 
         # Section C: PIT already withheld
         idx += 1
-        lines.append((idx, {
-            'id': 'section~C',
-            'name': _('C. Thuế đã khấu trừ/nộp trong kỳ'),
-            'level': 0,
-            'columns': col(0),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'section_C', _('C. Thuế đã khấu trừ/nộp trong kỳ'), 0)))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~C1',
-            'name': _('1. Thuế TNCN đã khấu trừ'),
-            'level': 1,
-            'columns': col(pit_data.get('total_pit', 0)),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_C1', _('1. Thuế TNCN đã khấu trừ'), 1, tax=pit_data.get('total_pit', 0))))
 
         return lines
 

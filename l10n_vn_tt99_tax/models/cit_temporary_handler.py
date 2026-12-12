@@ -5,7 +5,7 @@ from datetime import datetime
 
 class L10nVnTT99CitTemporaryHandler(models.AbstractModel):
     _name = 'l10n_vn_tt99.cit_temporary.handler'
-    _inherit = ['l10n_vn.tax.report.handler']
+    _inherit = ['l10n_vn.tax.report.handler', 'l10n_vn_tt99.report.columns.mixin']
     _description = 'CIT Temporary Tax Report Handler (TNDN tạm tính quý)'
 
     def _custom_options_initializer(self, report, options, previous_options=None):
@@ -49,11 +49,6 @@ class L10nVnTT99CitTemporaryHandler(models.AbstractModel):
                 return -val
             return val
 
-        def col(value, css=None):
-            result = {'name': value if value else 0}
-            if css:
-                result['css_class'] = css
-            return [result]
 
         # A. Thu nhập tính thuế = Doanh thu - Giá vốn
         doanh_thu = net('511') + net('515') + net('711')
@@ -61,45 +56,20 @@ class L10nVnTT99CitTemporaryHandler(models.AbstractModel):
         thu_nhap_tinh_thue = doanh_thu - gia_von
 
         idx += 1
-        lines.append((idx, {
-            'id': 'section~A',
-            'name': _('A. Thu nhập tính thuế'),
-            'level': 0,
-            'columns': col(0),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'section_A', _('A. Thu nhập tính thuế'), 0)))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~A1',
-            'name': _('1. Doanh thu accounting'),
-            'level': 1,
-            'columns': col(doanh_thu),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_A1', _('1. Doanh thu accounting'), 1, amount=doanh_thu)))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~A2',
-            'name': _('2. Chi phí được trừ'),
-            'level': 1,
-            'columns': col(gia_von),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_A2', _('2. Chi phí được trừ'), 1, amount=gia_von)))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'total~A',
-            'name': _('Thu nhập tính thuế (A = Doanh thu - Chi phí)'),
-            'level': 1,
-            'columns': col(thu_nhap_tinh_thue, 'bold'),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'total_A', _('Thu nhập tính thuế (A = Doanh thu - Chi phí)'), 1, amount=thu_nhap_tinh_thue)))
 
         # B. Các khoản điều chỉnh tăng
         idx += 1
-        lines.append((idx, {
-            'id': 'section~B',
-            'name': _('B. Các khoản điều chỉnh tăng'),
-            'level': 0,
-            'columns': col(0),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'section_B', _('B. Các khoản điều chỉnh tăng'), 0)))
 
         # Các khoản chi không được trừ theo TT99
         # TK 6429 - Chi phí không được khấu trừ
@@ -108,51 +78,26 @@ class L10nVnTT99CitTemporaryHandler(models.AbstractModel):
             dieu_chinh_tang = 0
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~B1',
-            'name': _('1. Chi phí không được khấu trừ'),
-            'level': 1,
-            'columns': col(dieu_chinh_tang),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_B1', _('1. Chi phí không được khấu trừ'), 1, amount=dieu_chinh_tang)))
 
         # C. Các khoản điều chỉnh giảm
         idx += 1
-        lines.append((idx, {
-            'id': 'section~C',
-            'name': _('C. Các khoản điều chỉnh giảm'),
-            'level': 0,
-            'columns': col(0),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'section_C', _('C. Các khoản điều chỉnh giảm'), 0)))
 
         # Thu nhập miễn thuế (TK 5118, 5158, 7118)
         thu_nhap_mien_thue = 0
         idx += 1
-        lines.append((idx, {
-            'id': 'line~C1',
-            'name': _('1. Thu nhập miễn thuế'),
-            'level': 1,
-            'columns': col(thu_nhap_mien_thue),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_C1', _('1. Thu nhập miễn thuế'), 1, amount=thu_nhap_mien_thue)))
 
         # D. Thu nhập chịu thuế
         idx += 1
         thu_nhap_chiu_thue = thu_nhap_tinh_thue + dieu_chinh_tang - thu_nhap_mien_thue
-        lines.append((idx, {
-            'id': 'total~D',
-            'name': _('D. Thu nhập chịu thuế (A + B - C)'),
-            'level': 0,
-            'columns': col(thu_nhap_chiu_thue, 'bold'),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'total_D', _('D. Thu nhập chịu thuế (A + B - C)'), 0, amount=thu_nhap_chiu_thue)))
 
         # E. Thuế TNDN phải nộp (20% standard rate)
         idx += 1
         thue_tndn_phai_nop = thu_nhap_chiu_thue * 0.20
-        lines.append((idx, {
-            'id': 'total~E',
-            'name': _('E. Thuế TNDN phải nộp (20%)'),
-            'level': 0,
-            'columns': col(thue_tndn_phai_nop, 'bold'),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'total_E', _('E. Thuế TNDN phải nộp (20%)'), 0, amount=thue_tndn_phai_nop)))
 
         return lines
 

@@ -5,7 +5,7 @@ from datetime import datetime
 
 class L10nVnTT99CitFinalHandler(models.AbstractModel):
     _name = 'l10n_vn_tt99.cit_final.handler'
-    _inherit = ['l10n_vn.tax.report.handler']
+    _inherit = ['l10n_vn.tax.report.handler', 'l10n_vn_tt99.report.columns.mixin']
     _description = 'CIT Final Tax Report Handler (Quyết toán TNDN năm)'
 
     def _custom_options_initializer(self, report, options, previous_options=None):
@@ -50,11 +50,6 @@ class L10nVnTT99CitFinalHandler(models.AbstractModel):
                 return -val
             return val
 
-        def col(value, css=None):
-            result = {'name': value if value else 0}
-            if css:
-                result['css_class'] = css
-            return [result]
 
         # 1. Tổng thu nhập (doanh thu các loại)
         dt_ban_hang = net('511')
@@ -63,36 +58,16 @@ class L10nVnTT99CitFinalHandler(models.AbstractModel):
         tong_thu_nhap = dt_ban_hang + dt_tai_chinh + thu_nhap_khac
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~01',
-            'name': _('1. Doanh thu bán hàng và cung cấp dịch vụ'),
-            'level': 1,
-            'columns': col(dt_ban_hang),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_01', _('1. Doanh thu bán hàng và cung cấp dịch vụ'), 1, amount=dt_ban_hang)))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~02',
-            'name': _('2. Doanh thu hoạt động tài chính'),
-            'level': 1,
-            'columns': col(dt_tai_chinh),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_02', _('2. Doanh thu hoạt động tài chính'), 1, amount=dt_tai_chinh)))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~03',
-            'name': _('3. Thu nhập khác'),
-            'level': 1,
-            'columns': col(thu_nhap_khac),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_03', _('3. Thu nhập khác'), 1, amount=thu_nhap_khac)))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'total~1',
-            'name': _('Tổng thu nhập'),
-            'level': 1,
-            'columns': col(tong_thu_nhap, 'bold'),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'total_1', _('Tổng thu nhập'), 1, amount=tong_thu_nhap)))
 
         # 2. Tổng chi phí được trừ
         cp_gia_von = net('632')
@@ -103,103 +78,48 @@ class L10nVnTT99CitFinalHandler(models.AbstractModel):
         tong_chi_phi = cp_gia_von + cp_tai_chinh + cp_ban_hang + cp_ql + cp_khac
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~04',
-            'name': _('4. Giá vốn hàng bán'),
-            'level': 1,
-            'columns': col(cp_gia_von),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_04', _('4. Giá vốn hàng bán'), 1, amount=cp_gia_von)))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~05',
-            'name': _('5. Chi phí tài chính'),
-            'level': 1,
-            'columns': col(cp_tai_chinh),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_05', _('5. Chi phí tài chính'), 1, amount=cp_tai_chinh)))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~06',
-            'name': _('6. Chi phí bán hàng'),
-            'level': 1,
-            'columns': col(cp_ban_hang),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_06', _('6. Chi phí bán hàng'), 1, amount=cp_ban_hang)))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~07',
-            'name': _('7. Chi phí quản lý doanh nghiệp'),
-            'level': 1,
-            'columns': col(cp_ql),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_07', _('7. Chi phí quản lý doanh nghiệp'), 1, amount=cp_ql)))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'line~08',
-            'name': _('8. Chi phí khác'),
-            'level': 1,
-            'columns': col(cp_khac),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_08', _('8. Chi phí khác'), 1, amount=cp_khac)))
 
         idx += 1
-        lines.append((idx, {
-            'id': 'total~2',
-            'name': _('Tổng chi phí được trừ'),
-            'level': 1,
-            'columns': col(tong_chi_phi, 'bold'),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'total_2', _('Tổng chi phí được trừ'), 1, amount=tong_chi_phi)))
 
         # 3. Thu nhập miễn thuế
         thu_nhap_mien_thue = 0
         idx += 1
-        lines.append((idx, {
-            'id': 'line~09',
-            'name': _('9. Thu nhập miễn thuế'),
-            'level': 1,
-            'columns': col(thu_nhap_mien_thue),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_09', _('9. Thu nhập miễn thuế'), 1, amount=thu_nhap_mien_thue)))
 
         # 4. Thu nhập tính thuế
         idx += 1
         thu_nhap_tinh_thue = tong_thu_nhap - tong_chi_phi - thu_nhap_mien_thue
-        lines.append((idx, {
-            'id': 'total~4',
-            'name': _('Thu nhập tính thuế'),
-            'level': 0,
-            'columns': col(thu_nhap_tinh_thue, 'bold'),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'total_4', _('Thu nhập tính thuế'), 0, amount=thu_nhap_tinh_thue)))
 
         # 5. Thuế TNDN tính ra (20%)
         idx += 1
         thue_tndn_tinh_ra = max(thu_nhap_tinh_thue * 0.20, 0)
-        lines.append((idx, {
-            'id': 'line~10',
-            'name': _('Thuế TNDN tính ra (20%)'),
-            'level': 1,
-            'columns': col(thue_tndn_tinh_ra),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_10', _('Thuế TNDN tính ra (20%)'), 1, amount=thue_tndn_tinh_ra)))
 
         # 6. Thuế TNDN đã nộp trong năm (tạm tính các quý)
         idx += 1
         # TK 243 - Thuế TNDN tạm nộp trong năm
         thue_da_nop = abs(balances.get('243', 0))
-        lines.append((idx, {
-            'id': 'line~11',
-            'name': _('Thuế TNDN đã nộp trong năm'),
-            'level': 1,
-            'columns': col(thue_da_nop),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'line_11', _('Thuế TNDN đã nộp trong năm'), 1, amount=thue_da_nop)))
 
         # 7. Thuế TNDN còn phải nộp (hoặc nộp thừa)
         idx += 1
         thue_con_phai_nop = thue_tndn_tinh_ra - thue_da_nop
-        lines.append((idx, {
-            'id': 'total~7',
-            'name': _('Thuế TNDN còn phải nộp (hoặc nộp thừa)'),
-            'level': 0,
-            'columns': col(thue_con_phai_nop, 'bold'),
-        }))
+        lines.append((idx, self._l10n_vn_line(report, options, 'total_7', _('Thuế TNDN còn phải nộp (hoặc nộp thừa)'), 0, amount=thue_con_phai_nop)))
 
         return lines
 

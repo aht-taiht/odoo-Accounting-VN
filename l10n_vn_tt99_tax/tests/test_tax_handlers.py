@@ -66,33 +66,27 @@ class TestL10nVnTT99TaxHandlers(common.TransactionCase):
     def test_cit_temporary_dynamic_lines(self):
         """Test CIT temporary handler returns list of line tuples."""
         handler = self.env['l10n_vn_tt99.cit_temporary.handler']
-        report = self.env['account.report'].browse()
-        options = {
-            'date': {'date_from': '2025-01-01', 'date_to': '2025-03-31'},
-            'company_ids': [self.company.id],
-        }
+        # Odoo 19 hands the generator a real report and the options it built.
+        report = self.env.ref('l10n_vn_tt99_tax.cit_temporary_report').with_company(self.company)
+        options = report.get_options({'date': {'date_from': '2025-01-01', 'date_to': '2025-03-31', 'filter': 'custom', 'mode': 'range'}})
         lines = handler._dynamic_lines_generator(report, options, {})
         self.assertIsInstance(lines, list)
 
     def test_cit_final_dynamic_lines(self):
         """Test CIT final handler returns list of line tuples."""
         handler = self.env['l10n_vn_tt99.cit_final.handler']
-        report = self.env['account.report'].browse()
-        options = {
-            'date': {'date_from': '2025-01-01', 'date_to': '2025-12-31'},
-            'company_ids': [self.company.id],
-        }
+        # Odoo 19 hands the generator a real report and the options it built.
+        report = self.env.ref('l10n_vn_tt99_tax.cit_final_report').with_company(self.company)
+        options = report.get_options({'date': {'date_from': '2025-01-01', 'date_to': '2025-12-31', 'filter': 'custom', 'mode': 'range'}})
         lines = handler._dynamic_lines_generator(report, options, {})
         self.assertIsInstance(lines, list)
 
     def test_pit_report_dynamic_lines(self):
         """Test PIT report handler returns list of line tuples."""
         handler = self.env['l10n_vn_tt99.pit_report.handler']
-        report = self.env['account.report'].browse()
-        options = {
-            'date': {'date_from': '2025-01-01', 'date_to': '2025-12-31'},
-            'company_ids': [self.company.id],
-        }
+        # Odoo 19 hands the generator a real report and the options it built.
+        report = self.env.ref('l10n_vn_tt99_tax.pit_report').with_company(self.company)
+        options = report.get_options({'date': {'date_from': '2025-01-01', 'date_to': '2025-12-31', 'filter': 'custom', 'mode': 'range'}})
         lines = handler._dynamic_lines_generator(report, options, {})
         self.assertIsInstance(lines, list)
 
@@ -157,10 +151,8 @@ class TestL10nVnTT99TaxHandlers(common.TransactionCase):
     def test_vat_invoice_listing_dynamic_lines(self):
         """Test VAT invoice listing handler returns list of line tuples."""
         handler = self.env['l10n_vn_tt99.vat_invoice_listing.handler']
-        report = self.env['account.report'].browse()
-        options = {
-            'date': {'date_from': '2025-01-01', 'date_to': '2025-03-31'},
-            'company_ids': [self.company.id],
-        }
+        # Odoo 19 hands the generator a real report and the options it built.
+        report = self.env.ref('l10n_vn_tt99_tax.vat_invoice_sales_report').with_company(self.company)
+        options = report.get_options({'date': {'date_from': '2025-01-01', 'date_to': '2025-03-31', 'filter': 'custom', 'mode': 'range'}})
         lines = handler._dynamic_lines_generator(report, options, {})
         self.assertIsInstance(lines, list)
