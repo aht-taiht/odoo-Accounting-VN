@@ -1,6 +1,6 @@
 {
     'name': 'Vietnam TT99 Migration Wizard',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Accounting/Localisation',
     'summary': 'Chuyen doi so du ke toan theo Thong tu 99/2025/TT-BTC',
     'description': """
@@ -9,11 +9,8 @@
         ======================================
         Migrate account balances to comply with TT99/2025/TT-BTC
 
-        Transfers:
-        - 3388 -> 332 (Co tuc)
-        - 2413 -> 2414 (Nang cap TSCD)
-        - 441 -> 4118 (Von khac)
-        - 466 -> 4118 (Von khac)
+        A wizard proposes the TT99 transfers (TT 99/2025/TT-BTC Đ29-30) whose source account exists
+        with a balance; the accountant enters the detail amount, reviews the draft entry and posts it.
     """,
     'author': 'Your Company',
     'website': '',
@@ -26,7 +23,6 @@
         'security/ir.model.access.csv',
         'data/migration_wizard.xml',
     ],
-    'post_init_hook': 'post_init_hook',
     'installable': True,
     'application': False,
     'auto_install': False,

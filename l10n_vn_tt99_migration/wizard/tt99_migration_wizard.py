@@ -1,85 +1,147 @@
 # -*- coding: utf-8 -*-
-from odoo import api, fields, models, _
+from odoo import Command, _, api, fields, models
+from odoo.exceptions import UserError
+
+# TT 99/2025/TT-BTC Đ29 k1, Đ30 k3: (TT200 source code, TT99 target code). Only the detail part of 338
+# (dividends, profit payable) and of 2413 (upgrade/renovation in progress) moves: the accountant enters it.
+SUGGESTED_PAIRS = [
+    ('3388', '332'),
+    ('2413', '2414'),
+    ('441', '4118'),
+    ('466', '4118'),
+    ('138', '2281'),
+    ('412', '4211'),
+]
 
 
 class TT99MigrationWizard(models.TransientModel):
     _name = 'l10n_vn_tt99.migration.wizard'
     _description = 'Migration Wizard for TT99 Balance Transfer'
+    _check_company_auto = True
 
-    transfer_3388_to_332 = fields.Boolean('Chuyen 3388 -> 332 (Co tuc)', default=True)
-    transfer_2413_to_2414 = fields.Boolean('Chuyen 2413 -> 2414 (Nang cap TSCD)', default=True)
-    transfer_441_to_4118 = fields.Boolean('Chuyen 441 -> 4118 (Von khac)', default=True)
-    transfer_466_to_4118 = fields.Boolean('Chuyen 466 -> 4118 (Von khac)', default=True)
-    notes = fields.Text('Ghi chu', readonly=True)
-    message = fields.Text('Thong bao', readonly=True)
+    company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company)
+    date = fields.Date(
+        required=True, default=lambda self: fields.Date.context_today(self).replace(month=1, day=1),
+        help="Date of the transfer entry, usually the first day TT99 applies. Balances are taken before it.")
+    journal_id = fields.Many2one(
+        'account.journal', required=True, check_company=True, domain="[('type', '=', 'general')]",
+        compute='_compute_journal_id', store=True, readonly=False, precompute=True)
+    line_ids = fields.One2many(
+        'l10n_vn_tt99.migration.wizard.line', 'wizard_id', default=lambda self: self._default_line_ids())
 
-    def action_preview(self):
-        """Preview affected accounts before transfer."""
-        env = self.env
-        msg = "=== PREVIEW CHUYEN DOI SO DU TT99 ===\n\n"
-        for code in ['3388', '2413', '441', '466']:
-            # Use exact match (=) to avoid matching sub-accounts
-            acc = env['account.account'].search([('code', '=', code)], limit=1)
-            if acc:
-                msg += "- TK %s: %s -> So du: %s\n" % (code, acc.name, acc.balance)
-        self.message = msg
+    @api.depends('company_id')
+    def _compute_journal_id(self):
+        for wizard in self:
+            wizard.journal_id = self.env['account.journal'].search([
+                *self.env['account.journal']._check_company_domain(wizard.company_id),
+                ('type', '=', 'general'),
+            ], limit=1)
+
+    def _find_account(self, company, code):
+        # Odoo pads template codes shorter than the chart's code length with zeros (VN chart: 4 digits,
+        # so TT99 account 332 is created as 3320): try the code as written, then padded.
+        candidates = [code] + ([code.ljust(4, '0')] if len(code) < 4 else [])
+        for candidate in candidates:
+            account = self.env['account.account'].search([
+                *self.env['account.account']._check_company_domain(company), ('code', '=', candidate)], limit=1)
+            if account:
+                return account
+        return self.env['account.account']
+
+    def _account_balance(self, account, company, date):
+        """Signed balance (debit positive) of posted lines of `account` before `date`."""
+        if not account or not company or not date:
+            return 0.0
+        [(total,)] = self.env['account.move.line']._read_group(
+            [('account_id', '=', account.id), ('company_id', '=', company.id),
+             ('parent_state', '=', 'posted'), ('date', '<', date)],
+            aggregates=['balance:sum'])
+        return total or 0.0
+
+    def _default_line_ids(self):
+        company = self.env.company
+        date = fields.Date.context_today(self).replace(month=1, day=1)
+        commands = []
+        for source_code, target_code in SUGGESTED_PAIRS:
+            source = self._find_account(company, source_code)
+            target = self._find_account(company, target_code)
+            if source and target and self._account_balance(source, company, date):
+                commands.append(Command.create({'source_account_id': source.id, 'target_account_id': target.id}))
+        return commands
+
+    def action_create_entries(self):
+        """Create one draft entry moving each line's amount, and log each pair so it cannot run twice."""
+        self.ensure_one()
+        lines = self.line_ids.filtered('amount')
+        if not lines:
+            raise UserError(_("There is nothing to transfer."))
+        currency = self.company_id.currency_id
+        Log = self.env['l10n_vn_tt99.transfer.log']
+        done = Log.search([('company_id', '=', self.company_id.id)])
+        done_pairs = {(log.source_account_id, log.target_account_id) for log in done}
+        for line in lines:
+            if (line.source_account_id, line.target_account_id) in done_pairs:
+                raise UserError(_("%(source)s → %(target)s has already been transferred for %(company)s.",
+                                  source=line.source_account_id.display_name,
+                                  target=line.target_account_id.display_name, company=self.company_id.name))
+            if currency.compare_amounts(line.amount, 0) < 0 or currency.compare_amounts(line.amount, abs(line.balance)) > 0:
+                raise UserError(_("The amount to transfer from %(source)s must be between 0 and its balance %(balance)s.",
+                                  source=line.source_account_id.display_name, balance=abs(line.balance)))
+
+        move_lines = []
+        for line in lines:
+            name = _("TT99 transfer %(source)s → %(target)s",
+                     source=line.source_account_id.code, target=line.target_account_id.code)
+            # A debit balance leaves the source by a credit; a credit balance by a debit.
+            out_debit, out_credit = (0.0, line.amount) if line.balance > 0 else (line.amount, 0.0)
+            move_lines += [
+                Command.create({'account_id': line.source_account_id.id, 'name': name,
+                                'debit': out_debit, 'credit': out_credit}),
+                Command.create({'account_id': line.target_account_id.id, 'name': name,
+                                'debit': out_credit, 'credit': out_debit}),
+            ]
+        move = self.env['account.move'].create({
+            'journal_id': self.journal_id.id,
+            'date': self.date,
+            'ref': _("TT99 balance transfer (TT 99/2025/TT-BTC art. 29-30)"),
+            'line_ids': move_lines,
+        })
+        Log.create([{
+            'company_id': self.company_id.id,
+            'source_account_id': line.source_account_id.id,
+            'target_account_id': line.target_account_id.id,
+            'amount': line.amount,
+            'move_id': move.id,
+        } for line in lines])
         return {
             'type': 'ir.actions.act_window',
-            'name': 'TT99 Migration',
+            'res_model': 'account.move',
+            'res_id': move.id,
             'view_mode': 'form',
-            'target': 'new',
-            'res_model': 'l10n_vn_tt99.migration.wizard',
-            'res_id': self.id,
         }
 
-    def action_execute(self):
-        """Execute balance transfer."""
-        env = self.env
-        msg = "=== DA THUC HIEN CHUYEN DOI ===\n\n"
-        transfers = [
-            (self.transfer_3388_to_332, '3388', '332'),
-            (self.transfer_2413_to_2414, '2413', '2414'),
-            (self.transfer_441_to_4118, '441', '4118'),
-            (self.transfer_466_to_4118, '466', '4118'),
-        ]
-        for transfer, code, target in transfers:
-            if transfer:
-                # Use exact match (=) instead of =like to avoid matching sub-accounts
-                old_acc = env['account.account'].search([('code', '=', code)], limit=1)
-                new_acc = env['account.account'].search([('code', '=', str(target))], limit=1)
-                if old_acc and new_acc:
-                    bal = old_acc.balance
-                    if bal:
-                        journal = env['account.journal'].search([('type', '=', 'general')], limit=1)
-                        move = env['account.move'].create({
-                            'journal_id': journal.id,
-                            'date': fields.Date.today(),
-                            'ref': 'Chuyen %s -> %s (TT99)' % (code, target),
-                            'line_ids': [
-                                (0, 0, {
-                                    'account_id': old_acc.id,
-                                    'debit': bal if bal > 0 else 0,
-                                    'credit': abs(bal) if bal < 0 else 0,
-                                    'name': 'Chuyen %s -> %s' % (code, target),
-                                }),
-                                (0, 0, {
-                                    'account_id': new_acc.id,
-                                    'credit': bal if bal > 0 else 0,
-                                    'debit': abs(bal) if bal < 0 else 0,
-                                    'name': 'Chuyen %s -> %s' % (code, target),
-                                }),
-                            ],
-                        })
-                        move.action_post()
-                        old_acc.active = False
-                        msg += "- Da chuyen TK %s sang %s: %s\n" % (code, target, bal)
-        self.message = msg + "\n=== HOAN TAT ==="
-        self.notes = "Migration completed successfully"
-        return {
-            'type': 'ir.actions.act_window',
-            'name': 'TT99 Migration',
-            'view_mode': 'form',
-            'target': 'new',
-            'res_model': 'l10n_vn_tt99.migration.wizard',
-            'res_id': self.id,
-        }
+
+class TT99MigrationWizardLine(models.TransientModel):
+    _name = 'l10n_vn_tt99.migration.wizard.line'
+    _description = 'TT99 balance transfer line'
+
+    wizard_id = fields.Many2one('l10n_vn_tt99.migration.wizard', required=True, ondelete='cascade')
+    company_id = fields.Many2one(related='wizard_id.company_id')
+    currency_id = fields.Many2one(related='wizard_id.company_id.currency_id')
+    source_account_id = fields.Many2one('account.account', required=True, check_company=True)
+    target_account_id = fields.Many2one('account.account', required=True, check_company=True)
+    balance = fields.Monetary(compute='_compute_balance', currency_field='currency_id',
+                              help="Balance before the transfer date; positive is a debit balance.")
+    amount = fields.Monetary(compute='_compute_amount', store=True, readonly=False, currency_field='currency_id',
+                             help="Detail amount to transfer, at most the balance.")
+
+    @api.depends('source_account_id', 'wizard_id.date', 'wizard_id.company_id')
+    def _compute_balance(self):
+        for line in self:
+            line.balance = line.wizard_id._account_balance(
+                line.source_account_id, line.wizard_id.company_id, line.wizard_id.date)
+
+    @api.depends('balance')
+    def _compute_amount(self):
+        for line in self:
+            line.amount = abs(line.balance)

@@ -5,23 +5,30 @@
         <field name="name">l10n_vn_tt99.migration.wizard.form</field>
         <field name="model">l10n_vn_tt99.migration.wizard</field>
         <field name="arch" type="xml">
-            <form string="Chuyen doi so du TT99">
+            <form string="Chuyển đổi số dư TT99">
                 <group>
-                    <group string="Tai khoan chuyen doi">
-                        <field name="transfer_3388_to_332"/>
-                        <field name="transfer_2413_to_2414"/>
-                        <field name="transfer_441_to_4118"/>
-                        <field name="transfer_466_to_4118"/>
-                    </group>
-                    <group string="Thong tin">
-                        <field name="notes" invisible="1"/>
-                        <field name="message" nolabel="1" colspan="2" readonly="1"/>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="date"/>
+                        <field name="journal_id"/>
                     </group>
                 </group>
+                <p class="text-muted">
+                    Chỉ chuyển phần chi tiết theo TT 99/2025/TT-BTC Điều 29-30 (ví dụ phần cổ tức của 338 sang 332).
+                    Bút toán được tạo ở trạng thái nháp để kế toán kiểm tra trước khi ghi sổ.
+                </p>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="source_account_id"/>
+                        <field name="target_account_id"/>
+                        <field name="balance"/>
+                        <field name="amount"/>
+                        <field name="currency_id" column_invisible="True"/>
+                    </list>
+                </field>
                 <footer>
-                    <button name="action_preview" string="Xem truoc" type="object" class="btn-primary"/>
-                    <button name="action_execute" string="Thuc hien" type="object" class="btn-primary"/>
-                    <button string="Huy" class="btn-secondary" special="cancel"/>
+                    <button name="action_create_entries" string="Tạo bút toán nháp" type="object" class="btn-primary"/>
+                    <button string="Huỷ" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>
