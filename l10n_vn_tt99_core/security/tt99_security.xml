@@ -12,11 +12,4 @@
         <field name="comment">Can configure TT99 settings, approve migrations, manage retail methods</field>
     </record>
 
-    <!-- Record Rules for Multi-Company Safety -->
-    <record id="rule_tt99_report_multi_company" model="ir.rule">
-        <field name="name">TT99 Reports: Multi-Company</field>
-        <field name="model_id" ref="account.model_account_move_line"/>
-        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-        <field name="groups" eval="[(4, ref('group_tt99_user'))]"/>
-    </record>
 </odoo>

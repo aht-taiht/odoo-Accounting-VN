@@ -1,6 +1,6 @@
 {
     'name': 'Vietnam - Thong tu 99 Core',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Accounting/Localizations',
     'description': 'Core module for Thong tu 99/2025/TT-BTC compliance - Menu, security groups, configuration',
     'depends': ['account'],
