@@ -27,8 +27,8 @@ class TestB03DNCashFlow(TransactionCase):
         """Test that default opening date filter is 'year' for TT99."""
         self.assertEqual(
             self.report.default_opening_date_filter,
-            'year',
-            "Default filter should be 'year' for TT99 annual reports"
+            'this_year',
+            "Default filter should be 'this_year' for TT99 annual reports (Odoo 19 has no 'year')"
         )
 
     def test_04_country_is_vietnam(self):
@@ -65,8 +65,8 @@ class TestB09DNFinancialNotes(TransactionCase):
         """Test that default opening date filter is 'year' for TT99."""
         self.assertEqual(
             self.report.default_opening_date_filter,
-            'year',
-            "Default filter should be 'year' for TT99 annual reports"
+            'this_year',
+            "Default filter should be 'this_year' for TT99 annual reports (Odoo 19 has no 'year')"
         )
 
     def test_13_country_is_vietnam(self):

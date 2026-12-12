@@ -6,14 +6,14 @@ class StockPickingTT99(models.Model):
     _inherit = 'stock.picking'
 
     tt99_slip_type = fields.Selection([
-        ('in', _('Phieu nhap kho')),
-        ('out', _('Phieu xuat kho')),
-    ], string=_('Loai phieu'), default='in')
-    tt99_slip_number = fields.Char(_('So phieu'), index=True, copy=False)
-    tt99_slip_date = fields.Date(_('Ngay phieu'))
-    tt99_slip_reason = fields.Text(_('Noi dung'))
-    tt99_slip_prepared_by = fields.Many2one('res.users', string=_('Nguoi lap'), default=lambda self: self.env.user)
-    tt99_slip_approver = fields.Many2one('res.users', string=_('Nguoi duyet'))
+        ('in', 'Phieu nhap kho'),
+        ('out', 'Phieu xuat kho'),
+    ], string='Loai phieu', default='in')
+    tt99_slip_number = fields.Char('So phieu', index=True, copy=False)
+    tt99_slip_date = fields.Date('Ngay phieu')
+    tt99_slip_reason = fields.Text('Noi dung')
+    tt99_slip_prepared_by = fields.Many2one('res.users', string='Nguoi lap', default=lambda self: self.env.user)
+    tt99_slip_approver = fields.Many2one('res.users', string='Nguoi duyet')
 
     def _get_sequence_code(self):
         """Return the sequence code based on slip type."""

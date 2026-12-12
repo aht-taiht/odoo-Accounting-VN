@@ -6,7 +6,7 @@ class RetailPeriodConfig(models.Model):
     _description = 'Retail Method Period Configuration'
     _order = 'date_start desc'
 
-    name = fields.Char(string='Period Name', required=True, compute='_compute_name', store=True)
+    name = fields.Char(string='Period Name', required=True, compute='_compute_name', store=True, precompute=True)
     category_id = fields.Many2one('product.category', string='Product Category', required=True)
     date_start = fields.Date(string='Start Date', required=True)
     date_end = fields.Date(string='End Date', required=True)
@@ -34,6 +34,8 @@ class RetailPeriodConfig(models.Model):
         for rec in self:
             if rec.category_id and rec.date_start:
                 rec.name = f"{rec.category_id.name} — {rec.date_start.strftime('%m/%Y')}"
+            else:
+                rec.name = False
 
     @api.depends('category_id', 'date_start', 'date_end')
     def _compute_purchases(self):

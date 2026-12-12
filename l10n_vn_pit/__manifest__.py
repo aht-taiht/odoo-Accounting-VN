@@ -1,6 +1,6 @@
 {
     'name': 'Vietnam - Personal Income Tax (PIT)',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Accounting/Localizations',
     'summary': 'Vietnam PIT brackets and calculation (5-bracket system, effective 2026)',
     'description': """

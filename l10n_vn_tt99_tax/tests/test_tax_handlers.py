@@ -25,41 +25,41 @@ class TestL10nVnTT99TaxHandlers(common.TransactionCase):
         })
         cls.account_vat = cls.env['account.tax.group'].create({
             'name': 'VAT 10%',
-            'company_ids': [cls.company.id],
+            'company_id': cls.company.id,
         })
         cls.vat_tax = cls.env['account.tax'].create({
             'name': 'VAT 10%',
             'amount_type': 'percent',
             'amount': 10.0,
             'tax_group_id': cls.account_vat.id,
-            'company_ids': [cls.company.id],
+            'company_id': cls.company.id,
         })
 
     def test_cit_temporary_handler_model(self):
         """Test CIT temporary handler model exists and has required methods."""
         handler = self.env['l10n_vn_tt99.cit_temporary.handler']
-        self.assertTrue(handler)
+        self.assertIn(handler._name, self.env.registry)  # an empty recordset is falsy
         self.assertIn('_dynamic_lines_generator', dir(handler))
         self.assertIn('_custom_options_initializer', dir(handler))
 
     def test_cit_final_handler_model(self):
         """Test CIT final handler model exists and has required methods."""
         handler = self.env['l10n_vn_tt99.cit_final.handler']
-        self.assertTrue(handler)
+        self.assertIn(handler._name, self.env.registry)  # an empty recordset is falsy
         self.assertIn('_dynamic_lines_generator', dir(handler))
         self.assertIn('_custom_options_initializer', dir(handler))
 
     def test_pit_report_handler_model(self):
         """Test PIT report handler model exists and has required methods."""
         handler = self.env['l10n_vn_tt99.pit_report.handler']
-        self.assertTrue(handler)
+        self.assertIn(handler._name, self.env.registry)  # an empty recordset is falsy
         self.assertIn('_dynamic_lines_generator', dir(handler))
         self.assertIn('_custom_options_initializer', dir(handler))
 
     def test_vat_invoice_listing_handler_model(self):
         """Test VAT invoice listing handler model exists and has required methods."""
         handler = self.env['l10n_vn_tt99.vat_invoice_listing.handler']
-        self.assertTrue(handler)
+        self.assertIn(handler._name, self.env.registry)  # an empty recordset is falsy
         self.assertIn('_dynamic_lines_generator', dir(handler))
         self.assertIn('_custom_options_initializer', dir(handler))
 

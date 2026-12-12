@@ -25,13 +25,13 @@ class TestB01DNBalanceSheet(TransactionCase):
 
     def test_03_default_filter_is_year(self):
         """Test that default opening date filter is 'year' for TT99."""
-        # The XML sets default_opening_date_filter to 'year'
+        # The XML sets default_opening_date_filter to 'this_year'
         # This tests the report configuration
         report_xml = self.report
         self.assertEqual(
             report_xml.default_opening_date_filter,
-            'year',
-            "Default filter should be 'year' for TT99 annual reports"
+            'this_year',
+            "Default filter should be 'this_year' for TT99 annual reports (Odoo 19 has no 'year')"
         )
 
     def test_04_balance_sheet_has_4_columns(self):

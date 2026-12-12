@@ -1,6 +1,6 @@
 {
     'name': 'Vietnam - Thong tu 99 Financial Reports',
-    'version': '19.0.1.0.1',
+    'version': '19.0.1.0.2',
     'category': 'Accounting/Localizations',
     'description': 'Financial reports B01-DN, B02-DN, B03-DN, B09-DN for Thong tu 99/2025/TT-BTC',
     'author': 'Your Company',

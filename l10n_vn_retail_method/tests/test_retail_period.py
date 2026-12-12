@@ -16,7 +16,7 @@ class TestRetailPeriodConfig(common.TransactionCase):
         })
         cls.category = cls.env['product.category'].create({
             'name': 'Test Category',
-            'cost_method': 'retail',
+            'property_cost_method': 'retail',
             'retail_margin_ratio': 25.0,
         })
 

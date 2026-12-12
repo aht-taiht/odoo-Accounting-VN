@@ -3,16 +3,16 @@ from odoo import api, fields, models, _
 
 class LicenseFee(models.Model):
     _name = 'l10n_vn_tax_compliance.license_fee'
-    _description = _('Annual Business License Fee')
+    _description = 'Annual Business License Fee'
 
-    name = fields.Char(_('Ten phi'), required=True)
-    year = fields.Integer(_('Nam'), required=True, default=lambda self: fields.Date.today().year)
-    amount = fields.Float(_('So tien (VND)'), required=True, digits=(10, 2))
-    company_id = fields.Many2one('res.company', string=_('Cong ty'), required=True, default=lambda self: self.env.company)
-    due_date = fields.Date(_('Han thanh toan'))
+    name = fields.Char('Ten phi', required=True)
+    year = fields.Integer('Nam', required=True, default=lambda self: fields.Date.today().year)
+    amount = fields.Float('So tien (VND)', required=True, digits=(10, 2))
+    company_id = fields.Many2one('res.company', string='Cong ty', required=True, default=lambda self: self.env.company)
+    due_date = fields.Date('Han thanh toan')
     state = fields.Selection([
-        ('draft', _('Nhap')),
-        ('paid', _('Da thanh toan')),
+        ('draft', 'Nhap'),
+        ('paid', 'Da thanh toan'),
     ], default='draft')
 
     def action_mark_paid(self):

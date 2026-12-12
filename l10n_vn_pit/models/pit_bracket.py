@@ -4,32 +4,31 @@ from odoo import api, fields, models, _
 
 class PITBracket(models.Model):
     _name = 'l10n_vn.pit.bracket'
-    _description = _('Vietnam PIT Progressive Tax Brackets')
+    _description = 'Vietnam PIT Progressive Tax Brackets'
     _order = 'threshold_from'
 
-    name = fields.Char(_('Ten bac thue'), required=True)
-    threshold_from = fields.Float(_('Tu (VND)'), required=True)
-    threshold_to = fields.Float(_('Den (VND)'))
+    name = fields.Char('Ten bac thue', required=True)
+    threshold_from = fields.Float('Tu (VND)', required=True)
+    threshold_to = fields.Float('Den (VND)')
     is_last_bracket = fields.Boolean(
-        _('La bac cuoi'),
-        help=_('Danh dau bac thue cao nhat (khong co gioi han tren)'),
+        'La bac cuoi',
+        help='Danh dau bac thue cao nhat (khong co gioi han tren)',
     )
-    rate = fields.Float(_('Ty le thue (%)'), required=True)
-    effective_date = fields.Date(_('Ngay co hieu luc'), required=True)
+    rate = fields.Float('Ty le thue (%)', required=True)
+    effective_date = fields.Date('Ngay co hieu luc', required=True)
     company_id = fields.Many2one(
         'res.company',
-        string=_('Cong ty'),
+        string='Cong ty',
         default=lambda self: self.env.company,
         store=True,
         index=True,
     )
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ('unique_bracket_range',
-         'unique(threshold_from, company_id)',
-         _('Diem bat dau bac thue phai la duy nhat cho moi cong ty!')),
-    ]
+    _unique_bracket_range = models.Constraint(
+        'unique(threshold_from, company_id)',
+        'Điểm bắt đầu bậc thuế phải là duy nhất cho mỗi công ty!',
+    )
 
     @api.model
     def compute_pit(self, taxable_income, company=None):

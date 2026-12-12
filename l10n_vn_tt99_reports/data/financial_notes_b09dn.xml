@@ -5,6 +5,7 @@
         <field name="name@vi_VN">Bản thuyết minh Báo cáo tài chính (B 09-DN)</field>
         <field name="root_report_id" ref="account_reports.general_ledger_report"/>
         <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_year</field>
         <field name="filter_unfold_all" eval="True"/>
         <field name="filter_journals" eval="False"/>
         <field name="filter_multi_company">selector</field>

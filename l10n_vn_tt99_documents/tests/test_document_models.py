@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 from odoo.tests import common, tagged
+from psycopg2 import IntegrityError
+
 from odoo.exceptions import ValidationError
+from odoo.tools import mute_logger
 
 
 @tagged('post_install', '-at_install')
@@ -98,12 +101,14 @@ class TestL10nVnTT99Documents(common.TransactionCase):
             'date': '2025-01-15',
             'reason': 'Test',
         })
-        with self.assertRaises(ValidationError):
+        # A SQL unique constraint raises IntegrityError (Odoo turns it into a user message only over RPC).
+        with self.assertRaises(IntegrityError), mute_logger('odoo.sql_db'):
             self.env['l10n_vn_tt99.fixed_asset_liquidation'].create({
                 'name': 'TL/UNIQUE/001',
                 'date': '2025-01-20',
                 'reason': 'Duplicate',
             })
+            self.env.flush_all()
 
     def test_payment_voucher_extension(self):
         """Test account.payment has TT99 voucher fields."""
@@ -135,11 +140,12 @@ class TestL10nVnTT99Documents(common.TransactionCase):
             'name': 'UNIQUE/SHEET/001',
             'month': '03/2025',
         })
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(IntegrityError), mute_logger('odoo.sql_db'):
             self.env['l10n_vn_tt99.payroll_sheet'].create({
                 'name': 'UNIQUE/SHEET/001',
                 'month': '04/2025',
             })
+            self.env.flush_all()
 
     def test_payroll_sheet_line_employee_unique_per_sheet(self):
         """Test employee can only appear once per payroll sheet."""
