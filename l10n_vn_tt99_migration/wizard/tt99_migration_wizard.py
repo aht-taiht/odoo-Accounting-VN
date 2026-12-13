@@ -77,8 +77,11 @@ class TT99MigrationWizard(models.TransientModel):
             raise UserError(_("There is nothing to transfer."))
         currency = self.company_id.currency_id
         Log = self.env['l10n_vn_tt99.transfer.log']
-        done = Log.search([('company_id', '=', self.company_id.id)])
-        done_pairs = {(log.source_account_id, log.target_account_id) for log in done}
+        logs = Log.search([('company_id', '=', self.company_id.id)])
+        # A transfer whose entry was deleted or cancelled did not happen: drop its log so it can be redone.
+        stale = logs.filtered(lambda log: not log.move_id or log.move_id.state == 'cancel')
+        stale.sudo().unlink()
+        done_pairs = {(log.source_account_id, log.target_account_id) for log in logs - stale}
         for line in lines:
             if (line.source_account_id, line.target_account_id) in done_pairs:
                 raise UserError(_("%(source)s → %(target)s has already been transferred for %(company)s.",

@@ -87,3 +87,19 @@ class TestTT99Transfer(AccountTestInvoicingCommon):
             'company_id': self.company.id, 'date': fields.Date.to_date('2026-01-01')})
         pairs = {(l.source_account_id.code, l.target_account_id.code, l.balance) for l in wizard.line_ids}
         self.assertEqual(pairs, {('2413', '2414', 1_000_000.0)})
+
+    def test_redo_after_draft_entry_deleted(self):
+        self._post('2025-12-31', '2413', '41111', 1_000_000)
+        self._wizard([('2413', '2414', 400_000)]).action_create_entries()
+        self._logged_move().unlink()  # wrong amount: the accountant deletes the draft and starts again
+        self._wizard([('2413', '2414', 600_000)]).action_create_entries()
+        self.assertEqual(self._logged_move().amount_total, 600_000)
+
+    def test_redo_after_entry_cancelled(self):
+        self._post('2025-12-31', '2413', '41111', 1_000_000)
+        self._wizard([('2413', '2414', 400_000)]).action_create_entries()
+        self._logged_move().button_cancel()
+        self._wizard([('2413', '2414', 600_000)]).action_create_entries()
+        live = self.env['l10n_vn_tt99.transfer.log'].search(
+            [('company_id', '=', self.company.id), ('move_id.state', '!=', 'cancel')])
+        self.assertEqual(live.move_id.amount_total, 600_000)
