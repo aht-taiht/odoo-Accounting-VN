@@ -1,6 +1,8 @@
 from odoo import api, models, fields, _
 from odoo.exceptions import UserError
 
+from .numbering import next_document_number
+
 
 class AccountPaymentTT99(models.Model):
     _inherit = 'account.payment'
@@ -52,16 +54,12 @@ class AccountPaymentTT99(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         """Auto-assign voucher number from sequence if not provided."""
-        default_type = self.default_get(['payment_type']).get('payment_type')
         for vals in vals_list:
-            if not vals.get('tt99_voucher_number'):
-                # Phiếu thu (01-TT) for money in, phiếu chi (02-TT) for money out; an unset type is the field default.
-                payment_type = vals.get('payment_type') or default_type
-                sequence_code = 'l10n_vn_tt99.receipt_voucher' if payment_type == 'inbound' else 'l10n_vn_tt99.payment_voucher'
-                number = self.env['ir.sequence'].next_by_code(sequence_code)
-                if not number:
-                    raise UserError(_("Thiếu dãy số chứng từ %(code)s.", code=sequence_code))
-                vals['tt99_voucher_number'] = number
             if not vals.get('tt99_voucher_date'):
                 vals['tt99_voucher_date'] = fields.Date.context_today(self)
-        return super().create(vals_list)
+        payments = super().create(vals_list)
+        # Numbered once created: the payment's own type (phiếu thu 01-TT / phiếu chi 02-TT) and company.
+        for payment in payments.filtered(lambda p: not p.tt99_voucher_number):
+            code = 'l10n_vn_tt99.receipt_voucher' if payment.payment_type == 'inbound' else 'l10n_vn_tt99.payment_voucher'
+            payment.tt99_voucher_number = next_document_number(self.env, code, payment.company_id)
+        return payments

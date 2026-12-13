@@ -71,3 +71,39 @@ class TestVoucherRender(TransactionCase):
         payment = self._receipt()
         self.assertEqual(payment.payment_type, 'inbound')
         self.assertTrue(payment.tt99_voucher_number.startswith('01-TT-'), payment.tt99_voucher_number)
+
+
+from odoo.addons.account.tests.common import AccountTestInvoicingCommon  # noqa: E402
+
+
+@tagged('post_install', '-at_install')
+class TestVoucherSecondCompany(AccountTestInvoicingCommon):
+    """Numbering works in every company, not only the one the module was installed in."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company_2_data = cls.setup_other_company()
+        cls.company_2 = cls.company_2_data['company']
+        cls.product = cls.env['product.product'].create({'name': 'Vật tư công ty 2', 'is_storable': True})
+
+    def test_picking_in_second_company_is_numbered(self):
+        Picking = self.env['stock.picking'].with_company(self.company_2)
+        ptype = self.env['stock.picking.type'].search(
+            [('code', '=', 'incoming'), ('company_id', '=', self.company_2.id)], limit=1)
+        self.assertTrue(ptype, 'stock creates a warehouse for the new company')
+        picking = Picking.create({
+            'picking_type_id': ptype.id,
+            'location_id': ptype.default_location_src_id.id or self.env.ref('stock.stock_location_suppliers').id,
+            'location_dest_id': ptype.default_location_dest_id.id,
+        })
+        self.assertTrue(picking.tt99_slip_number and picking.tt99_slip_number.startswith('01-VT-'),
+                        picking.tt99_slip_number)
+
+    def test_payment_in_second_company_is_numbered(self):
+        payment = self.env['account.payment'].with_company(self.company_2).create({
+            'partner_type': 'customer', 'partner_id': self.partner_a.id, 'amount': 1_000_000,
+            'journal_id': self.company_2_data['default_journal_bank'].id,
+        })
+        self.assertTrue(payment.tt99_voucher_number and payment.tt99_voucher_number.startswith('01-TT-'),
+                        payment.tt99_voucher_number)
