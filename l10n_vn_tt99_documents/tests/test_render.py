@@ -67,6 +67,34 @@ class TestVoucherRender(TransactionCase):
         self.assertEqual(picking.tt99_slip_type, 'out')
         self.assertTrue(picking.tt99_slip_number.startswith('02-VT-'), picking.tt99_slip_number)
 
+    def test_picking_type_from_context_sets_slip_type(self):
+        # Odoo's forms pass the operation type as default_picking_type_id, not in vals.
+        out_type = self.env.ref('stock.picking_type_out')
+        picking = self.env['stock.picking'].with_context(default_picking_type_id=out_type.id).create({
+            'location_id': self.env.ref('stock.stock_location_stock').id,
+            'location_dest_id': self.env.ref('stock.stock_location_customers').id,
+        })
+        self.assertEqual(picking.tt99_slip_type, 'out')
+        self.assertTrue(picking.tt99_slip_number.startswith('02-VT-'), picking.tt99_slip_number)
+
+    def test_migration_renames_duplicate_names(self):
+        """Names duplicated while the unique constraint was not enforced get a suffix, so it can be added."""
+        import importlib.util, os
+        cr = self.env.cr
+        cr.execute("ALTER TABLE l10n_vn_tt99_payroll_sheet DROP CONSTRAINT IF EXISTS l10n_vn_tt99_payroll_sheet_name_uniq")
+        first = self.env['l10n_vn_tt99.payroll_sheet'].create({'name': 'DUP/001', 'month': '01/2025'})
+        second = self.env['l10n_vn_tt99.payroll_sheet'].create({'name': 'DUP/002', 'month': '02/2025'})
+        self.env.flush_all()
+        cr.execute("UPDATE l10n_vn_tt99_payroll_sheet SET name = 'DUP/001' WHERE id = %s", (second.id,))
+        path = os.path.join(os.path.dirname(__file__), '..', 'migrations', '19.0.1.0.3', 'pre-migrate.py')
+        spec = importlib.util.spec_from_file_location('vn_docs_dedupe', path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        migration.migrate(cr, '19.0.1.0.2')
+        (first | second).invalidate_recordset(['name'])
+        self.assertEqual(first.name, 'DUP/001')
+        self.assertEqual(second.name, f'DUP/001 ({second.id})')
+
     def test_inbound_payment_gets_receipt_voucher_number(self):
         payment = self._receipt()
         self.assertEqual(payment.payment_type, 'inbound')

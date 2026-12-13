@@ -27,7 +27,8 @@ class StockPickingTT99(models.Model):
         """Slip type for new picking values: given, else from the operation type, else the field default."""
         if vals.get('tt99_slip_type'):
             return vals['tt99_slip_type']
-        code = self.env['stock.picking.type'].browse(vals.get('picking_type_id')).code
+        type_id = vals.get('picking_type_id') or self.env.context.get('default_picking_type_id')
+        code = self.env['stock.picking.type'].browse(type_id).code
         if code == 'incoming':
             return 'in'
         if code == 'outgoing':
