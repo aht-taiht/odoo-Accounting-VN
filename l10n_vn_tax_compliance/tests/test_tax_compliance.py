@@ -111,3 +111,21 @@ class TestLicenseFee(common.TransactionCase):
         with freeze_time('2026-01-02'):
             Fee._cron_create_annual_fees()
         self.assertFalse(Fee.search([('year', '>=', 2026)]))
+
+    def test_migration_fixes_stored_positive_vat_on_negative_lines(self):
+        """Lines saved before the sign fix keep a positive VAT until the 19.0.1.0.3 migration recomputes them."""
+        import importlib.util, os
+        declaration = self.env['l10n_vn_tax_compliance.vat_declaration'].create({
+            'name': 'KT3/2025/005', 'period': '01/2025', 'company_id': self.env.company.id})
+        line = self.env['l10n_vn_tax_compliance.vat_declaration_line'].create({
+            'declaration_id': declaration.id, 'total_amount': -10_000_000, 'vat_rate': '10'})
+        self.env.flush_all()
+        self.env.cr.execute("UPDATE l10n_vn_tax_compliance_vat_declaration_line SET vat_amount = 1000000 WHERE id = %s",
+                            (line.id,))
+        path = os.path.join(os.path.dirname(__file__), '..', 'migrations', '19.0.1.0.3', 'post-migrate.py')
+        spec = importlib.util.spec_from_file_location('vn_vat_sign_migration', path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        migration.migrate(self.env.cr, '19.0.1.0.2')
+        line.invalidate_recordset(['vat_amount'])
+        self.assertEqual(line.vat_amount, -1_000_000)
