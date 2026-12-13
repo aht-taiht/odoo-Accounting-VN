@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-from freezegun import freeze_time
-
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import common, tagged
 
 
@@ -106,11 +104,10 @@ class TestLicenseFee(common.TransactionCase):
         self.assertEqual(fee.state, 'paid')
 
     def test_no_license_fee_from_2026(self):
-        """Lệ phí môn bài bị bãi bỏ từ 01/01/2026 (NQ 198/2025/QH15 Đ10)."""
-        Fee = self.env['l10n_vn_tax_compliance.license_fee']
-        with freeze_time('2026-01-02'):
-            Fee._cron_create_annual_fees()
-        self.assertFalse(Fee.search([('year', '>=', 2026)]))
+        """Lệ phí môn bài bị bãi bỏ từ 01/01/2026 (NQ 198/2025/QH15 Đ10): no fee for 2026 or later."""
+        with self.assertRaises(ValidationError):
+            self.env['l10n_vn_tax_compliance.license_fee'].create({
+                'name': 'Môn bài 2026', 'year': 2026, 'amount': 3_000_000, 'company_id': self.env.company.id})
 
     def test_migration_fixes_stored_positive_vat_on_negative_lines(self):
         """Lines saved before the sign fix keep a positive VAT until the 19.0.1.0.3 migration recomputes them."""
