@@ -1,35 +1,22 @@
-{
-    'name': 'Vietnam - Personal Income Tax (PIT)',
+# -*- coding: utf-8 -*-
+{   'name': 'Vietnam - Personal Income Tax (PIT)',
     'version': '19.0.1.0.3',
     'category': 'Accounting/Localizations',
-    'summary': 'Vietnam PIT brackets and calculation (5-bracket system, effective 2026)',
-    'description': """
-        ======================================
-        Vietnam Personal Income Tax (PIT)
-        ======================================
-        Provides PIT bracket model and calculation for Vietnam.
-        Compatible with 2026 tax law (5-bracket progressive system).
-
-        Features:
-        - PIT bracket configuration (5 brackets: 5%, 10%, 20%, 30%, 35%)
-        - Family deductions as dated records (Accounting > Configuration > PIT)
-        - Per-employee calculation method (progressive/fixed/exempt)
-    """,
-    'author': 'Your Company',
-    'website': '',
+    'summary': 'Vietnam PIT by effective date: 7 brackets until 2025, 5 brackets from 2026, dated family '
+               'deductions',
+    'author': 'RobertHoang',
+    'website': 'https://innovasol.tech',
     'license': 'LGPL-3',
-    'depends': [
-        'account',
-        'hr',
-    ],
-    'data': [
-        'security/ir.model.access.csv',
-        'data/pit_brackets_2025.xml',
-        'data/pit_brackets_2026.xml',
-        'data/pit_deductions.xml',
-        'views/pit_views.xml',
-    ],
+    'depends': ['account', 'hr'],
+    'data': [   'security/ir.model.access.csv',
+                'data/pit_brackets_2025.xml',
+                'data/pit_brackets_2026.xml',
+                'data/pit_deductions.xml',
+                'views/pit_views.xml'],
     'installable': True,
     'application': False,
     'auto_install': False,
-}
+    'maintainer': 'RobertHoang',
+    'support': 'support@innovasol.tech',
+    'images': ['static/description/banner.png'],
+    'live_test_url': 'https://odoo19.innovasol.tech'}
