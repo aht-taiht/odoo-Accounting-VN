@@ -1,6 +1,7 @@
 {
     'name': 'Vietnam - Tax Compliance',
     'version': '19.0.1.0.4',
+    'license': 'LGPL-3',
     'category': 'Accounting/Localizations',
     'author': 'Your Company',
     'summary': 'Tax compliance features: VAT declaration GDT XML export, license fee tracking',

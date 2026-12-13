@@ -1,6 +1,7 @@
 {
     'name': 'Vietnam - Retail Method Pricing',
     'version': '19.0.1.0.1',
+    'license': 'LGPL-3',
     'category': 'Accounting/Localizations',
     'author': 'Your Company',
     'summary': 'Tính giá vốn hàng bán theo phương pháp giá bán lẻ — TT 99/2025/TT-BTC',
