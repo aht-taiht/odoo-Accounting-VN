@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Vietnam - TT99 Counterpart Account Engine',
-    'version': '19.0.1.0.1',
+    'version': '19.0.1.0.2',
     'category': 'Accounting/Localizations',
     'summary': 'Tu sinh tai khoan doi ung (cap No-Co) cho but toan phuc vu so ke toan TT99',
     'description': 'Engine phan ra but toan thanh cap doi ung (TK No, TK Co, so tien) '

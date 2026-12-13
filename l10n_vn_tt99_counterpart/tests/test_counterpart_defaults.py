@@ -103,3 +103,39 @@ class TestCounterpartDefaults(AccountTestInvoicingCommon):
                          {'1311': 'AR', '632': 'EXP', '511': 'REV', '33311': 'TAX', '156': 'INV'})
         self.assertEqual(self._pairs(draft), [])
         self.assertIn((self._acc('632').code, self._acc('156').code, 60), self._pairs(move))
+
+    def _generic_company(self):
+        company = self.env['res.company'].create({'name': 'Generic chart company'})
+        self.env.user.company_ids |= company
+        self.env['account.chart.template'].try_loading('generic_coa', company=company, install_demo=False)
+        return company
+
+    def _generic_account(self, company, code):
+        Account = self.env['account.account'].with_company(company)
+        account = Account.search([*Account._check_company_domain(company), ('code', '=', code)], limit=1)
+        self.assertTrue(account, f'{code} missing from the generic chart')
+        return account
+
+    def test_other_charts_get_no_default_group(self):
+        # The prefixes are the Vietnamese chart's: in the generic chart 400000 is sales, not equity.
+        company = self._generic_company()
+        self.assertFalse(self._generic_account(company, '400000').counterpart_tag_id)
+        self.assertFalse(self._generic_account(company, '151000').counterpart_tag_id)
+
+    def test_migration_removes_groups_guessed_on_other_charts(self):
+        """19.0.1.0.2: groups 19.0.1.0.1 guessed on non-Vietnamese charts go; hand-picked ones stay."""
+        import importlib.util, os
+        company = self._generic_company()
+        sales = self._generic_account(company, '400000')
+        expenses = self._generic_account(company, '600000')
+        sales.counterpart_tag_id = self.env.ref('l10n_vn_tt99_counterpart.tag_equity')  # guessed by 19.0.1.0.1
+        expenses.counterpart_tag_id = self.env.ref('l10n_vn_tt99_counterpart.tag_cash')  # chosen by hand
+        path = os.path.join(os.path.dirname(__file__), '..', 'migrations', '19.0.1.0.2', 'post-migrate.py')
+        spec = importlib.util.spec_from_file_location('vn_counterpart_unguess', path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        migration.migrate(self.env.cr, '19.0.1.0.1')
+        self.env.invalidate_all()
+        self.assertFalse(sales.counterpart_tag_id)
+        self.assertEqual(expenses.counterpart_tag_id.code, 'CASH')
+        self.assertEqual(self._group('511'), 'REV')
