@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+from freezegun import freeze_time
+
+from odoo.exceptions import UserError
 from odoo.tests import common, tagged
 
 
@@ -43,17 +46,28 @@ class TestVatDeclaration(common.TransactionCase):
         # VAT = 1100000 * 10 / 100 = 110000
         self.assertEqual(line.vat_amount, 110000)
 
-    def test_vat_declaration_xml_export(self):
-        """Test GDT XML export action."""
+    def test_xml_export_refuses_and_keeps_state(self):
+        """The eTax XML is not implemented: refuse instead of marking an empty skeleton as exported."""
         declaration = self.env['l10n_vn_tax_compliance.vat_declaration'].create({
             'name': 'KT3/2025/003',
             'period': '01/2025',
             'company_id': self.company.id,
         })
-        declaration.action_export_gdt_xml()
-        self.assertEqual(declaration.state, 'exported')
-        self.assertTrue(declaration.xml_file)
-        self.assertIn('01_GTGT_', declaration.xml_filename)
+        with self.assertRaises(UserError):
+            declaration.action_export_gdt_xml()
+        self.assertEqual(declaration.state, 'draft')
+        self.assertFalse(declaration.xml_file)
+
+    def test_negative_line_keeps_sign(self):
+        """A negative line (adjustment, credit) lowers the VAT instead of raising it."""
+        declaration = self.env['l10n_vn_tax_compliance.vat_declaration'].create({
+            'name': 'KT3/2025/004', 'period': '01/2025', 'company_id': self.company.id,
+        })
+        line = self.env['l10n_vn_tax_compliance.vat_declaration_line'].create({
+            'declaration_id': declaration.id, 'product_name': 'Điều chỉnh giảm',
+            'total_amount': -10_000_000, 'vat_rate': '10',
+        })
+        self.assertEqual(line.vat_amount, -1_000_000)
 
 
 @tagged('post_install', '-at_install')
@@ -90,3 +104,10 @@ class TestLicenseFee(common.TransactionCase):
         })
         fee.action_mark_paid()
         self.assertEqual(fee.state, 'paid')
+
+    def test_no_license_fee_from_2026(self):
+        """Lệ phí môn bài bị bãi bỏ từ 01/01/2026 (NQ 198/2025/QH15 Đ10)."""
+        Fee = self.env['l10n_vn_tax_compliance.license_fee']
+        with freeze_time('2026-01-02'):
+            Fee._cron_create_annual_fees()
+        self.assertFalse(Fee.search([('year', '>=', 2026)]))

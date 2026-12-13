@@ -1,6 +1,8 @@
 from odoo import api, fields, models, _
 
 
+LICENSE_FEE_ABOLISHED_FROM = 2026
+
 class LicenseFee(models.Model):
     _name = 'l10n_vn_tax_compliance.license_fee'
     _description = 'Annual Business License Fee'
@@ -25,7 +27,9 @@ class LicenseFee(models.Model):
     @api.model
     def _cron_create_annual_fees(self):
         """Auto-create license fees for all companies at year start."""
-        current_year = fields.Date.today().year
+        current_year = fields.Date.context_today(self).year
+        if current_year >= LICENSE_FEE_ABOLISHED_FROM:
+            return  # Lệ phí môn bài bãi bỏ từ 01/01/2026 (NQ 198/2025/QH15 Đ10).
         companies = self.env['res.company'].search([])
         for company in companies:
             existing = self.search([

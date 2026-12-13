@@ -1,6 +1,5 @@
-from odoo import api, fields, models, _
-import base64
-from lxml import etree
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 
 class VatDeclaration(models.Model):
@@ -19,22 +18,8 @@ class VatDeclaration(models.Model):
     ], default='draft')
 
     def action_export_gdt_xml(self):
-        """Export to GDT-compliant XML format."""
-        self.ensure_one()
-        if self.state != 'draft':
-            return
-        xml_content = self._generate_gdt_xml()
-        self.xml_file = base64.b64encode(xml_content.encode('utf-8'))
-        self.xml_filename = f'01_GTGT_{self.period.replace("/", "")}.xml'
-        self.state = 'exported'
-
-    def _generate_gdt_xml(self):
-        """Generate XML in GDT schema format."""
-        root = etree.Element('HSoThueGTGT', nsmap={None: 'http://kekhaithue.gdt.gov.vn/'})
-        # Header information
-        heso = etree.SubElement(root, 'HSoThueGTGTChung')
-        # Add required GDT fields
-        return etree.tostring(root, pretty_print=True, encoding='unicode')
+        """The eTax XML (01/GTGT) is not implemented yet: say so rather than export an empty file."""
+        raise UserError(_("Chưa hỗ trợ xuất XML tờ khai GTGT theo mẫu eTax."))
 
 
 class VatDeclarationLine(models.Model):
@@ -58,5 +43,5 @@ class VatDeclarationLine(models.Model):
     @api.depends('total_amount', 'vat_rate')
     def _compute_vat(self):
         for line in self:
-            # Use abs() to handle negative amounts (refunds/credits)
-            line.vat_amount = abs(line.total_amount) * float(line.vat_rate) / 100
+            # Keep the sign: a negative line (adjustment, credit) lowers the VAT.
+            line.vat_amount = line.total_amount * float(line.vat_rate) / 100
