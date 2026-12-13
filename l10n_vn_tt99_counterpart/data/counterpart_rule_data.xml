@@ -75,4 +75,31 @@
         <field name="counterpart_tag_id" ref="tag_tax"/>
         <field name="sequence">30</field>
     </record>
+
+    <!-- Bổ sung: giá vốn ↔ hàng tồn kho, ngân hàng ↔ chi phí/thuế, tiền ↔ vốn -->
+    <record id="rule_exp_inv" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_expense"/>
+        <field name="counterpart_tag_id" ref="tag_inventory"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="rule_bank_exp" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_bank"/>
+        <field name="counterpart_tag_id" ref="tag_expense"/>
+        <field name="sequence">40</field>
+    </record>
+    <record id="rule_bank_tax" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_bank"/>
+        <field name="counterpart_tag_id" ref="tag_tax"/>
+        <field name="sequence">50</field>
+    </record>
+    <record id="rule_cash_eq" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_cash"/>
+        <field name="counterpart_tag_id" ref="tag_equity"/>
+        <field name="sequence">60</field>
+    </record>
+    <record id="rule_bank_eq" model="l10n_vn_tt99.counterpart.rule">
+        <field name="source_tag_id" ref="tag_bank"/>
+        <field name="counterpart_tag_id" ref="tag_equity"/>
+        <field name="sequence">60</field>
+    </record>
 </odoo>

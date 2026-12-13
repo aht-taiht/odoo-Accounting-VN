@@ -10,6 +10,21 @@ class AccountMove(models.Model):
         posted._generate_counterpart_pairs()
         return posted
 
+    def button_draft(self):
+        # A move back in draft (or cancelled) is out of the books: drop its pairs; posting again recreates them.
+        res = super().button_draft()
+        self._remove_counterpart_pairs()
+        return res
+
+    def button_cancel(self):
+        res = super().button_cancel()
+        self._remove_counterpart_pairs()
+        return res
+
+    def _remove_counterpart_pairs(self):
+        self.env['l10n_vn_tt99.counterpart.pair'].sudo().search([('move_id', 'in', self.ids)]).unlink()
+        self.line_ids._update_counterpart_fields()
+
     @api.model
     def _recompute_counterpart_pairs(self, domain=None, batch_size=2000):
         """Tinh lai cap doi ung cho cac but toan thoa domain (backfill / on-demand).
