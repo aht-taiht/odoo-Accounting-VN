@@ -15,7 +15,7 @@ class L10nVnTT99GeneralJournalHandler(models.AbstractModel):
         date_from = options.get('date', {}).get('date_from')
         date_to = options.get('date', {}).get('date_to')
         
-        domain = [('company_id', '=', self.env.company.id)]
+        domain = [('company_id', '=', self.env.company.id), ('parent_state', '=', 'posted')]
         if date_from and date_to:
             domain += [('date', '>=', date_from), ('date', '<=', date_to)]
         
@@ -66,6 +66,7 @@ class L10nVnTT99CashBookHandler(models.AbstractModel):
         domain = [
             ('company_id', '=', self.env.company.id),
             ('account_id', 'in', cash_accounts.ids),
+            ('parent_state', '=', 'posted'),  # sổ chỉ ghi chứng từ đã ghi sổ
         ]
         if date_from and date_to:
             domain += [('date', '>=', date_from), ('date', '<=', date_to)]
@@ -231,6 +232,7 @@ class L10nVnTT99ReceivableHandler(models.AbstractModel):
         domain = [
             ('company_id', '=', self.env.company.id),
             ('account_id', 'in', recv_accounts.ids),
+            ('parent_state', '=', 'posted'),  # sổ chỉ ghi chứng từ đã ghi sổ
         ]
         if date_from and date_to:
             domain += [('date', '>=', date_from), ('date', '<=', date_to)]
@@ -283,6 +285,7 @@ class L10nVnTT99PayableHandler(models.AbstractModel):
         domain = [
             ('company_id', '=', self.env.company.id),
             ('account_id', 'in', pay_accounts.ids),
+            ('parent_state', '=', 'posted'),  # sổ chỉ ghi chứng từ đã ghi sổ
         ]
         if date_from and date_to:
             domain += [('date', '>=', date_from), ('date', '<=', date_to)]
@@ -335,6 +338,7 @@ class L10nVnTT99BankHandler(models.AbstractModel):
         domain = [
             ('company_id', '=', self.env.company.id),
             ('account_id', 'in', bank_accounts.ids),
+            ('parent_state', '=', 'posted'),  # sổ chỉ ghi chứng từ đã ghi sổ
         ]
         if date_from and date_to:
             domain += [('date', '>=', date_from), ('date', '<=', date_to)]
@@ -422,7 +426,8 @@ class L10nVnTT99GeneralLedgerHandler(models.AbstractModel):
     def _counterpart_pairs(self, options):
         date_from = options.get('date', {}).get('date_from')
         date_to = options.get('date', {}).get('date_to')
-        domain = [('company_id', '=', self.env.company.id)]
+        # Pairs survive reset-to-draft and cancel: keep only those of posted moves.
+        domain = [('company_id', '=', self.env.company.id), ('move_id.state', '=', 'posted')]
         if date_from and date_to:
             domain += [('date', '>=', date_from), ('date', '<=', date_to)]
         return self.env['l10n_vn_tt99.counterpart.pair'].search(
