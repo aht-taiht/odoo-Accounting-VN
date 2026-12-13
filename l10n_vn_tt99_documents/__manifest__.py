@@ -1,12 +1,13 @@
 {
     'name': 'Vietnam - Thong tu 99 Documents',
-    'version': '19.0.1.0.3',
+    'version': '19.0.1.0.4',
     'category': 'Accounting/Localizations',
     'description': 'Accounting documents for Thong tu 99/2025/TT-BTC: receipts, payments, warehouse slips, payroll',
     'author': 'Your Company',
     'depends': ['account', 'stock', 'hr', 'account_asset', 'l10n_vn_tt99_core'],
     'data': [
         'security/ir.model.access.csv',
+        'security/documents_security.xml',
         'data/ir_sequences.xml',
         'views/document_views.xml',
         'data/report_actions.xml',

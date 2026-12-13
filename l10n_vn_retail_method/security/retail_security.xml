@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Đa công ty: kỳ giá bán lẻ và dự phòng của công ty được phép (để trống công ty là dùng chung). -->
+    <record id="rule_retail_period_config_company" model="ir.rule">
+        <field name="name">Kỳ phương pháp giá bán lẻ: đa công ty</field>
+        <field name="model_id" ref="model_retail_period_config"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_retail_provision_company" model="ir.rule">
+        <field name="name">Dự phòng giá bán lẻ: đa công ty</field>
+        <field name="model_id" ref="model_retail_provision"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

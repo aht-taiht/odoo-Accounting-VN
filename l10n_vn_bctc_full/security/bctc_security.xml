@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Đa công ty: sổ chi tiết của công ty được phép (để trống công ty là dùng chung). -->
+    <record id="rule_detail_ledger_company" model="ir.rule">
+        <field name="name">Sổ chi tiết BCTC: đa công ty</field>
+        <field name="model_id" ref="model_l10n_vn_bctc_full_detail_ledger"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

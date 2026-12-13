@@ -11,6 +11,8 @@ class PayrollSheet(models.Model):
     date = fields.Date('Ngay lap', default=fields.Date.context_today, required=True)
     month = fields.Char('Thang nam', required=True)
     department_id = fields.Many2one('hr.department', string='Phong ban', ondelete='set null')
+    company_id = fields.Many2one('res.company', 'Công ty', required=True, index=True,
+                                 default=lambda self: self.env.company)
     line_ids = fields.One2many('l10n_vn_tt99.payroll_sheet_line', 'sheet_id', string='Dong')
     state = fields.Selection([
         ('draft', 'Nham ban'),
@@ -20,7 +22,7 @@ class PayrollSheet(models.Model):
     approved_by = fields.Many2one('res.users', string='Nguoi duyet')
     total_amount = fields.Float('Tong tien', compute='_compute_total', store=True)
 
-    _name_uniq = models.Constraint('unique(name)', 'Số phiếu phải là duy nhất!')
+    _name_uniq = models.Constraint('unique(company_id, name)', 'Số phiếu phải là duy nhất trong mỗi công ty!')
 
     @api.depends('line_ids.total')
     def _compute_total(self):
@@ -34,6 +36,7 @@ class PayrollSheetLine(models.Model):
     _order = 'sheet_id, employee_id'
 
     sheet_id = fields.Many2one('l10n_vn_tt99.payroll_sheet', string='Bang luong', required=True, ondelete='cascade')
+    company_id = fields.Many2one(related='sheet_id.company_id', store=True, index=True)
     employee_id = fields.Many2one('hr.employee', string='Nhan vien', required=True, ondelete='restrict')
     position = fields.Char('Chuc vu')
     salary_base = fields.Float('Luong co ban')

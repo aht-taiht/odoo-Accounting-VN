@@ -30,6 +30,7 @@
                         </group>
                         <group>
                             <field name="department_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
                             <field name="total_amount"/>
                             <field name="prepared_by"/>
                             <field name="approved_by"/>
@@ -93,6 +94,7 @@
                         </group>
                         <group>
                             <field name="asset_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
                             <field name="handover_from"/>
                             <field name="handover_to"/>
                         </group>
@@ -140,6 +142,7 @@
                         </group>
                         <group>
                             <field name="asset_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
                             <field name="reason"/>
                         </group>
                     </group>

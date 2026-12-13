@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Đa công ty: tờ khai GTGT (kèm dòng) và lệ phí môn bài chỉ hiện cho công ty được phép. -->
+    <record id="rule_vat_declaration_company" model="ir.rule">
+        <field name="name">Tờ khai GTGT: đa công ty</field>
+        <field name="model_id" ref="model_l10n_vn_tax_compliance_vat_declaration"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_vat_declaration_line_company" model="ir.rule">
+        <field name="name">Dòng tờ khai GTGT: đa công ty</field>
+        <field name="model_id" ref="model_l10n_vn_tax_compliance_vat_declaration_line"/>
+        <field name="domain_force">[('declaration_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_license_fee_company" model="ir.rule">
+        <field name="name">Lệ phí môn bài: đa công ty</field>
+        <field name="model_id" ref="model_l10n_vn_tax_compliance_license_fee"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

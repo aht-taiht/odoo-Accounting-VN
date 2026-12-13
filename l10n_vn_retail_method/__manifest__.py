@@ -1,6 +1,6 @@
 {
     'name': 'Vietnam - Retail Method Pricing',
-    'version': '19.0.1.0.1',
+    'version': '19.0.1.0.2',
     'license': 'LGPL-3',
     'category': 'Accounting/Localizations',
     'author': 'Your Company',
@@ -12,6 +12,7 @@
     ],
     'data': [
         'security/ir.model.access.csv',
+        'security/retail_security.xml',
         'views/product_category_views.xml',
         'views/retail_period_config_views.xml',
         'views/menuitems.xml',

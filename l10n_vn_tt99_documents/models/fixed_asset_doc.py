@@ -9,12 +9,14 @@ class FixedAssetHandoverDoc(models.Model):
     name = fields.Char('So bien ban', required=True, copy=False)
     date = fields.Date('Ngay lap', required=True)
     asset_id = fields.Many2one('account.asset', string='Tai san co dinh', ondelete='restrict')
+    company_id = fields.Many2one('res.company', 'Công ty', required=True, index=True,
+                                 default=lambda self: self.env.company)
     handover_from = fields.Many2one('hr.employee', string='Ben giao', ondelete='restrict')
     handover_to = fields.Many2one('hr.employee', string='Ben nhan', ondelete='restrict')
     prepared_by = fields.Many2one('res.users', string='Nguoi lap', default=lambda self: self.env.user)
     note = fields.Text('Ghi chu')
 
-    _name_uniq = models.Constraint('unique(name)', 'Số biên bản phải là duy nhất!')
+    _name_uniq = models.Constraint('unique(company_id, name)', 'Số biên bản phải là duy nhất trong mỗi công ty!')
 
 
 class FixedAssetLiquidationDoc(models.Model):
@@ -25,6 +27,8 @@ class FixedAssetLiquidationDoc(models.Model):
     name = fields.Char('So bien ban', required=True, copy=False)
     date = fields.Date('Ngay lap', required=True)
     asset_id = fields.Many2one('account.asset', string='Tai san co dinh', ondelete='restrict')
+    company_id = fields.Many2one('res.company', 'Công ty', required=True, index=True,
+                                 default=lambda self: self.env.company)
     reason = fields.Text('Ly do thanh ly')
     prepared_by = fields.Many2one('res.users', string='Nguoi lap', default=lambda self: self.env.user)
     note = fields.Text('Ghi chu')
@@ -34,7 +38,7 @@ class FixedAssetLiquidationDoc(models.Model):
         ('posted', 'Da ghi so'),
     ], string='Trang thai', default='draft', required=True)
 
-    _name_uniq = models.Constraint('unique(name)', 'Số biên bản phải là duy nhất!')
+    _name_uniq = models.Constraint('unique(company_id, name)', 'Số biên bản phải là duy nhất trong mỗi công ty!')
 
     def action_confirm(self):
         """Confirm the liquidation document."""
