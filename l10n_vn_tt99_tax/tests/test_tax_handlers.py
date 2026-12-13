@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+from datetime import date
+
 from odoo.tests import common, tagged
 
 
@@ -114,7 +116,7 @@ class TestL10nVnTT99TaxHandlers(common.TransactionCase):
 
         # Test the handler method
         handler = self.env['l10n_vn_tt99.pit_report.handler']
-        brackets = handler._get_pit_brackets(self.company.id)
+        brackets = handler._get_pit_brackets(self.company, date(2026, 3, 31))
 
         # Verify 5 brackets
         self.assertEqual(len(brackets), 5)
@@ -141,12 +143,12 @@ class TestL10nVnTT99TaxHandlers(common.TransactionCase):
         self.assertEqual(brackets[4][2], 100_000_000)
         self.assertIsNone(brackets[4][3])
 
-    def test_pit_brackets_empty_when_no_brackets(self):
-        """Test PIT brackets returns empty list when no brackets configured."""
+    def test_pit_brackets_fall_back_to_shared_table(self):
+        """A company without its own brackets uses the shared table in force on the date."""
         handler = self.env['l10n_vn_tt99.pit_report.handler']
-        # Use a company with no brackets
-        brackets = handler._get_pit_brackets(999999)  # Non-existent company ID
-        self.assertEqual(brackets, [])
+        other = self.env['res.company'].create({'name': 'No own brackets'})
+        brackets = handler._get_pit_brackets(other, date(2026, 3, 31))
+        self.assertEqual([b[0] for b in brackets], ['5', '10', '20', '30', '35'])
 
     def test_vat_invoice_listing_dynamic_lines(self):
         """Test VAT invoice listing handler returns list of line tuples."""

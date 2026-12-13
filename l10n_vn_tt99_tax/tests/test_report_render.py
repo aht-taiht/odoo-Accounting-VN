@@ -75,3 +75,13 @@ class TestTaxReportsRender(TestAccountReportsCommon):
         self._sale(2_000_000)
         both = self.listing.with_context(allowed_company_ids=(company_1 | company_2).ids)
         self.assertEqual(self._listing_row(both)['base_amount'], 3_000_000)
+
+    def _pit_bracket_rows(self, date_from, date_to):
+        report = self.env.ref('l10n_vn_tt99_tax.pit_report')
+        lines = report._get_lines(self._generate_options(report, date_from, date_to))
+        return [line['name'] for line in lines if '% - ' in line['name']]
+
+    def test_pit_report_lists_the_period_brackets(self):
+        # Shared tables: 5 brackets from 01/01/2026, 7 brackets before.
+        self.assertEqual(len(self._pit_bracket_rows('2026-01-01', '2026-03-31')), 5)
+        self.assertEqual(len(self._pit_bracket_rows('2025-01-01', '2025-03-31')), 7)

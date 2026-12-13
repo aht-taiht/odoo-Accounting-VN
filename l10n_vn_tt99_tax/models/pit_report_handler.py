@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import models, _
-from datetime import datetime
+from datetime import date, datetime
 
 
 class L10nVnTT99PitReportHandler(models.AbstractModel):
@@ -14,19 +14,12 @@ class L10nVnTT99PitReportHandler(models.AbstractModel):
             'move_type': 'all',
         })
 
-    def _get_pit_brackets(self, company_id):
-        """Get PIT brackets dynamically from l10n_vn.pit.bracket model.
+    def _get_pit_brackets(self, company, on_date):
+        """Brackets in force on `on_date` for `company` (its own table, else the shared one).
 
-        Returns list of tuples: (rate_code, label, floor, ceiling)
-        where ceiling is None for the last bracket.
-
-        :param company_id: Company ID to get brackets for
-        :return: List of bracket tuples
+        Returns list of tuples: (rate_code, label, floor, ceiling) where ceiling is None for the last bracket.
         """
-        bracket_records = self.env['l10n_vn.pit.bracket'].search([
-            ('company_id', '=', company_id),
-            ('active', '=', True),
-        ], order='threshold_from')
+        bracket_records = self.env['l10n_vn.pit.bracket']._get_brackets(company, on_date)
 
         if not bracket_records:
             # Fallback to empty list if no brackets configured
@@ -102,7 +95,7 @@ class L10nVnTT99PitReportHandler(models.AbstractModel):
         idx += 1
         lines.append((idx, self._l10n_vn_line(report, options, 'section_B', _('B. Thuế TNCN theo biểu thuế lũy tiến'), 0)))
 
-        brackets = self._get_pit_brackets(company_id)
+        brackets = self._get_pit_brackets(self.env.company, date_to or date.today())
 
         for code, name, floor, ceiling in brackets:
             idx += 1
