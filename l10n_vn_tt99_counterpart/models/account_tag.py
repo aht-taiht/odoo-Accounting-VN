@@ -28,7 +28,7 @@ class L10nVnTT99AccountTag(models.Model):
 
     name = fields.Char(required=True, translate=True)
     code = fields.Char(help='Ma ngan de seed/tham chieu (vd CASH, AR, REV)')
-    company_id = fields.Many2one('res.company', help='De trong = ap dung moi cong ty')
+    company_id = fields.Many2one('res.company', help='Để trống: áp dụng cho mọi công ty')
     active = fields.Boolean(default=True)
 
     @api.model

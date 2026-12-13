@@ -4,26 +4,26 @@
         <field name="name">l10n_vn_tt99.counterpart.recompute.wizard.form</field>
         <field name="model">l10n_vn_tt99.counterpart.recompute.wizard</field>
         <field name="arch" type="xml">
-            <form string="Tinh lai TK doi ung">
+            <form string="Tính lại TK đối ứng">
                 <group>
                     <field name="company_id"/>
                     <field name="date_from"/>
                     <field name="date_to"/>
                 </group>
                 <p class="text-muted">
-                    De trong tu/den ngay = tinh lai toan bo but toan da ghi so cua cong ty.
+                    Để trống từ/đến ngày: tính lại toàn bộ bút toán đã ghi sổ của công ty.
                 </p>
                 <footer>
-                    <button name="action_recompute" type="object" string="Tinh lai"
+                    <button name="action_recompute" type="object" string="Tính lại"
                             class="btn-primary"/>
-                    <button string="Huy" class="btn-secondary" special="cancel"/>
+                    <button string="Huỷ" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>
     </record>
 
     <record id="action_counterpart_recompute_wizard" model="ir.actions.act_window">
-        <field name="name">Tinh lai TK doi ung</field>
+        <field name="name">Tính lại TK đối ứng</field>
         <field name="res_model">l10n_vn_tt99.counterpart.recompute.wizard</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>

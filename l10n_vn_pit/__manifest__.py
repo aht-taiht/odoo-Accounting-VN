@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {   'name': 'Vietnam - Personal Income Tax (PIT)',
-    'version': '19.0.1.0.3',
+    'version': '19.0.1.0.4',
     'category': 'Accounting/Localizations',
     'summary': 'Vietnam PIT by effective date: 7 brackets until 2025, 5 brackets from 2026, dated family '
                'deductions',
@@ -9,6 +9,7 @@
     'license': 'LGPL-3',
     'depends': ['account', 'hr'],
     'data': [   'security/ir.model.access.csv',
+                'security/pit_security.xml',
                 'data/pit_brackets_2025.xml',
                 'data/pit_brackets_2026.xml',
                 'data/pit_deductions.xml',

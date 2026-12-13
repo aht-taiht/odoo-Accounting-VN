@@ -40,20 +40,20 @@
 
     <!-- PIT Brackets Action -->
     <record id="action_pit_brackets" model="ir.actions.act_window">
-        <field name="name">PIT Tax Brackets</field>
+        <field name="name">Biểu thuế TNCN</field>
         <field name="res_model">l10n_vn.pit.bracket</field>
         <field name="view_mode">list,form</field>
     </record>
 
     <!-- PIT Menu Items -->
     <menuitem id="menu_pit_root"
-              name="PIT"
+              name="Thuế TNCN"
               parent="account.menu_finance_configuration"
               sequence="50"
               groups="account.group_account_manager"/>
 
     <menuitem id="menu_pit_brackets"
-              name="PIT Brackets"
+              name="Biểu thuế lũy tiến"
               parent="menu_pit_root"
               action="action_pit_brackets"
               sequence="10"/>
@@ -91,9 +91,9 @@
         <field name="inherit_id" ref="hr.view_employee_form"/>
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
-                <page string="PIT Configuration" name="pit_config">
+                <page string="Thuế TNCN" name="pit_config">
                     <group>
-                        <group string="PIT Calculation">
+                        <group string="Cách tính thuế">
                             <field name="pit_calculation_method"/>
                             <field name="pit_fixed_rate"
                                    invisible="pit_calculation_method != 'fixed'"
@@ -101,7 +101,7 @@
                             <field name="pit_exempt_reason"
                                    invisible="pit_calculation_method != 'exempt'"/>
                         </group>
-                        <group string="Deductions">
+                        <group string="Giảm trừ gia cảnh">
                             <field name="pit_dependents_count"/>
                         </group>
                     </group>

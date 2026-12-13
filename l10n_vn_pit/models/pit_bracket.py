@@ -7,18 +7,18 @@ class PITBracket(models.Model):
     _description = 'Vietnam PIT Progressive Tax Brackets'
     _order = 'threshold_from'
 
-    name = fields.Char('Ten bac thue', required=True)
-    threshold_from = fields.Float('Tu (VND)', required=True)
-    threshold_to = fields.Float('Den (VND)')
+    name = fields.Char('Tên bậc thuế', required=True)
+    threshold_from = fields.Float('Từ (VND)', required=True)
+    threshold_to = fields.Float('Đến (VND)')
     is_last_bracket = fields.Boolean(
-        'La bac cuoi',
-        help='Danh dau bac thue cao nhat (khong co gioi han tren)',
+        'Là bậc cuối',
+        help='Đánh dấu bậc thuế cao nhất (không có giới hạn trên)',
     )
-    rate = fields.Float('Ty le thue (%)', required=True)
-    effective_date = fields.Date('Ngay co hieu luc', required=True)
+    rate = fields.Float('Thuế suất (%)', required=True)
+    effective_date = fields.Date('Ngày hiệu lực', required=True)
     company_id = fields.Many2one(
         'res.company',
-        string='Cong ty',
+        string='Công ty',
         index=True,
         help="Để trống: biểu thuế dùng chung cho mọi công ty.",
     )

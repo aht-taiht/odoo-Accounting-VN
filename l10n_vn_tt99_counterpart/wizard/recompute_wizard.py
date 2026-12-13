@@ -8,10 +8,10 @@ class CounterpartRecomputeWizard(models.TransientModel):
     _name = 'l10n_vn_tt99.counterpart.recompute.wizard'
     _description = 'Tinh lai tai khoan doi ung'
 
-    date_from = fields.Date(string='Tu ngay')
-    date_to = fields.Date(string='Den ngay')
+    date_from = fields.Date(string='Từ ngày')
+    date_to = fields.Date(string='Đến ngày')
     company_id = fields.Many2one(
-        'res.company', string='Cong ty', required=True,
+        'res.company', string='Công ty', required=True,
         default=lambda self: self.env.company)
 
     def action_recompute(self):
@@ -30,7 +30,7 @@ class CounterpartRecomputeWizard(models.TransientModel):
             'tag': 'display_notification',
             'params': {
                 'type': 'success',
-                'message': _('Da tinh lai doi ung cho %s but toan.', count),
+                'message': _('Đã tính lại đối ứng cho %s bút toán.', count),
                 'next': {'type': 'ir.actions.act_window_close'},
             },
         }

@@ -19,10 +19,12 @@ class L10nVnTT99CounterpartPair(models.Model):
     company_id = fields.Many2one(
         'res.company', related='move_id.company_id', store=True, index=True)
     debit_account_id = fields.Many2one(
-        'account.account', required=True, index=True, string='TK No')
+        'account.account', required=True, index=True, string='Tài khoản Nợ')
     credit_account_id = fields.Many2one(
-        'account.account', required=True, index=True, string='TK Co')
+        'account.account', required=True, index=True, string='Tài khoản Có')
+    debit_account_code = fields.Char(related='debit_account_id.code', string='TK Nợ')
+    credit_account_code = fields.Char(related='credit_account_id.code', string='TK Có')
     debit_line_id = fields.Many2one('account.move.line', ondelete='cascade')
     credit_line_id = fields.Many2one('account.move.line', ondelete='cascade')
-    amount = fields.Monetary()
+    amount = fields.Monetary(string='Số tiền')
     currency_id = fields.Many2one('res.currency', related='company_id.currency_id')

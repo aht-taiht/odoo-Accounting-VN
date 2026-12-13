@@ -15,15 +15,15 @@ class L10nVnTT99CounterpartRule(models.Model):
 
     source_tag_id = fields.Many2one(
         'l10n_vn_tt99.account.tag', required=True, ondelete='cascade',
-        string='Nhom nguon')
+        string='Nhóm nguồn')
     counterpart_tag_id = fields.Many2one(
         'l10n_vn_tt99.account.tag', required=True, ondelete='cascade',
-        string='Nhom doi ung uu tien')
-    sequence = fields.Integer(default=10, help='Nho = uu tien cao')
-    company_id = fields.Many2one('res.company', help='De trong = moi cong ty')
+        string='Nhóm đối ứng ưu tiên')
+    sequence = fields.Integer(default=10, help='Nhỏ hơn = ưu tiên cao hơn')
+    company_id = fields.Many2one('res.company', help='Để trống: áp dụng cho mọi công ty')
     active = fields.Boolean(default=True)
 
     _unique_tag_pair = models.Constraint(
         'unique(source_tag_id, counterpart_tag_id, company_id)',
-        'Cap tag doi ung nay da ton tai cho cong ty.',
+        'Cặp nhóm đối ứng này đã có cho công ty.',
     )

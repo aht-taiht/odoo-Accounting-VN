@@ -5,7 +5,7 @@
         <field name="name">l10n_vn_tt99.account.tag.list</field>
         <field name="model">l10n_vn_tt99.account.tag</field>
         <field name="arch" type="xml">
-            <list string="Nhom tai khoan" editable="bottom">
+            <list string="Nhóm tài khoản" editable="bottom">
                 <field name="code"/>
                 <field name="name"/>
                 <field name="company_id" optional="hide"/>
@@ -16,7 +16,7 @@
         <field name="name">l10n_vn_tt99.account.tag.form</field>
         <field name="model">l10n_vn_tt99.account.tag</field>
         <field name="arch" type="xml">
-            <form string="Nhom tai khoan">
+            <form string="Nhóm tài khoản">
                 <sheet>
                     <group>
                         <field name="name"/>
@@ -29,7 +29,7 @@
         </field>
     </record>
     <record id="action_account_tag" model="ir.actions.act_window">
-        <field name="name">Nhom tai khoan (doi ung)</field>
+        <field name="name">Nhóm tài khoản (đối ứng)</field>
         <field name="res_model">l10n_vn_tt99.account.tag</field>
         <field name="view_mode">list,form</field>
     </record>
@@ -39,7 +39,7 @@
         <field name="name">l10n_vn_tt99.counterpart.rule.list</field>
         <field name="model">l10n_vn_tt99.counterpart.rule</field>
         <field name="arch" type="xml">
-            <list string="Quy tac doi ung" editable="bottom">
+            <list string="Quy tắc đối ứng" editable="bottom">
                 <field name="sequence" widget="handle"/>
                 <field name="source_tag_id"/>
                 <field name="counterpart_tag_id"/>
@@ -48,7 +48,7 @@
         </field>
     </record>
     <record id="action_counterpart_rule" model="ir.actions.act_window">
-        <field name="name">Quy tac doi ung (tag &#8594; tag)</field>
+        <field name="name">Quy tắc đối ứng (nhóm &#8594; nhóm)</field>
         <field name="res_model">l10n_vn_tt99.counterpart.rule</field>
         <field name="view_mode">list,form</field>
     </record>
@@ -58,23 +58,25 @@
         <field name="name">l10n_vn_tt99.counterpart.pair.list</field>
         <field name="model">l10n_vn_tt99.counterpart.pair</field>
         <field name="arch" type="xml">
-            <list string="Cap doi ung" create="false" edit="false">
+            <list string="Cặp đối ứng" create="false" edit="false">
                 <field name="date"/>
                 <field name="move_id"/>
-                <field name="debit_account_id"/>
-                <field name="credit_account_id"/>
+                <field name="debit_account_code"/>
+                <field name="debit_account_id" optional="show"/>
+                <field name="credit_account_code"/>
+                <field name="credit_account_id" optional="show"/>
                 <field name="amount"/>
                 <field name="company_id" optional="hide"/>
             </list>
         </field>
     </record>
     <record id="action_counterpart_pair" model="ir.actions.act_window">
-        <field name="name">Cap doi ung (No - Co)</field>
+        <field name="name">Cặp đối ứng (Nợ - Có)</field>
         <field name="res_model">l10n_vn_tt99.counterpart.pair</field>
         <field name="view_mode">list</field>
     </record>
 
-    <!-- ============ account.account: lo nhom doi ung ============ -->
+    <!-- ============ account.account: hiện nhóm đối ứng ============ -->
     <record id="view_account_form_counterpart" model="ir.ui.view">
         <field name="name">account.account.form.counterpart</field>
         <field name="model">account.account</field>
@@ -88,7 +90,7 @@
 
     <!-- ============ Menu ============ -->
     <menuitem id="menu_tt99_counterpart_config"
-              name="Cau hinh doi ung"
+              name="Cấu hình đối ứng"
               parent="l10n_vn_tt99_core.menu_tt99_root"
               sequence="50"/>
     <menuitem id="menu_tt99_account_tag"

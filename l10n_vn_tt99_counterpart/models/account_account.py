@@ -7,9 +7,9 @@ class AccountAccount(models.Model):
 
     counterpart_tag_id = fields.Many2one(
         'l10n_vn_tt99.account.tag',
-        string='Nhom doi ung (TT99)',
+        string='Nhóm đối ứng (TT99)',
         index=True,
-        help='Nhom tai khoan dung de xac dinh tai khoan doi ung khi len so.')
+        help='Nhóm tài khoản dùng để xác định tài khoản đối ứng khi lên sổ.')
 
     @api.model_create_multi
     def create(self, vals_list):
