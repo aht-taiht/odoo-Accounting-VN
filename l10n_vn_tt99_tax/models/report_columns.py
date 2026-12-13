@@ -21,3 +21,8 @@ class L10nVnTT99ReportColumns(models.AbstractModel):
                 for column in options['columns']
             ],
         }
+
+    def _l10n_vn_single_company_options(self, options):
+        """Keep only the active company in `options`: the report is a per-company declaration (CIT, PIT)."""
+        companies = options.get('companies') or []
+        options['companies'] = [c for c in companies if c['id'] == self.env.company.id] or companies[:1]

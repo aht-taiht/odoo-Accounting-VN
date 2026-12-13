@@ -93,3 +93,12 @@ class TestTaxReportsRender(TestAccountReportsCommon):
             options = self._generate_options(report, '2026-01-01', '2026-03-31', default_options={
                 'comparison': {'filter': 'previous_period', 'number_period': 1}})
             self.assertEqual(len(options['column_groups']), 1, xmlid)
+
+    def test_single_company_reports_ignore_other_selected_companies(self):
+        # CIT and PIT are declared per legal entity: their figures cover one company, so must their options.
+        both = (self.env.company | self.company_data_2['company']).ids
+        for xmlid in ('l10n_vn_tt99_tax.cit_final_report', 'l10n_vn_tt99_tax.cit_temporary_report',
+                      'l10n_vn_tt99_tax.pit_report'):
+            report = self.env.ref(xmlid).with_context(allowed_company_ids=both)
+            options = self._generate_options(report, '2026-01-01', '2026-03-31')
+            self.assertEqual(len(report.get_report_company_ids(options)), 1, xmlid)

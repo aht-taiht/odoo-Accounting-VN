@@ -10,6 +10,7 @@ class L10nVnTT99PitReportHandler(models.AbstractModel):
 
     def _custom_options_initializer(self, report, options, previous_options=None):
         super()._custom_options_initializer(report, options, previous_options)
+        self._l10n_vn_single_company_options(options)
         options.update({
             'move_type': 'all',
         })

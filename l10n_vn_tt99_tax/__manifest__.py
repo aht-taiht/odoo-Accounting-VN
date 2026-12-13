@@ -1,6 +1,6 @@
 {
     'name': 'Vietnam - Thong tu 99 Tax Reports',
-    'version': '19.0.1.0.2',
+    'version': '19.0.1.0.3',
     'category': 'Accounting/Localizations',
     'description': 'Tax reports for Thong tu 99/2025/TT-BTC: 01A/GTGT, CIT, PIT',
     'author': 'Your Company',

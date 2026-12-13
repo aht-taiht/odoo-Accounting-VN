@@ -10,6 +10,7 @@ class L10nVnTT99CitFinalHandler(models.AbstractModel):
 
     def _custom_options_initializer(self, report, options, previous_options=None):
         super()._custom_options_initializer(report, options, previous_options)
+        self._l10n_vn_single_company_options(options)
         options.update({
             'move_type': 'all',
         })
@@ -121,17 +122,3 @@ class L10nVnTT99CitFinalHandler(models.AbstractModel):
         lines.append((idx, self._l10n_vn_line(report, options, 'total_7', _('Thuế TNDN còn phải nộp (hoặc nộp thừa)'), 0, amount=thue_con_phai_nop)))
 
         return lines
-
-    def _get_account_balances(self, domain):
-        """Get account balances by account code prefix."""
-        domain = list(domain) + [('parent_state', '=', 'posted')]
-        amls = self.env['account.move.line'].search(domain)
-        balances = {}
-        for aml in amls:
-            code = aml.account_id.code or ''
-            for length in range(3, len(code) + 1):
-                prefix = code[:length]
-                if prefix not in balances:
-                    balances[prefix] = 0.0
-                balances[prefix] += aml.debit - aml.credit
-        return balances

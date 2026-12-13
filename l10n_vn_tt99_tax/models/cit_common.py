@@ -33,10 +33,23 @@ class L10nVnTT99CitMixin(models.AbstractModel):
             domain.append(('move_id', 'not in', closing_moves.ids))
         return domain
 
+    def _l10n_vn_balance_by_account(self, domain):
+        """[(account, balance)] of the items in `domain`, summed in SQL per account."""
+        return self.env['account.move.line']._read_group(domain, ['account_id'], ['balance:sum'])
+
+    def _get_account_balances(self, domain):
+        """{code prefix (3 chars and longer): balance} — e.g. '511' and '5111' both hold account 5111's balance."""
+        balances = {}
+        for account, total in self._l10n_vn_balance_by_account(domain):
+            code = account.code or ''
+            for length in range(3, len(code) + 1):
+                balances[code[:length]] = balances.get(code[:length], 0.0) + total
+        return balances
+
     def _l10n_vn_sum_balance(self, domain, prefixes):
         """Sum of `balance` (debit − credit) of the items in `domain` whose account code starts with a prefix."""
-        lines = self.env['account.move.line'].search(domain)
-        return sum(line.balance for line in lines if (line.account_id.code or '').startswith(prefixes))
+        return sum(total for account, total in self._l10n_vn_balance_by_account(domain)
+                   if (account.code or '').startswith(prefixes))
 
     def _l10n_vn_cit_rate(self, company, period_start):
         """CIT rate for the tax period starting at `period_start`, from the previous calendar year's revenue."""
@@ -51,5 +64,6 @@ class L10nVnTT99CitMixin(models.AbstractModel):
     def _l10n_vn_cit_paid(self, company, date_from, date_to):
         """CIT paid in the period: debits on 3334 (thuế TNDN), not the deferred tax asset 243."""
         domain = self._l10n_vn_cit_domain(company, date_from, date_to)
-        lines = self.env['account.move.line'].search(domain + [('account_id.code', '=like', '3334%')])
-        return sum(lines.mapped('debit'))
+        [(paid,)] = self.env['account.move.line']._read_group(
+            domain + [('account_id.code', '=like', '3334%')], aggregates=['debit:sum'])
+        return paid or 0.0
