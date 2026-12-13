@@ -12,7 +12,7 @@
                         <p><strong>Noi dung:</strong> <span t-field="doc.tt99_voucher_reason"/></p>
                         <p><strong>Ho ten nguoi nop:</strong></p>
                         <p><strong>So tien:</strong> <span t-field="doc.amount" t-options='{"widget": "monetary"}'/></p>
-                        <p><strong>Bang chu:</strong> <span t-field="doc.narration"/></p>
+                        <p><strong>Bang chu:</strong> <span t-out="doc.currency_id.amount_to_text(doc.amount)"/></p>
                         <p><strong>Kem theo:</strong> <span t-field="doc.tt99_voucher_attached"/></p>
                         <table class="table table-borderless">
                             <tr>

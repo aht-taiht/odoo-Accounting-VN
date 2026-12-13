@@ -20,18 +20,29 @@ class StockPickingTT99(models.Model):
         self.ensure_one()
         return 'l10n_vn_tt99.warehouse_in' if self.tt99_slip_type == 'in' else 'l10n_vn_tt99.warehouse_out'
 
+    @api.model
+    def _l10n_vn_slip_type(self, vals):
+        """Slip type for new picking values: given, else from the operation type, else the field default."""
+        if vals.get('tt99_slip_type'):
+            return vals['tt99_slip_type']
+        code = self.env['stock.picking.type'].browse(vals.get('picking_type_id')).code
+        if code == 'incoming':
+            return 'in'
+        if code == 'outgoing':
+            return 'out'
+        return self.default_get(['tt99_slip_type']).get('tt99_slip_type') or 'in'
+
     @api.model_create_multi
     def create(self, vals_list):
-        """Auto-assign slip number from sequence if not provided."""
+        """Number the slip from the sequence of its own type (phiếu nhập 01-VT, phiếu xuất 02-VT)."""
         for vals in vals_list:
+            vals['tt99_slip_type'] = self._l10n_vn_slip_type(vals)
             if not vals.get('tt99_slip_number'):
-                sequence_code = 'l10n_vn_tt99.warehouse_in' if vals.get('tt99_slip_type') == 'in' else 'l10n_vn_tt99.warehouse_out'
-                try:
-                    vals['tt99_slip_number'] = self.env['ir.sequence'].next_by_code(sequence_code)
-                except Exception:
-                    # Fallback if sequence not found
-                    slip_type_label = 'Nhap' if vals.get('tt99_slip_type') == 'in' else 'Xuat'
-                    vals['tt99_slip_number'] = f'PK-{slip_type_label}-{fields.Date.today().strftime("%Y%m%d%H%M%S")}'
+                sequence_code = 'l10n_vn_tt99.warehouse_in' if vals['tt99_slip_type'] == 'in' else 'l10n_vn_tt99.warehouse_out'
+                number = self.env['ir.sequence'].next_by_code(sequence_code)
+                if not number:
+                    raise UserError(_("Thiếu dãy số chứng từ %(code)s.", code=sequence_code))
+                vals['tt99_slip_number'] = number
             if not vals.get('tt99_slip_date'):
-                vals['tt99_slip_date'] = fields.Date.today()
+                vals['tt99_slip_date'] = fields.Date.context_today(self)
         return super().create(vals_list)

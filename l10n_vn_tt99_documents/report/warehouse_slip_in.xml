@@ -22,13 +22,13 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <t t-foreach="doc.move_ids_without_package" t-as="move">
+                                <t t-foreach="doc.move_ids" t-as="move">
                                     <tr>
                                         <td><t t-esc="move_index + 1"/></td>
                                         <td><span t-field="move.product_id.name"/></td>
                                         <td><span t-field="move.product_id.default_code"/></td>
                                         <td><span t-field="move.product_id.uom_id.name"/></td>
-                                        <td><span t-field="move.quantity_done"/></td>
+                                        <td><span t-field="move.quantity"/></td>
                                         <td></td>
                                         <td></td>
                                     </tr>
