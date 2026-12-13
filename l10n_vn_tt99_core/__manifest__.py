@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {   'name': 'Vietnam - Thong tu 99 Core',
-    'version': '19.0.1.0.2',
+    'version': '19.0.1.0.3',
     'category': 'Accounting/Localizations',
     'depends': ['account'],
     'data': ['security/ir.model.access.csv', 'security/tt99_security.xml', 'data/tt99_menu.xml'],

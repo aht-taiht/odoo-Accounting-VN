@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {   'name': 'Vietnam TT99 Migration Wizard',
-    'version': '19.0.1.0.3',
+    'version': '19.0.1.0.4',
     'category': 'Accounting/Localizations',
     'summary': 'Transfer TT200 balances to TT99 accounts through a reviewed draft entry (art. 29-30)',
     'author': 'RobertHoang',

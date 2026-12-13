@@ -5,10 +5,10 @@
         <field name="name">l10n_vn.pit.bracket.list</field>
         <field name="model">l10n_vn.pit.bracket</field>
         <field name="arch" type="xml">
-            <list editable="bottom">
+            <list editable="bottom" default_order="effective_date desc, threshold_from">
                 <field name="name"/>
-                <field name="threshold_from"/>
-                <field name="threshold_to" invisible="is_last_bracket"/>
+                <field name="threshold_from" digits="[16, 0]"/>
+                <field name="threshold_to" digits="[16, 0]" invisible="is_last_bracket"/>
                 <field name="is_last_bracket"/>
                 <field name="rate"/>
                 <field name="effective_date"/>

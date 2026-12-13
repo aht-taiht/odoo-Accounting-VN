@@ -14,10 +14,10 @@ class L10nVnTT99CounterpartPair(models.Model):
     _order = 'date, move_id, id'
 
     move_id = fields.Many2one(
-        'account.move', required=True, ondelete='cascade', index=True)
-    date = fields.Date(related='move_id.date', store=True, index=True)
+        'account.move', required=True, ondelete='cascade', index=True, string='Bút toán')
+    date = fields.Date(related='move_id.date', store=True, index=True, string='Ngày')
     company_id = fields.Many2one(
-        'res.company', related='move_id.company_id', store=True, index=True)
+        'res.company', related='move_id.company_id', store=True, index=True, string='Công ty')
     debit_account_id = fields.Many2one(
         'account.account', required=True, index=True, string='Tài khoản Nợ')
     credit_account_id = fields.Many2one(
