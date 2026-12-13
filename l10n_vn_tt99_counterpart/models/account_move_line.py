@@ -8,11 +8,11 @@ class AccountMoveLine(models.Model):
     # Field tien ich (set boi account.move._generate_counterpart_pairs) - phuc vu
     # So Nhat ky chung (S03a) va hien thi tren form chung tu.
     counterpart_account_id = fields.Many2one(
-        'account.account', string='TK doi ung chinh',
+        'account.account', string='TK đối ứng chính',
         store=True, index=True, readonly=True)
     counterpart_codes = fields.Char(
-        string='Cac TK doi ung', store=True, readonly=True,
-        help='Tat ca TK doi ung cua dong, ghep ";" da sort')
+        string='Các TK đối ứng', store=True, readonly=True,
+        help='Tất cả TK đối ứng của dòng, nối bằng ";" theo thứ tự')
 
     def _update_counterpart_fields(self):
         """Set counterpart_account_id (cap lon nhat) + counterpart_codes tu pairs."""

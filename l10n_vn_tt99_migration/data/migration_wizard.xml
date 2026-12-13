@@ -36,7 +36,7 @@
 
     <!-- Wizard Action -->
     <record id="action_tt99_migration_wizard" model="ir.actions.act_window">
-        <field name="name">Chuyen doi so du TT99</field>
+        <field name="name">Chuyển đổi số dư TT99</field>
         <field name="res_model">l10n_vn_tt99.migration.wizard</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>
@@ -45,7 +45,7 @@
 
     <!-- Menu Item under Core TT99 menu -->
     <menuitem id="menu_tt99_migration_wizard"
-              name="Chuyen doi so du"
+              name="Chuyển đổi số dư"
               parent="l10n_vn_tt99_core.menu_tt99_root"
               action="action_tt99_migration_wizard"
               sequence="50"

@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 {   'name': 'Vietnam - TT99 Counterpart Account Engine',
-    'version': '19.0.1.0.2',
+    'version': '19.0.1.0.3',
     'category': 'Accounting/Localizations',
     'summary': 'Split every journal entry into debit/credit counterpart pairs for Vietnamese ledgers (TT99)',
     'author': 'RobertHoang',
     'depends': ['l10n_vn_tt99_core'],
     'data': [   'security/ir.model.access.csv',
+                'security/counterpart_security.xml',
                 'data/account_tag_data.xml',
                 'data/counterpart_rule_data.xml',
                 'views/counterpart_views.xml',
