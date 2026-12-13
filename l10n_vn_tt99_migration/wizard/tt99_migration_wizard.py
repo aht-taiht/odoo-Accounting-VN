@@ -12,6 +12,9 @@ SUGGESTED_PAIRS = [
     ('138', '2281'),
     ('412', '4211'),
 ]
+# Sources of which only a detail part moves (cổ tức in 338, nâng cấp in 2413, vốn BCC in 138): the amount
+# starts at 0 so a click-through cannot move the whole balance.
+PARTIAL_SOURCE_PREFIXES = ('3388', '2413', '138')
 
 
 class TT99MigrationWizard(models.TransientModel):
@@ -82,6 +85,19 @@ class TT99MigrationWizard(models.TransientModel):
         stale = logs.filtered(lambda log: not log.move_id or log.move_id.state == 'cancel')
         stale.sudo().unlink()
         done_pairs = {(log.source_account_id, log.target_account_id) for log in logs - stale}
+        seen_pairs = set()
+        for line in lines:
+            pair = (line.source_account_id, line.target_account_id)
+            if pair in seen_pairs:
+                raise UserError(_("%(source)s → %(target)s appears twice in this transfer.",
+                                  source=line.source_account_id.display_name,
+                                  target=line.target_account_id.display_name))
+            seen_pairs.add(pair)
+        for source in lines.source_account_id:
+            source_lines = lines.filtered(lambda l: l.source_account_id == source)
+            if currency.compare_amounts(sum(source_lines.mapped('amount')), abs(source_lines[0].balance)) > 0:
+                raise UserError(_("The amounts transferred from %(source)s exceed its balance %(balance)s.",
+                                  source=source.display_name, balance=abs(source_lines[0].balance)))
         for line in lines:
             if (line.source_account_id, line.target_account_id) in done_pairs:
                 raise UserError(_("%(source)s → %(target)s has already been transferred for %(company)s.",
@@ -136,7 +152,8 @@ class TT99MigrationWizardLine(models.TransientModel):
     balance = fields.Monetary(compute='_compute_balance', currency_field='currency_id',
                               help="Balance before the transfer date; positive is a debit balance.")
     amount = fields.Monetary(compute='_compute_amount', store=True, readonly=False, currency_field='currency_id',
-                             help="Detail amount to transfer, at most the balance.")
+                             help="Amount to transfer, at most the balance. Starts at 0 for accounts of which "
+                                  "only a detail part moves (338 dividends, 2413 upgrades, 138 BCC capital).")
 
     @api.depends('source_account_id', 'wizard_id.date', 'wizard_id.company_id')
     def _compute_balance(self):
@@ -144,7 +161,8 @@ class TT99MigrationWizardLine(models.TransientModel):
             line.balance = line.wizard_id._account_balance(
                 line.source_account_id, line.wizard_id.company_id, line.wizard_id.date)
 
-    @api.depends('balance')
+    @api.depends('balance', 'source_account_id')
     def _compute_amount(self):
         for line in self:
-            line.amount = abs(line.balance)
+            partial = (line.source_account_id.code or '').startswith(PARTIAL_SOURCE_PREFIXES)
+            line.amount = 0.0 if partial else abs(line.balance)

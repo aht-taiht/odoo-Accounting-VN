@@ -51,11 +51,14 @@ class TestTT99Transfer(AccountTestInvoicingCommon):
         return self.env['l10n_vn_tt99.transfer.log'].search([('company_id', '=', self.company.id)]).move_id
 
     def test_module_installs_without_creating_entries(self):
-        self.assertFalse(self.env['account.move'].search([('ref', 'ilike', 'TT99'), ('company_id', '=', self.company.id)]))
+        # No hook may post entries at install: a company created by the test would not reveal one.
+        from odoo.modules.module import get_manifest
+        manifest = get_manifest('l10n_vn_tt99_migration')
+        self.assertFalse(manifest.get('post_init_hook') or manifest.get('pre_init_hook'))
 
     def test_debit_balance_moves_to_target(self):
         self._post('2025-12-31', '2413', '41111', 1_000_000)
-        self._wizard([('2413', '2414', None)]).action_create_entries()
+        self._wizard([('2413', '2414', 1_000_000)]).action_create_entries()
         move = self._logged_move()
         self.assertEqual(move.state, 'draft', 'the transfer entry is left for the accountant to review')
         move.action_post()
@@ -103,3 +106,24 @@ class TestTT99Transfer(AccountTestInvoicingCommon):
         live = self.env['l10n_vn_tt99.transfer.log'].search(
             [('company_id', '=', self.company.id), ('move_id.state', '!=', 'cancel')])
         self.assertEqual(live.move_id.amount_total, 600_000)
+
+    def test_partial_pairs_default_to_zero(self):
+        # TT99 Đ29: only the detail part of 2413 moves to 2414; the accountant enters it.
+        self._post('2025-12-31', '2413', '41111', 1_000_000)
+        line = self._wizard([('2413', '2414', None)]).line_ids
+        self.assertEqual((line.balance, line.amount), (1_000_000, 0))
+
+    def test_full_pairs_default_to_balance(self):
+        self._post('2025-12-31', '1121', '412', 2_000_000)
+        line = self._wizard([('412', '4211', None)]).line_ids
+        self.assertEqual(line.amount, 2_000_000)
+
+    def test_same_pair_twice_in_one_run_is_refused(self):
+        self._post('2025-12-31', '2413', '41111', 1_000_000)
+        with self.assertRaises(UserError):
+            self._wizard([('2413', '2414', 300_000), ('2413', '2414', 300_000)]).action_create_entries()
+
+    def test_lines_of_one_source_cannot_exceed_its_balance(self):
+        self._post('2025-12-31', '1121', '33881', 5_000_000)
+        with self.assertRaises(UserError):
+            self._wizard([('33881', '332', 3_000_000), ('33881', '3311', 3_000_000)]).action_create_entries()

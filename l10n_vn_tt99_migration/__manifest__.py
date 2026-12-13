@@ -1,6 +1,6 @@
 {
     'name': 'Vietnam TT99 Migration Wizard',
-    'version': '19.0.1.0.1',
+    'version': '19.0.1.0.2',
     'category': 'Accounting/Localisation',
     'summary': 'Chuyen doi so du ke toan theo Thong tu 99/2025/TT-BTC',
     'description': """
