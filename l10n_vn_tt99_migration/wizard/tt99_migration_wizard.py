@@ -22,12 +22,12 @@ class TT99MigrationWizard(models.TransientModel):
     _description = 'Migration Wizard for TT99 Balance Transfer'
     _check_company_auto = True
 
-    company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company)
+    company_id = fields.Many2one('res.company', 'Công ty', required=True, default=lambda self: self.env.company)
     date = fields.Date(
-        required=True, default=lambda self: fields.Date.context_today(self).replace(month=1, day=1),
-        help="Date of the transfer entry, usually the first day TT99 applies. Balances are taken before it.")
+        'Ngày chuyển', required=True, default=lambda self: fields.Date.context_today(self).replace(month=1, day=1),
+        help="Ngày của bút toán chuyển, thường là ngày đầu áp dụng TT99. Số dư lấy đến trước ngày này.")
     journal_id = fields.Many2one(
-        'account.journal', required=True, check_company=True, domain="[('type', '=', 'general')]",
+        'account.journal', 'Sổ nhật ký', required=True, check_company=True, domain="[('type', '=', 'general')]",
         compute='_compute_journal_id', store=True, readonly=False, precompute=True)
     line_ids = fields.One2many(
         'l10n_vn_tt99.migration.wizard.line', 'wizard_id', default=lambda self: self._default_line_ids())
@@ -147,13 +147,14 @@ class TT99MigrationWizardLine(models.TransientModel):
     wizard_id = fields.Many2one('l10n_vn_tt99.migration.wizard', required=True, ondelete='cascade')
     company_id = fields.Many2one(related='wizard_id.company_id')
     currency_id = fields.Many2one(related='wizard_id.company_id.currency_id')
-    source_account_id = fields.Many2one('account.account', required=True, check_company=True)
-    target_account_id = fields.Many2one('account.account', required=True, check_company=True)
-    balance = fields.Monetary(compute='_compute_balance', currency_field='currency_id',
-                              help="Balance before the transfer date; positive is a debit balance.")
-    amount = fields.Monetary(compute='_compute_amount', store=True, readonly=False, currency_field='currency_id',
-                             help="Amount to transfer, at most the balance. Starts at 0 for accounts of which "
-                                  "only a detail part moves (338 dividends, 2413 upgrades, 138 BCC capital).")
+    source_account_id = fields.Many2one('account.account', 'TK nguồn', required=True, check_company=True)
+    target_account_id = fields.Many2one('account.account', 'TK đích', required=True, check_company=True)
+    balance = fields.Monetary('Số dư', compute='_compute_balance', currency_field='currency_id',
+                              help="Số dư trước ngày chuyển; dương là dư Nợ.")
+    amount = fields.Monetary('Số chuyển', compute='_compute_amount', store=True, readonly=False,
+                             currency_field='currency_id',
+                             help="Số tiền chuyển, tối đa bằng số dư. Bắt đầu từ 0 với tài khoản chỉ chuyển một "
+                                  "phần chi tiết (cổ tức trong 338, nâng cấp trong 2413, vốn BCC trong 138).")
 
     @api.depends('source_account_id', 'wizard_id.date', 'wizard_id.company_id')
     def _compute_balance(self):

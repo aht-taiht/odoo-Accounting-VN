@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {   'name': 'Vietnam - Personal Income Tax (PIT)',
-    'version': '19.0.1.0.4',
+    'version': '19.0.1.0.5',
     'category': 'Accounting/Localizations',
     'summary': 'Vietnam PIT by effective date: 7 brackets until 2025, 5 brackets from 2026, dated family '
                'deductions',
