@@ -1,6 +1,9 @@
 from datetime import date
 
+from psycopg2 import IntegrityError
+
 from odoo.tests import TransactionCase, tagged
+from odoo.tools import mute_logger
 
 
 @tagged('post_install', '-at_install')
@@ -37,3 +40,21 @@ class TestPITDated(TransactionCase):
             'name': 'Non-resident', 'pit_calculation_method': 'non_resident', 'pit_dependents_count': 1})
         tax = self.Bracket.compute_pit_for_employee(employee, 40_000_000, 4_000_000, on_date=date(2026, 3, 31))
         self.assertEqual(tax, 8_000_000)
+
+    def test_date_is_required(self):
+        # Without a date, a December 2025 payroll run in January 2026 would silently use the 2026 table.
+        with self.assertRaises(ValueError):
+            self.Bracket.compute_pit_from_gross(30_000_000, 3_150_000)
+
+    def test_shared_bracket_duplicate_refused(self):
+        # A shared row has no company; NULLs are distinct in a plain unique constraint.
+        with self.assertRaises(IntegrityError), mute_logger('odoo.sql_db'):
+            self.Bracket.create({'name': 'dup', 'threshold_from': 0, 'threshold_to': 10_000_000, 'rate': 5,
+                                 'effective_date': '2026-01-01', 'company_id': False})
+            self.env.flush_all()
+
+    def test_shared_deduction_duplicate_refused(self):
+        with self.assertRaises(IntegrityError), mute_logger('odoo.sql_db'):
+            self.env['l10n_vn_pit.deduction'].create({
+                'effective_date': '2026-01-01', 'self_amount': 1, 'dependent_amount': 1, 'company_id': False})
+            self.env.flush_all()

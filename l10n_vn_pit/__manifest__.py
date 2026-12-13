@@ -1,6 +1,6 @@
 {
     'name': 'Vietnam - Personal Income Tax (PIT)',
-    'version': '19.0.1.0.2',
+    'version': '19.0.1.0.3',
     'category': 'Accounting/Localizations',
     'summary': 'Vietnam PIT brackets and calculation (5-bracket system, effective 2026)',
     'description': """
@@ -12,7 +12,7 @@
 
         Features:
         - PIT bracket configuration (5 brackets: 5%, 10%, 20%, 30%, 35%)
-        - Configurable family deductions via Settings
+        - Family deductions as dated records (Accounting > Configuration > PIT)
         - Per-employee calculation method (progressive/fixed/exempt)
     """,
     'author': 'Your Company',

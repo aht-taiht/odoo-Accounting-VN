@@ -28,9 +28,16 @@ class PITBracket(models.Model):
         'unique(threshold_from, company_id, effective_date)',
         'Điểm bắt đầu bậc thuế phải là duy nhất cho mỗi công ty và ngày hiệu lực!',
     )
+    # Shared rows have no company and NULLs are distinct in the constraint above.
+    _unique_shared_bracket = models.UniqueIndex('(threshold_from, effective_date) WHERE company_id IS NULL')
 
     # Luật 109/2025/QH15 Đ21: người không cư trú chịu 20% trên thu nhập từ tiền lương, không giảm trừ.
     NON_RESIDENT_RATE = 0.20
+
+    @api.model
+    def _l10n_vn_require_date(self, on_date):
+        if not on_date:
+            raise ValueError("on_date is required: the PIT table and deductions depend on the period's date")
 
     @api.model
     def _get_brackets(self, company, on_date):
@@ -46,8 +53,8 @@ class PITBracket(models.Model):
     @api.model
     def compute_pit(self, taxable_income, company=None, on_date=None):
         """Thuế TNCN lũy tiến từng phần trên thu nhập tính thuế tháng, theo biểu hiệu lực ngày `on_date`."""
+        self._l10n_vn_require_date(on_date)
         company = company or self.env.company
-        on_date = on_date or fields.Date.context_today(self)
         tax = 0.0
         remaining = taxable_income
         for bracket in self._get_brackets(company, on_date):
@@ -64,8 +71,8 @@ class PITBracket(models.Model):
     @api.model
     def compute_taxable_income(self, gross_income, insurance, dependents_count=0, company=None, on_date=None):
         """Thu nhập tính thuế = tổng thu nhập − bảo hiểm bắt buộc − giảm trừ gia cảnh hiệu lực ngày `on_date`."""
+        self._l10n_vn_require_date(on_date)
         company = company or self.env.company
-        on_date = on_date or fields.Date.context_today(self)
         self_amount, dependent_amount = self.env['l10n_vn_pit.deduction']._get_deductions(company, on_date)
         taxable = gross_income - insurance - self_amount - dependents_count * dependent_amount
         return max(0.0, taxable)

@@ -42,7 +42,7 @@ class TestPITBrackets(TransactionCase):
         """Test PIT for low income (under 10M after deductions -> 0 tax)."""
         # Gross 25M, insurance 2.5M, 0 dependents
         # Taxable = 25M - 2.5M - 15.5M = 7M -> falls in bracket 1 (5%)
-        tax = self.Bracket.compute_pit_from_gross(25_000_000, 2_500_000, 0)
+        tax = self.Bracket.compute_pit_from_gross(25_000_000, 2_500_000, 0, on_date=date(2026, 3, 31))
         # Taxable income: 7,000,000
         # Tax: 7,000,000 * 5% = 350,000
         self.assertAlmostEqual(tax, 350_000, delta=100)
@@ -54,7 +54,7 @@ class TestPITBrackets(TransactionCase):
         # Bracket 1: 10M * 5% = 500,000
         # Bracket 2: 19.5M * 10% = 1,950,000
         # Total = 2,450,000
-        tax = self.Bracket.compute_pit_from_gross(50_000_000, 5_000_000, 0)
+        tax = self.Bracket.compute_pit_from_gross(50_000_000, 5_000_000, 0, on_date=date(2026, 3, 31))
         self.assertAlmostEqual(tax, 2_450_000, delta=100)
 
     def test_06_progressive_pit_high_income(self):
@@ -66,7 +66,7 @@ class TestPITBrackets(TransactionCase):
         # Bracket 3: 30M * 20% = 6,000,000
         # Bracket 4: 32.5M * 30% = 9,750,000
         # Total = 18,250,000
-        tax = self.Bracket.compute_pit_from_gross(120_000_000, 12_000_000, 0)
+        tax = self.Bracket.compute_pit_from_gross(120_000_000, 12_000_000, 0, on_date=date(2026, 3, 31))
         self.assertAlmostEqual(tax, 18_250_000, delta=1000)
 
     def test_07_taxable_income_with_dependents(self):
@@ -75,6 +75,7 @@ class TestPITBrackets(TransactionCase):
             gross_income=40_000_000,
             insurance=4_000_000,
             dependents_count=2,
+            on_date=date(2026, 3, 31),
         )
         # 40M - 4M - 15.5M - (2 * 6.2M) = 8.1M
         self.assertAlmostEqual(taxable, 8_100_000, delta=100)
@@ -85,6 +86,7 @@ class TestPITBrackets(TransactionCase):
             gross_income=10_000_000,
             insurance=1_000_000,
             dependents_count=5,
+            on_date=date(2026, 3, 31),
         )
         # 10M - 1M - 15.5M - (5 * 6.2M) = -37.5M -> should be 0
         self.assertEqual(taxable, 0.0)
@@ -129,7 +131,7 @@ class TestEmployeePITConfig(TransactionCase):
         # Taxable = 40M - 4M - 15.5M - 6.2M = 14.3M
         # PIT = 14.3M * 10% = 1,430,000
         tax = Bracket.compute_pit_for_employee(
-            self.employee, 40_000_000, 4_000_000
+            self.employee, 40_000_000, 4_000_000, on_date=date(2026, 3, 31)
         )
         self.assertAlmostEqual(tax, 1_430_000, delta=100)
 
@@ -142,6 +144,6 @@ class TestEmployeePITConfig(TransactionCase):
 
         Bracket = self.env['l10n_vn.pit.bracket']
         tax = Bracket.compute_pit_for_employee(
-            self.employee, 100_000_000, 10_000_000
+            self.employee, 100_000_000, 10_000_000, on_date=date(2026, 3, 31)
         )
         self.assertEqual(tax, 0.0)

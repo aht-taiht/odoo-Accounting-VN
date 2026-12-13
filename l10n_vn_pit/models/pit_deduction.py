@@ -16,6 +16,7 @@ class PITDeduction(models.Model):
 
     _unique_date = models.Constraint('unique(effective_date, company_id)',
                                      'Mỗi ngày hiệu lực chỉ có một mức giảm trừ cho mỗi công ty.')
+    _unique_shared_date = models.UniqueIndex('(effective_date) WHERE company_id IS NULL')
 
     @api.model
     def _get_deductions(self, company, on_date):
