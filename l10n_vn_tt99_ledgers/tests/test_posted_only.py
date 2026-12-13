@@ -79,3 +79,33 @@ class TestLedgersPostedOnly(TestAccountReportsCommon):
         options = self._generate_options(report, '2026-03-01', '2026-03-31')
         listed = self.env[report.custom_handler_model_name]._counterpart_pairs(options)
         self.assertFalse(listed & pairs.exists())
+
+    def _cash_receipt(self, amount=7_000_000):
+        # Special journals pick moves by the counterpart group of their accounts.
+        self._acc('1111').counterpart_tag_id = self.env.ref('l10n_vn_tt99_counterpart.tag_cash')
+        self._acc('511').counterpart_tag_id = self.env.ref('l10n_vn_tt99_counterpart.tag_revenue')
+        move = self.env['account.move'].create({
+            'journal_id': self.misc_journal.id, 'date': '2026-03-12',
+            'line_ids': [
+                Command.create({'account_id': self._acc('1111').id, 'debit': amount, 'name': 'Phiếu thu'}),
+                Command.create({'account_id': self._acc('511').id, 'credit': amount, 'name': 'Phiếu thu'}),
+            ],
+        })
+        move.action_post()
+        return move
+
+    def _special_journal_text(self, xmlid):
+        report = self.env.ref(xmlid)
+        options = self._generate_options(report, '2026-03-01', '2026-03-31')
+        lines = self.env[report.custom_handler_model_name]._dynamic_lines_generator(report, options, {})
+        return ' '.join(f"{line.get('id')} {line.get('name')}" for _seq, line in lines)
+
+    def test_posted_receipt_is_in_cash_receipts_journal(self):
+        move = self._cash_receipt()
+        self.assertIn(move.name, self._special_journal_text('l10n_vn_tt99_ledgers.s03a1_cash_receipts'))
+
+    def test_cancelled_receipt_not_in_cash_receipts_journal(self):
+        move = self._cash_receipt()
+        move.button_draft()
+        move.button_cancel()
+        self.assertNotIn(move.name, self._special_journal_text('l10n_vn_tt99_ledgers.s03a1_cash_receipts'))

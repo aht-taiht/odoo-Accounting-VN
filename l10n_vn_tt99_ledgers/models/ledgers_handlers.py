@@ -542,6 +542,7 @@ class L10nVnTT99SpecialJournalHandler(models.AbstractModel):
                     else 'debit_account_id')
         domain = [
             ('company_id', '=', self.env.company.id),
+            ('move_id.state', '=', 'posted'),  # pairs survive reset-to-draft and cancel
             (f'{anchor_field}.counterpart_tag_id.code', 'in',
              list(self._anchor_tag_codes)),
         ]
