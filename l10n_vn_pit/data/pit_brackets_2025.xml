@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Biểu thuế lũy tiến 7 bậc (Luật Thuế TNCN 2007, sửa đổi 2012) — áp dụng đến hết kỳ tính thuế 2025 -->
+        <record id="pit_bracket_2025_1" model="l10n_vn.pit.bracket">
+            <field name="name">Bậc 1 (đến 2025) — đến 5 triệu</field>
+            <field name="threshold_from">0</field>
+            <field name="threshold_to">5000000</field>
+            <field name="rate">5</field>
+            <field name="effective_date">2009-01-01</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="pit_bracket_2025_2" model="l10n_vn.pit.bracket">
+            <field name="name">Bậc 2 (đến 2025) — trên 5 đến 10 triệu</field>
+            <field name="threshold_from">5000000</field>
+            <field name="threshold_to">10000000</field>
+            <field name="rate">10</field>
+            <field name="effective_date">2009-01-01</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="pit_bracket_2025_3" model="l10n_vn.pit.bracket">
+            <field name="name">Bậc 3 (đến 2025) — trên 10 đến 18 triệu</field>
+            <field name="threshold_from">10000000</field>
+            <field name="threshold_to">18000000</field>
+            <field name="rate">15</field>
+            <field name="effective_date">2009-01-01</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="pit_bracket_2025_4" model="l10n_vn.pit.bracket">
+            <field name="name">Bậc 4 (đến 2025) — trên 18 đến 32 triệu</field>
+            <field name="threshold_from">18000000</field>
+            <field name="threshold_to">32000000</field>
+            <field name="rate">20</field>
+            <field name="effective_date">2009-01-01</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="pit_bracket_2025_5" model="l10n_vn.pit.bracket">
+            <field name="name">Bậc 5 (đến 2025) — trên 32 đến 52 triệu</field>
+            <field name="threshold_from">32000000</field>
+            <field name="threshold_to">52000000</field>
+            <field name="rate">25</field>
+            <field name="effective_date">2009-01-01</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="pit_bracket_2025_6" model="l10n_vn.pit.bracket">
+            <field name="name">Bậc 6 (đến 2025) — trên 52 đến 80 triệu</field>
+            <field name="threshold_from">52000000</field>
+            <field name="threshold_to">80000000</field>
+            <field name="rate">30</field>
+            <field name="effective_date">2009-01-01</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="pit_bracket_2025_7" model="l10n_vn.pit.bracket">
+            <field name="name">Bậc 7 (đến 2025) — trên 80 triệu</field>
+            <field name="threshold_from">80000000</field>
+            <field name="is_last_bracket" eval="True"/>
+            <field name="rate">35</field>
+            <field name="effective_date">2009-01-01</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

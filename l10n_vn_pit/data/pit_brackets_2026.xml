@@ -11,6 +11,7 @@
             <field name="threshold_to">10000000</field>
             <field name="rate">5</field>
             <field name="effective_date">2026-01-01</field>
+            <field name="company_id" eval="False"/>
         </record>
 
         <!-- Bậc 2: Over 10M to 30M → 10% -->
@@ -20,6 +21,7 @@
             <field name="threshold_to">30000000</field>
             <field name="rate">10</field>
             <field name="effective_date">2026-01-01</field>
+            <field name="company_id" eval="False"/>
         </record>
 
         <!-- Bậc 3: Over 30M to 60M → 20% -->
@@ -29,6 +31,7 @@
             <field name="threshold_to">60000000</field>
             <field name="rate">20</field>
             <field name="effective_date">2026-01-01</field>
+            <field name="company_id" eval="False"/>
         </record>
 
         <!-- Bậc 4: Over 60M to 100M → 30% -->
@@ -38,6 +41,7 @@
             <field name="threshold_to">100000000</field>
             <field name="rate">30</field>
             <field name="effective_date">2026-01-01</field>
+            <field name="company_id" eval="False"/>
         </record>
 
         <!-- Bậc 5: Over 100M → 35% (last bracket, no upper limit) -->
@@ -47,6 +51,7 @@
             <field name="is_last_bracket" eval="True"/>
             <field name="rate">35</field>
             <field name="effective_date">2026-01-01</field>
+            <field name="company_id" eval="False"/>
         </record>
     </data>
 </odoo>

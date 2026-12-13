@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+from datetime import date
+
 from odoo.tests import TransactionCase
 
 
@@ -12,15 +14,16 @@ class TestPITBrackets(TransactionCase):
 
     def test_01_brackets_exist(self):
         """Test that 5 brackets are loaded."""
+        # The module also ships the 7-bracket table in force until 2025; count the 2026 table.
         brackets = self.Bracket.search([
-            ('active', '=', True),
+            ('active', '=', True), ('effective_date', '=', '2026-01-01'),
         ], order='threshold_from')
         self.assertEqual(len(brackets), 5, "Should have 5 PIT brackets")
 
     def test_02_bracket_rates(self):
         """Test bracket rates: 5%, 10%, 20%, 30%, 35%."""
         brackets = self.Bracket.search([
-            ('active', '=', True),
+            ('active', '=', True), ('effective_date', '=', '2026-01-01'),
         ], order='threshold_from')
         expected_rates = [5.0, 10.0, 20.0, 30.0, 35.0]
         for i, bracket in enumerate(brackets):
@@ -29,7 +32,7 @@ class TestPITBrackets(TransactionCase):
     def test_03_last_bracket_flag(self):
         """Test that last bracket has is_last_bracket=True."""
         brackets = self.Bracket.search([
-            ('active', '=', True),
+            ('active', '=', True), ('effective_date', '=', '2026-01-01'),
         ], order='threshold_from')
         self.assertTrue(brackets[-1].is_last_bracket)
         for bracket in brackets[:-1]:
@@ -87,30 +90,17 @@ class TestPITBrackets(TransactionCase):
         self.assertEqual(taxable, 0.0)
 
     def test_09_configurable_deductions(self):
-        """Test that deductions can be configured via ir.config_parameter."""
-        # Set custom deductions
-        self.env['ir.config_parameter'].sudo().set_param(
-            'l10n_vn_pit.self_deduction', '20_000_000'
-        )
-        self.env['ir.config_parameter'].sudo().set_param(
-            'l10n_vn_pit.dependent_deduction', '8_000_000'
-        )
-
+        """Deductions are dated records (a single global value taxed 2025 salaries with 2026 amounts)."""
+        self.env['l10n_vn_pit.deduction'].create({
+            'effective_date': '2026-06-01', 'self_amount': 20_000_000, 'dependent_amount': 8_000_000})
         taxable = self.Bracket.compute_taxable_income(
             gross_income=50_000_000,
             insurance=5_000_000,
             dependents_count=1,
+            on_date=date(2026, 7, 31),
         )
         # 50M - 5M - 20M - 8M = 17M
         self.assertAlmostEqual(taxable, 17_000_000, delta=100)
-
-        # Reset to defaults
-        self.env['ir.config_parameter'].sudo().set_param(
-            'l10n_vn_pit.self_deduction', '15_500_000'
-        )
-        self.env['ir.config_parameter'].sudo().set_param(
-            'l10n_vn_pit.dependent_deduction', '6_200_000'
-        )
 
 
 class TestEmployeePITConfig(TransactionCase):

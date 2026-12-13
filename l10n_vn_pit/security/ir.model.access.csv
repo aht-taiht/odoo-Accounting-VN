@@ -1,3 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_pit_bracket_user,access.l10n_vn.pit.bracket.user,model_l10n_vn_pit_bracket,account.group_account_user,1,0,0,0
 access_pit_bracket_manager,access.l10n_vn.pit.bracket.manager,model_l10n_vn_pit_bracket,account.group_account_manager,1,1,1,1
+access_pit_deduction_user,access.l10n_vn_pit.deduction.user,model_l10n_vn_pit_deduction,account.group_account_user,1,0,0,0
+access_pit_deduction_manager,access.l10n_vn_pit.deduction.manager,model_l10n_vn_pit_deduction,account.group_account_manager,1,1,1,1

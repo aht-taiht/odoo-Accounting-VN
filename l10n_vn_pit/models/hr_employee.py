@@ -6,19 +6,21 @@ class HrEmployee(models.Model):
     _inherit = 'hr.employee'
 
     pit_calculation_method = fields.Selection([
-        ('progressive', 'Luy tien (5 bac)'),
-        ('fixed', 'Ty le co dinh'),
-        ('exempt', 'Duoc mien thue'),
+        ('progressive', 'Lũy tiến từng phần'),
+        ('fixed', 'Tỷ lệ cố định trên thu nhập tính thuế'),
+        ('non_resident', 'Không cư trú (20% trên thu nhập, không giảm trừ)'),
+        ('exempt', 'Được miễn thuế'),
     ], string='Phuong phap tinh thue TNCN', default='progressive',
-       help='Cach tinh thue thu nhap ca nhan cho nhan vien nay:\n'
-              '- Luy tien: He thong 5 bac tieu chuan (2026)\n'
-              '- Ty le co dinh: Phan tram co dinh tren thu nhap chiu thue (cho chuyen gia nuoc ngoai, v.v.)\n'
-              '- Duoc mien thue: Khong co thue (truong hop dac biet: ngoai giao, v.v.)')
+       help='Cách tính thuế TNCN cho nhân viên này:\n'
+            '- Lũy tiến: biểu thuế theo ngày hiệu lực (7 bậc đến 2025, 5 bậc từ 2026)\n'
+            '- Tỷ lệ cố định: phần trăm trên thu nhập tính thuế sau giảm trừ\n'
+            '- Không cư trú: 20% trên thu nhập từ tiền lương, không giảm trừ (Luật 109/2025/QH15 Đ21)\n'
+            '- Được miễn thuế: không tính thuế')
     pit_fixed_rate = fields.Float(
         'Ty le thue TNCN co dinh (%)',
         digits=(5, 2),
-        help='Ty le thue TNCN co dinh neu phuong phap tinh la "Ty le co dinh". '
-               'Ty le thong thuong: 10% (khong cu tru), 20% (tu doanh nhan).',
+        help='Tỷ lệ áp dụng khi phương pháp là "Tỷ lệ cố định". Người không cư trú dùng phương pháp '
+             '"Không cư trú" (20%), không dùng tỷ lệ này.',
     )
     pit_exempt_reason = fields.Char(
         'Ly do mien thue TNCN',

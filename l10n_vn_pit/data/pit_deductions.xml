@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- NQ 954/2020/UBTVQH14: kỳ tính thuế từ 01/07/2020 -->
+        <record id="pit_deduction_2020" model="l10n_vn_pit.deduction">
+            <field name="effective_date">2020-07-01</field>
+            <field name="self_amount">11000000</field>
+            <field name="dependent_amount">4400000</field>
+        </record>
+        <!-- NQ 110/2025/UBTVQH15: từ 01/01/2026 -->
+        <record id="pit_deduction_2026" model="l10n_vn_pit.deduction">
+            <field name="effective_date">2026-01-01</field>
+            <field name="self_amount">15500000</field>
+            <field name="dependent_amount">6200000</field>
+        </record>
+    </data>
+</odoo>

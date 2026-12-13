@@ -59,6 +59,32 @@
               sequence="10"/>
 
     <!-- Employee PIT Configuration -->
+    <record id="view_pit_deduction_list" model="ir.ui.view">
+        <field name="name">l10n_vn_pit.deduction.list</field>
+        <field name="model">l10n_vn_pit.deduction</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="effective_date"/>
+                <field name="self_amount"/>
+                <field name="dependent_amount"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pit_deductions" model="ir.actions.act_window">
+        <field name="name">Giảm trừ gia cảnh</field>
+        <field name="res_model">l10n_vn_pit.deduction</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_pit_deductions"
+              name="Giảm trừ gia cảnh"
+              parent="menu_pit_root"
+              action="action_pit_deductions"
+              sequence="20"/>
+
     <record id="view_employee_form_inherit_pit" model="ir.ui.view">
         <field name="name">hr.employee.form.inherit.pit</field>
         <field name="model">hr.employee</field>

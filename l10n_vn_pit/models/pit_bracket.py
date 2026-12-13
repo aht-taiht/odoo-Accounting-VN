@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 
 class PITBracket(models.Model):
@@ -19,123 +19,75 @@ class PITBracket(models.Model):
     company_id = fields.Many2one(
         'res.company',
         string='Cong ty',
-        default=lambda self: self.env.company,
-        store=True,
         index=True,
+        help="Để trống: biểu thuế dùng chung cho mọi công ty.",
     )
     active = fields.Boolean(default=True)
 
     _unique_bracket_range = models.Constraint(
-        'unique(threshold_from, company_id)',
-        'Điểm bắt đầu bậc thuế phải là duy nhất cho mỗi công ty!',
+        'unique(threshold_from, company_id, effective_date)',
+        'Điểm bắt đầu bậc thuế phải là duy nhất cho mỗi công ty và ngày hiệu lực!',
     )
 
+    # Luật 109/2025/QH15 Đ21: người không cư trú chịu 20% trên thu nhập từ tiền lương, không giảm trừ.
+    NON_RESIDENT_RATE = 0.20
+
     @api.model
-    def compute_pit(self, taxable_income, company=None):
-        """Compute PIT for given taxable income using progressive brackets.
+    def _get_brackets(self, company, on_date):
+        """Biểu thuế có ngày hiệu lực gần nhất ≤ `on_date`; biểu riêng của công ty ưu tiên hơn biểu dùng chung."""
+        for company_domain in ([('company_id', '=', company.id)], [('company_id', '=', False)]):
+            brackets = self.sudo().search(
+                [('active', '=', True), ('effective_date', '<=', on_date), *company_domain])
+            if brackets:
+                latest = max(brackets.mapped('effective_date'))
+                return brackets.filtered(lambda b: b.effective_date == latest).sorted('threshold_from')
+        return self.browse()
 
-        :param taxable_income: Monthly taxable income after deductions
-        :param company: Company to get brackets for (defaults to current company)
-        :return: PIT amount
-        """
-        if not company:
-            company = self.env.company
-
-        brackets = self.search([
-            ('company_id', '=', company.id),
-            ('active', '=', True),
-        ], order='threshold_from')
-
-        if not brackets:
-            return 0.0
-
+    @api.model
+    def compute_pit(self, taxable_income, company=None, on_date=None):
+        """Thuế TNCN lũy tiến từng phần trên thu nhập tính thuế tháng, theo biểu hiệu lực ngày `on_date`."""
+        company = company or self.env.company
+        on_date = on_date or fields.Date.context_today(self)
         tax = 0.0
         remaining = taxable_income
-
-        for bracket in brackets:
+        for bracket in self._get_brackets(company, on_date):
             if remaining <= 0:
                 break
-            # For last bracket (no upper limit), use remaining
-            if bracket.is_last_bracket:
+            if bracket.is_last_bracket or not bracket.threshold_to:
                 bracket_income = remaining
             else:
-                bracket_max = bracket.threshold_to if bracket.threshold_to else remaining
-                bracket_income = min(remaining, bracket_max - bracket.threshold_from)
+                bracket_income = min(remaining, bracket.threshold_to - bracket.threshold_from)
             tax += bracket_income * bracket.rate / 100
             remaining -= bracket_income
-
         return tax
 
     @api.model
-    def compute_taxable_income(self, gross_income, insurance, dependents_count=0):
-        """Compute taxable income after deductions.
-
-        Deduction amounts are configurable via System Parameters:
-        - l10n_vn_pit.self_deduction (default: 15,500,000)
-        - l10n_vn_pit.dependent_deduction (default: 6,200,000)
-
-        :param gross_income: Gross salary
-        :param insurance: Total insurance deductions (BHXH + BHYT + BHTN)
-        :param dependents_count: Number of dependents
-        :return: Taxable income
-        """
-        # PIT deduction amounts - configurable via system parameters
-        self_deduction = float(
-            self.env['ir.config_parameter'].sudo().get_param(
-                'l10n_vn_pit.self_deduction', 15_500_000
-            )
-        )
-        dependent_deduction = float(
-            self.env['ir.config_parameter'].sudo().get_param(
-                'l10n_vn_pit.dependent_deduction', 6_200_000
-            )
-        )
-
-        taxable = gross_income - insurance - self_deduction - (dependents_count * dependent_deduction)
-        return max(0, taxable)
+    def compute_taxable_income(self, gross_income, insurance, dependents_count=0, company=None, on_date=None):
+        """Thu nhập tính thuế = tổng thu nhập − bảo hiểm bắt buộc − giảm trừ gia cảnh hiệu lực ngày `on_date`."""
+        company = company or self.env.company
+        on_date = on_date or fields.Date.context_today(self)
+        self_amount, dependent_amount = self.env['l10n_vn_pit.deduction']._get_deductions(company, on_date)
+        taxable = gross_income - insurance - self_amount - dependents_count * dependent_amount
+        return max(0.0, taxable)
 
     @api.model
-    def compute_pit_from_gross(self, gross_income, insurance=0, dependents_count=0):
-        """Compute PIT directly from gross income.
-
-        :param gross_income: Gross salary
-        :param insurance: Total insurance deductions
-        :param dependents_count: Number of dependents
-        :return: PIT amount
-        """
-        taxable = self.compute_taxable_income(gross_income, insurance, dependents_count)
-        return self.compute_pit(taxable)
+    def compute_pit_from_gross(self, gross_income, insurance=0, dependents_count=0, company=None, on_date=None):
+        taxable = self.compute_taxable_income(gross_income, insurance, dependents_count, company, on_date)
+        return self.compute_pit(taxable, company, on_date)
 
     @api.model
-    def compute_pit_for_employee(self, employee, gross_income, insurance=0):
-        """Compute PIT based on employee's configured calculation method.
-
-        Supports three methods:
-        - progressive: Standard 5-bracket progressive system
-        - fixed: Fixed percentage of taxable income
-        - exempt: No PIT (0)
-
-        :param employee: hr.employee or hr.contract record
-        :param gross_income: Gross salary
-        :param insurance: Total insurance deductions
-        :return: PIT amount
-        """
+    def compute_pit_for_employee(self, employee, gross_income, insurance=0, on_date=None):
+        """Thuế TNCN theo phương pháp của nhân viên: lũy tiến, tỷ lệ cố định, không cư trú (20%) hoặc miễn."""
         if not employee:
-            # Default to progressive if no employee specified
-            taxable = self.compute_taxable_income(gross_income, insurance, 0)
-            return self.compute_pit(taxable)
-
+            return self.compute_pit_from_gross(gross_income, insurance, 0, on_date=on_date)
+        company = employee.company_id or self.env.company
         method = employee.pit_calculation_method
-        fixed_rate = employee.pit_fixed_rate
-        dependents = employee.pit_dependents_count
-
         if method == 'exempt':
             return 0.0
-
-        if method == 'fixed' and fixed_rate:
-            taxable = self.compute_taxable_income(gross_income, insurance, dependents)
-            return taxable * fixed_rate / 100
-
-        # Default: progressive brackets
-        taxable = self.compute_taxable_income(gross_income, insurance, dependents)
-        return self.compute_pit(taxable)
+        if method == 'non_resident':
+            return gross_income * self.NON_RESIDENT_RATE
+        dependents = employee.pit_dependents_count
+        if method == 'fixed' and employee.pit_fixed_rate:
+            taxable = self.compute_taxable_income(gross_income, insurance, dependents, company, on_date)
+            return taxable * employee.pit_fixed_rate / 100
+        return self.compute_pit_from_gross(gross_income, insurance, dependents, company, on_date)
