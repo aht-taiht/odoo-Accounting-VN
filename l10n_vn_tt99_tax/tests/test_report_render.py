@@ -85,3 +85,11 @@ class TestTaxReportsRender(TestAccountReportsCommon):
         # Shared tables: 5 brackets from 01/01/2026, 7 brackets before.
         self.assertEqual(len(self._pit_bracket_rows('2026-01-01', '2026-03-31')), 5)
         self.assertEqual(len(self._pit_bracket_rows('2025-01-01', '2025-03-31')), 7)
+
+    def test_tax_reports_have_no_comparison_columns(self):
+        # Their lines hold one period's figures; comparison columns would repeat them under other dates.
+        for xmlid in TAX_REPORTS:
+            report = self.env.ref(xmlid)
+            options = self._generate_options(report, '2026-01-01', '2026-03-31', default_options={
+                'comparison': {'filter': 'previous_period', 'number_period': 1}})
+            self.assertEqual(len(options['column_groups']), 1, xmlid)
