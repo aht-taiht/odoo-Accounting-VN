@@ -1,5 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_balance_sheet_handler,access_l10n_vn_tt99.balance_sheet.handler,model_l10n_vn_tt99_balance_sheet_handler,account.group_account_user,1,0,0,0
-access_profit_loss_handler,access_l10n_vn_tt99.profit_loss.handler,model_l10n_vn_tt99_profit_loss_handler,account.group_account_user,1,0,0,0
-access_cash_flow_handler,access_l10n_vn_tt99.cash_flow.handler,model_l10n_vn_tt99_cash_flow_handler,account.group_account_user,1,0,0,0
-access_financial_notes_handler,access_l10n_vn_tt99.financial_notes.handler,model_l10n_vn_tt99_financial_notes_handler,account.group_account_user,1,0,0,0
