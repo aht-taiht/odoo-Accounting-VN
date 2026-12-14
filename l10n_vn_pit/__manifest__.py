@@ -19,5 +19,5 @@
     'auto_install': False,
     'maintainer': 'RobertHoang',
     'support': 'support@innovasol.tech',
-    'images': ['static/description/banner.png'],
+    'images': ['static/description/banner.gif'],
     'live_test_url': 'https://odoo19.innovasol.tech'}

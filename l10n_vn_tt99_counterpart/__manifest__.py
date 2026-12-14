@@ -16,5 +16,5 @@
     'maintainer': 'RobertHoang',
     'website': 'https://innovasol.tech',
     'support': 'support@innovasol.tech',
-    'images': ['static/description/banner.png'],
+    'images': ['static/description/banner.gif'],
     'live_test_url': 'https://odoo19.innovasol.tech'}
