@@ -10,9 +10,8 @@ class TestTT99Transfer(AccountTestInvoicingCommon):
     """TT99 Đ29-30: balances move from TT200 accounts to TT99 accounts through a reviewed draft entry."""
 
     @classmethod
-    @AccountTestInvoicingCommon.setup_country('vn')
-    def setUpClass(cls):
-        super().setUpClass()
+    def setUpClass(cls, chart_template_ref='vn'):
+        super().setUpClass(chart_template_ref=chart_template_ref)
         cls.company = cls.env.company
         cls.misc_journal = cls.company_data['default_journal_misc']
 
@@ -66,10 +65,10 @@ class TestTT99Transfer(AccountTestInvoicingCommon):
         self.assertEqual(self._balance('2414', '2026-01-02'), 1_000_000.0)
 
     def test_partial_credit_balance(self):
-        self._post('2025-12-31', '1121', '33881', 5_000_000)
-        self._wizard([('33881', '332', 2_000_000)]).action_create_entries()
+        self._post('2025-12-31', '1121', '3388', 5_000_000)
+        self._wizard([('3388', '332', 2_000_000)]).action_create_entries()
         self._logged_move().action_post()
-        self.assertEqual(self._balance('33881', '2026-01-02'), -3_000_000.0)
+        self.assertEqual(self._balance('3388', '2026-01-02'), -3_000_000.0)
         self.assertEqual(self._balance('332', '2026-01-02'), -2_000_000.0)
 
     def test_amount_above_balance_is_refused(self):
@@ -124,6 +123,6 @@ class TestTT99Transfer(AccountTestInvoicingCommon):
             self._wizard([('2413', '2414', 300_000), ('2413', '2414', 300_000)]).action_create_entries()
 
     def test_lines_of_one_source_cannot_exceed_its_balance(self):
-        self._post('2025-12-31', '1121', '33881', 5_000_000)
+        self._post('2025-12-31', '1121', '3388', 5_000_000)
         with self.assertRaises(UserError):
-            self._wizard([('33881', '332', 3_000_000), ('33881', '3311', 3_000_000)]).action_create_entries()
+            self._wizard([('3388', '332', 3_000_000), ('3388', '331', 3_000_000)]).action_create_entries()

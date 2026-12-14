@@ -16,6 +16,6 @@ class AccountAccount(models.Model):
         """New accounts (a company's chart included) get the default counterpart group of their code."""
         accounts = super().create(vals_list)
         self.env['l10n_vn_tt99.account.tag']._l10n_vn_assign_default_groups(
-            accounts.company_ids, accounts=accounts)
+            accounts.company_id, accounts=accounts)
         return accounts
 

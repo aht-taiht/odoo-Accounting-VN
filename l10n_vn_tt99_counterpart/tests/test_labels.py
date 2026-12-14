@@ -12,26 +12,9 @@ class TestCounterpartLabels(AccountTestInvoicingCommon):
     """Tên nhóm mặc định có dấu (cả trên DB đã cài), và cặp đối ứng hiện số hiệu TK Nợ/Có."""
 
     @classmethod
-    @AccountTestInvoicingCommon.setup_country('vn')
-    def setUpClass(cls):
-        super().setUpClass()
+    def setUpClass(cls, chart_template_ref='vn'):
+        super().setUpClass(chart_template_ref=chart_template_ref)
         cls.company = cls.env.company
-
-    def _migrate(self, version):
-        path = os.path.join(os.path.dirname(__file__), '..', 'migrations', version, 'post-migrate.py')
-        spec = importlib.util.spec_from_file_location(f'vn_counterpart_{version}', path)
-        migration = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(migration)
-        migration.migrate(self.env.cr, '19.0.1.0.2')
-
-    def test_migration_adds_diacritics_to_default_group_names(self):
-        cash = self.env.ref('l10n_vn_tt99_counterpart.tag_cash')
-        bank = self.env.ref('l10n_vn_tt99_counterpart.tag_bank')
-        cash.name = 'Tien mat'
-        bank.name = 'Ngân hàng của chúng tôi'  # đổi tay: giữ nguyên
-        self._migrate('19.0.1.0.3')
-        self.assertEqual(cash.name, 'Tiền mặt')
-        self.assertEqual(bank.name, 'Ngân hàng của chúng tôi')
 
     def test_pair_shows_account_codes(self):
         data = self.company_data

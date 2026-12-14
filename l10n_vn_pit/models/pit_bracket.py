@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models
 
-
 class PITBracket(models.Model):
     _name = 'l10n_vn.pit.bracket'
     _description = 'Vietnam PIT Progressive Tax Brackets'
@@ -24,15 +23,20 @@ class PITBracket(models.Model):
     )
     active = fields.Boolean(default=True)
 
-    _unique_bracket_range = models.Constraint(
-        'unique(threshold_from, company_id, effective_date)',
-        'Điểm bắt đầu bậc thuế phải là duy nhất cho mỗi công ty và ngày hiệu lực!',
-    )
-    # Shared rows have no company and NULLs are distinct in the constraint above.
-    _unique_shared_bracket = models.UniqueIndex('(threshold_from, effective_date) WHERE company_id IS NULL')
-
     # Luật 109/2025/QH15 Đ21: người không cư trú chịu 20% trên thu nhập từ tiền lương, không giảm trừ.
     NON_RESIDENT_RATE = 0.20
+
+    _sql_constraints = [
+        ('unique_bracket_range', 'unique(threshold_from, company_id, effective_date)', 'Điểm bắt đầu bậc thuế phải là duy nhất cho mỗi công ty và ngày hiệu lực!'),
+    ]
+
+    def init(self):
+        super().init()
+        # Bản ghi dùng chung không có công ty, mà NULL khác nhau trong ràng buộc unique
+        # ở trên, nên cần thêm index một phần cho company_id IS NULL.
+        self.env.cr.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS l10n_vn_pit_bracket_unique_shared_bracket "
+            "ON l10n_vn_pit_bracket (threshold_from, effective_date) WHERE company_id IS NULL")
 
     @api.model
     def _l10n_vn_require_date(self, on_date):

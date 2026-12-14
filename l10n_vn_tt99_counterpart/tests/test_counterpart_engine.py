@@ -21,21 +21,21 @@ class TestCounterpartEngine(TransactionCase):
         Account = cls.env['account.account']
         cls.acc_cash = Account.create({
             'name': 'Tien mat', 'code': '1111', 'account_type': 'asset_cash',
-            'company_ids': [cls.company.id], 'counterpart_tag_id': cls.tag_cash.id})
+            'company_id': cls.company.id, 'counterpart_tag_id': cls.tag_cash.id})
         cls.acc_rev = Account.create({
             'name': 'Doanh thu', 'code': '5111', 'account_type': 'income',
-            'company_ids': [cls.company.id], 'counterpart_tag_id': cls.tag_rev.id})
+            'company_id': cls.company.id, 'counterpart_tag_id': cls.tag_rev.id})
         cls.acc_tax = Account.create({
             'name': 'Thue GTGT dau ra', 'code': '33311',
             'account_type': 'liability_current',
-            'company_ids': [cls.company.id], 'counterpart_tag_id': cls.tag_tax.id})
+            'company_id': cls.company.id, 'counterpart_tag_id': cls.tag_tax.id})
         cls.acc_ar = Account.create({
             'name': 'Phai thu KH', 'code': '1311', 'account_type': 'asset_receivable',
-            'company_ids': [cls.company.id], 'counterpart_tag_id': cls.tag_ar.id})
+            'company_id': cls.company.id, 'counterpart_tag_id': cls.tag_ar.id})
         # TK khong gan nhom -> de test fallback waterfall
         cls.acc_exp = Account.create({
             'name': 'Chi phi', 'code': '6421', 'account_type': 'expense',
-            'company_ids': [cls.company.id]})
+            'company_id': cls.company.id})
 
         Rule = cls.env['l10n_vn_tt99.counterpart.rule']
         Rule.create({'source_tag_id': cls.tag_cash.id,

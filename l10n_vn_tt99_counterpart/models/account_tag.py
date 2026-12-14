@@ -48,7 +48,7 @@ class L10nVnTT99AccountTag(models.Model):
         companies = companies if companies is not None else self.env['res.company'].search([])
         # The prefixes are the Vietnamese chart's: other charts number accounts differently (400000 = sales).
         for company in companies.filtered(lambda c: c.root_id.chart_template == 'vn'):
-            todo = accounts.filtered(lambda a: company in a.company_ids) if accounts is not None else \
+            todo = accounts.filtered(lambda a: a.company_id == company) if accounts is not None else \
                 Account.search(Account._check_company_domain(company))
             todo = todo.with_company(company).filtered(lambda a: not a.counterpart_tag_id)
             if not todo:

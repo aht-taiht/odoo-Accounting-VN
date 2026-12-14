@@ -1,6 +1,5 @@
 from odoo import fields, models
 
-
 class TT99TransferLog(models.Model):
     """One TT99 balance transfer (TT 99/2025/TT-BTC Đ29-30) per company and account pair.
 
@@ -17,7 +16,7 @@ class TT99TransferLog(models.Model):
     currency_id = fields.Many2one(related='company_id.currency_id')
     move_id = fields.Many2one('account.move', readonly=True, ondelete='set null')
 
-    _unique_pair = models.Constraint(
-        'unique(company_id, source_account_id, target_account_id)',
-        'This account pair has already been transferred for this company.',
-    )
+    _sql_constraints = [
+        ('unique_pair', 'unique(company_id, source_account_id, target_account_id)', 'This account pair has already been transferred for this company.'),
+    ]
+

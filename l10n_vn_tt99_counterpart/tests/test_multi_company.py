@@ -9,11 +9,10 @@ class TestCounterpartMultiCompany(AccountTestInvoicingCommon):
     """Cặp đối ứng, nhóm và luật của công ty khác không lộ cho người dùng chỉ được phép ở công ty mình."""
 
     @classmethod
-    @AccountTestInvoicingCommon.setup_country('vn')
-    def setUpClass(cls):
-        super().setUpClass()
+    def setUpClass(cls, chart_template_ref='vn'):
+        super().setUpClass(chart_template_ref=chart_template_ref)
         cls.company_a = cls.env.company
-        cls.data_b = cls.setup_other_company(name='TT99 Company B')
+        cls.data_b = cls.setup_company_data('TT99 Company B', chart_template='vn')
         cls.company_b = cls.data_b['company']
         cls.user_a = new_test_user(
             cls.env, login='tt99_counterpart_user_a', groups='account.group_account_manager',

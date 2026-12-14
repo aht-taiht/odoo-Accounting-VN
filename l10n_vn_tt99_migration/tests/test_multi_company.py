@@ -10,11 +10,10 @@ class TestTT99MigrationMultiCompany(AccountTestInvoicingCommon):
     """Nhật ký chuyển số dư của công ty khác không lộ, và không mở được wizard chuyển cho công ty đó."""
 
     @classmethod
-    @AccountTestInvoicingCommon.setup_country('vn')
-    def setUpClass(cls):
-        super().setUpClass()
+    def setUpClass(cls, chart_template_ref='vn'):
+        super().setUpClass(chart_template_ref=chart_template_ref)
         cls.company_a = cls.env.company
-        cls.data_b = cls.setup_other_company(name='TT99 Migration Company B')
+        cls.data_b = cls.setup_company_data('TT99 Migration Company B', chart_template='vn')
         cls.company_b = cls.data_b['company']
         cls.user_a = new_test_user(
             cls.env, login='tt99_migration_user_a', groups='account.group_account_manager',

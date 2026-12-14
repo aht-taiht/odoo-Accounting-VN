@@ -89,28 +89,21 @@ class TT99MigrationWizard(models.TransientModel):
         for line in lines:
             pair = (line.source_account_id, line.target_account_id)
             if pair in seen_pairs:
-                raise UserError(_("%(source)s → %(target)s appears twice in this transfer.",
-                                  source=line.source_account_id.display_name,
-                                  target=line.target_account_id.display_name))
+                raise UserError(_("%(source)s → %(target)s appears twice in this transfer.") % {'source': line.source_account_id.display_name, 'target': line.target_account_id.display_name})
             seen_pairs.add(pair)
         for source in lines.source_account_id:
             source_lines = lines.filtered(lambda l: l.source_account_id == source)
             if currency.compare_amounts(sum(source_lines.mapped('amount')), abs(source_lines[0].balance)) > 0:
-                raise UserError(_("The amounts transferred from %(source)s exceed its balance %(balance)s.",
-                                  source=source.display_name, balance=abs(source_lines[0].balance)))
+                raise UserError(_("The amounts transferred from %(source)s exceed its balance %(balance)s.") % {'source': source.display_name, 'balance': abs(source_lines[0].balance)})
         for line in lines:
             if (line.source_account_id, line.target_account_id) in done_pairs:
-                raise UserError(_("%(source)s → %(target)s has already been transferred for %(company)s.",
-                                  source=line.source_account_id.display_name,
-                                  target=line.target_account_id.display_name, company=self.company_id.name))
+                raise UserError(_("%(source)s → %(target)s has already been transferred for %(company)s.") % {'source': line.source_account_id.display_name, 'target': line.target_account_id.display_name, 'company': self.company_id.name})
             if currency.compare_amounts(line.amount, 0) < 0 or currency.compare_amounts(line.amount, abs(line.balance)) > 0:
-                raise UserError(_("The amount to transfer from %(source)s must be between 0 and its balance %(balance)s.",
-                                  source=line.source_account_id.display_name, balance=abs(line.balance)))
+                raise UserError(_("The amount to transfer from %(source)s must be between 0 and its balance %(balance)s.") % {'source': line.source_account_id.display_name, 'balance': abs(line.balance)})
 
         move_lines = []
         for line in lines:
-            name = _("TT99 transfer %(source)s → %(target)s",
-                     source=line.source_account_id.code, target=line.target_account_id.code)
+            name = _("TT99 transfer %(source)s → %(target)s") % {'source': line.source_account_id.code, 'target': line.target_account_id.code}
             # A debit balance leaves the source by a credit; a credit balance by a debit.
             out_debit, out_credit = (0.0, line.amount) if line.balance > 0 else (line.amount, 0.0)
             move_lines += [
