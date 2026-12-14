@@ -6,6 +6,12 @@
         <field name="model">l10n_vn_tt99.migration.wizard</field>
         <field name="arch" type="xml">
             <form string="Chuyển đổi số dư TT99">
+                <div class="alert alert-warning" role="alert" invisible="not missing_tt99_codes">
+                    Hệ tài khoản chưa có TK đích theo TT 99/2025/TT-BTC:
+                    <field name="missing_tt99_codes" class="oe_inline" readonly="1"/>.
+                    <button name="action_create_tt99_accounts" type="object" string="Tạo TK TT99 còn thiếu"
+                            class="btn-link p-0 align-baseline"/>
+                </div>
                 <group>
                     <group>
                         <field name="company_id" groups="base.group_multi_company"/>

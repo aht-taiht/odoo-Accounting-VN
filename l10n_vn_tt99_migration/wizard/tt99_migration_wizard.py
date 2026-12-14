@@ -16,6 +16,13 @@ SUGGESTED_PAIRS = [
 # starts at 0 so a click-through cannot move the whole balance.
 PARTIAL_SOURCE_PREFIXES = ('3388', '2413', '138')
 
+# TK đích TT99 mà hệ TK l10n_vn của Odoo 17 (theo TT200) chưa có: tên, loại, đối soát như hệ TK l10n_vn
+# của Odoo 18+. Kế toán bấm tạo trên wizard; không tạo ngầm lúc cài module.
+TT99_TARGET_ACCOUNTS = {
+    '332': ('Dividend payable', 'Phải trả cổ tức, lợi nhuận', 'liability_payable', True),
+    '2414': ('Upgrading, renovating fixed assets', 'Nâng cấp, cải tạo TSCĐ', 'asset_non_current', False),
+}
+
 
 class TT99MigrationWizard(models.TransientModel):
     _name = 'l10n_vn_tt99.migration.wizard'
@@ -31,6 +38,7 @@ class TT99MigrationWizard(models.TransientModel):
         compute='_compute_journal_id', store=True, readonly=False, precompute=True)
     line_ids = fields.One2many(
         'l10n_vn_tt99.migration.wizard.line', 'wizard_id', default=lambda self: self._default_line_ids())
+    missing_tt99_codes = fields.Char('TK TT99 còn thiếu', compute='_compute_missing_tt99_codes')
 
     @api.depends('company_id')
     def _compute_journal_id(self):
@@ -39,6 +47,39 @@ class TT99MigrationWizard(models.TransientModel):
                 *self.env['account.journal']._check_company_domain(wizard.company_id),
                 ('type', '=', 'general'),
             ], limit=1)
+
+    @api.depends('company_id')
+    def _compute_missing_tt99_codes(self):
+        for wizard in self:
+            missing = [code for code in TT99_TARGET_ACCOUNTS if not wizard._find_account(wizard.company_id, code)]
+            wizard.missing_tt99_codes = ', '.join(missing) or False
+
+    @api.model
+    def _create_missing_tt99_accounts(self, company):
+        """Tạo các TK đích TT99 công ty chưa có; TK đã có (kể cả do kế toán tự tạo) giữ nguyên."""
+        Account = self.env['account.account'].with_company(company)
+        vietnamese = self.env['res.lang']._lang_get('vi_VN')
+        created = Account
+        for code, (name, name_vi, account_type, reconcile) in TT99_TARGET_ACCOUNTS.items():
+            if self._find_account(company, code):
+                continue
+            account = Account.create({'code': code, 'name': name, 'account_type': account_type,
+                                      'reconcile': reconcile, 'company_id': company.id})
+            if vietnamese:
+                account.with_context(lang=vietnamese.code).name = name_vi
+            created |= account
+        return created
+
+    def action_create_tt99_accounts(self):
+        """Tạo TK đích TT99 còn thiếu rồi gợi ý lại các cặp chuyển theo công ty và ngày của wizard."""
+        self.ensure_one()
+        self._create_missing_tt99_accounts(self.company_id)
+        self.invalidate_recordset(['missing_tt99_codes'])
+        self.line_ids = [Command.clear()] + self._suggested_line_commands(self.company_id, self.date)
+        return {
+            'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id,
+            'view_mode': 'form', 'target': 'new', 'context': self.env.context,
+        }
 
     def _find_account(self, company, code):
         # Odoo pads template codes shorter than the chart's code length with zeros (VN chart: 4 digits,
@@ -62,8 +103,10 @@ class TT99MigrationWizard(models.TransientModel):
         return total or 0.0
 
     def _default_line_ids(self):
-        company = self.env.company
         date = fields.Date.context_today(self).replace(month=1, day=1)
+        return self._suggested_line_commands(self.env.company, date)
+
+    def _suggested_line_commands(self, company, date):
         commands = []
         for source_code, target_code in SUGGESTED_PAIRS:
             source = self._find_account(company, source_code)

@@ -14,6 +14,8 @@ class TestTT99Transfer(AccountTestInvoicingCommon):
         super().setUpClass(chart_template_ref=chart_template_ref)
         cls.company = cls.env.company
         cls.misc_journal = cls.company_data['default_journal_misc']
+        # Hệ TK l10n_vn của Odoo 17 theo TT200: chưa có TK đích TT99 (332, 2414).
+        cls.env['l10n_vn_tt99.migration.wizard']._create_missing_tt99_accounts(cls.company)
 
     def _acc(self, code):
         account = self.env['l10n_vn_tt99.migration.wizard']._find_account(self.company, code)
@@ -126,3 +128,42 @@ class TestTT99Transfer(AccountTestInvoicingCommon):
         self._post('2025-12-31', '1121', '3388', 5_000_000)
         with self.assertRaises(UserError):
             self._wizard([('3388', '332', 3_000_000), ('3388', '331', 3_000_000)]).action_create_entries()
+
+    def _tt200_company(self, name):
+        return self.setup_company_data(name, chart_template='vn')['company']
+
+    def test_tt200_chart_lists_missing_tt99_targets(self):
+        company = self._tt200_company('TT200 only')
+        wizard = self.env['l10n_vn_tt99.migration.wizard'].with_company(company).create({'company_id': company.id})
+        self.assertEqual(wizard.missing_tt99_codes, '332, 2414')
+
+    def test_create_missing_tt99_accounts_once(self):
+        company = self._tt200_company('TT200 create')
+        Wizard = self.env['l10n_vn_tt99.migration.wizard'].with_company(company)
+        wizard = Wizard.create({'company_id': company.id})
+        wizard.action_create_tt99_accounts()
+        created = {code: Wizard._find_account(company, code) for code in ('332', '2414')}
+        self.assertEqual({code: (acc.account_type, acc.reconcile) for code, acc in created.items()},
+                         {'332': ('liability_payable', True), '2414': ('asset_non_current', False)})
+        self.assertFalse(wizard.missing_tt99_codes)
+        count = self.env['account.account'].search_count([('company_id', '=', company.id)])
+        wizard.action_create_tt99_accounts()
+        self.assertEqual(self.env['account.account'].search_count([('company_id', '=', company.id)]), count)
+
+    def test_created_targets_are_suggested(self):
+        company = self._tt200_company('TT200 suggest')
+        Wizard = self.env['l10n_vn_tt99.migration.wizard'].with_company(company)
+        journal = self.env['account.journal'].search([('company_id', '=', company.id), ('type', '=', 'general')], limit=1)
+        move = self.env['account.move'].with_company(company).create({
+            'journal_id': journal.id, 'date': '2025-12-31',
+            'line_ids': [
+                Command.create({'account_id': Wizard._find_account(company, '2413').id, 'debit': 700_000, 'name': 'x'}),
+                Command.create({'account_id': Wizard._find_account(company, '41111').id, 'credit': 700_000, 'name': 'x'}),
+            ],
+        })
+        move.action_post()
+        wizard = Wizard.create({'company_id': company.id, 'date': fields.Date.to_date('2026-01-01')})
+        self.assertFalse(wizard.line_ids)  # chưa có 2414 thì không có cặp nào để gợi ý
+        wizard.action_create_tt99_accounts()
+        self.assertEqual({(l.source_account_id.code, l.target_account_id.code, l.balance) for l in wizard.line_ids},
+                         {('2413', '2414', 700_000.0)})
