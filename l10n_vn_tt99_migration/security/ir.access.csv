@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+l10n_vn_tt99_migration_user,l10n_vn_tt99_migration_user,l10n_vn_tt99.migration.wizard,account.group_account_manager,crud,
+l10n_vn_tt99_migration_line_user,l10n_vn_tt99_migration_line_user,l10n_vn_tt99.migration.wizard.line,account.group_account_manager,crud,
+l10n_vn_tt99_transfer_log_manager,l10n_vn_tt99_transfer_log_manager,l10n_vn_tt99.transfer.log,account.group_account_manager,cr,
+rule_transfer_log_company,Nhật ký chuyển số dư TT99: đa công ty,l10n_vn_tt99.transfer.log,,crud,"[('company_id', 'in', company_ids)]"
+rule_migration_wizard_company,Wizard chuyển số dư TT99: đa công ty,l10n_vn_tt99.migration.wizard,,crud,"[('company_id', 'in', company_ids)]"

@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 {   'name': 'Vietnam - TT99 Counterpart Account Engine',
-    'version': '19.0.1.0.4',
+    'version': '20.0.1.0.4',
     'category': 'Accounting/Localizations',
     'summary': 'Split every journal entry into debit/credit counterpart pairs for Vietnamese ledgers (TT99)',
     'author': 'RobertHoang',
     'depends': ['l10n_vn_tt99_core'],
-    'data': [   'security/ir.model.access.csv',
-                'security/counterpart_security.xml',
+    'data': [   'security/ir.access.csv',
                 'data/account_tag_data.xml',
                 'data/counterpart_rule_data.xml',
                 'views/counterpart_views.xml',
@@ -16,5 +15,4 @@
     'maintainer': 'RobertHoang',
     'website': 'https://innovasol.tech',
     'support': 'support@innovasol.tech',
-    'images': ['static/description/banner.gif'],
-    'live_test_url': 'https://odoo19.innovasol.tech'}
+    'images': ['static/description/banner.gif'],}

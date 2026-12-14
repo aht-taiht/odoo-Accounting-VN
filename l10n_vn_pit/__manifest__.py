@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {   'name': 'Vietnam - Personal Income Tax (PIT)',
-    'version': '19.0.1.0.5',
+    'version': '20.0.1.0.5',
     'category': 'Accounting/Localizations',
     'summary': 'Vietnam PIT by effective date: 7 brackets until 2025, 5 brackets from 2026, dated family '
                'deductions',
@@ -8,8 +8,7 @@
     'website': 'https://innovasol.tech',
     'license': 'LGPL-3',
     'depends': ['account', 'hr'],
-    'data': [   'security/ir.model.access.csv',
-                'security/pit_security.xml',
+    'data': [   'security/ir.access.csv',
                 'data/pit_brackets_2025.xml',
                 'data/pit_brackets_2026.xml',
                 'data/pit_deductions.xml',
@@ -19,5 +18,4 @@
     'auto_install': False,
     'maintainer': 'RobertHoang',
     'support': 'support@innovasol.tech',
-    'images': ['static/description/banner.gif'],
-    'live_test_url': 'https://odoo19.innovasol.tech'}
+    'images': ['static/description/banner.gif'],}

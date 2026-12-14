@@ -15,13 +15,9 @@ class TestTT99GroupAccess(AccountTestInvoicingCommon):
     def test_tt99_group_does_not_widen_restricted_move_lines(self):
         aml_model = self.env.ref('account.model_account_move_line')
         restricted = self.env['res.groups'].create({'name': 'Own invoice lines only'})
-        self.env['ir.model.access'].create({
-            'name': 'own lines read', 'model_id': aml_model.id, 'group_id': restricted.id, 'perm_read': True,
-        })
-        self.env['ir.rule'].create({
-            'name': 'own invoice lines', 'model_id': aml_model.id,
-            'domain_force': "[('move_id.invoice_user_id', '=', user.id)]",
-            'groups': [Command.link(restricted.id)],
+        self.env['ir.access'].create({
+            'name': 'own invoice lines', 'model_id': aml_model.id, 'group_id': restricted.id,
+            'operation': 'r', 'domain': "[('move_id.invoice_user_id', '=', user.id)]",
         })
         user_a = new_test_user(self.env, login='tt99_a', groups='base.group_user,l10n_vn_tt99_core.group_tt99_user')
         user_a.group_ids |= restricted

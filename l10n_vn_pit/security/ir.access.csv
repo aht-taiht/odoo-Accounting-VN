@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_pit_bracket_user,access.l10n_vn.pit.bracket.user,l10n_vn.pit.bracket,account.group_account_user,r,
+access_pit_bracket_manager,access.l10n_vn.pit.bracket.manager,l10n_vn.pit.bracket,account.group_account_manager,crud,
+access_pit_deduction_user,access.l10n_vn_pit.deduction.user,l10n_vn_pit.deduction,account.group_account_user,r,
+access_pit_deduction_manager,access.l10n_vn_pit.deduction.manager,l10n_vn_pit.deduction,account.group_account_manager,crud,
+rule_pit_bracket_company,Biểu thuế TNCN: đa công ty,l10n_vn.pit.bracket,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_pit_deduction_company,Giảm trừ gia cảnh: đa công ty,l10n_vn_pit.deduction,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

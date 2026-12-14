@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_l10n_vn_tt99_account_tag_user,l10n_vn_tt99.account.tag user,l10n_vn_tt99.account.tag,account.group_account_user,r,
+access_l10n_vn_tt99_account_tag_manager,l10n_vn_tt99.account.tag manager,l10n_vn_tt99.account.tag,account.group_account_manager,crud,
+access_l10n_vn_tt99_counterpart_rule_user,l10n_vn_tt99.counterpart.rule user,l10n_vn_tt99.counterpart.rule,account.group_account_user,r,
+access_l10n_vn_tt99_counterpart_rule_manager,l10n_vn_tt99.counterpart.rule manager,l10n_vn_tt99.counterpart.rule,account.group_account_manager,crud,
+access_l10n_vn_tt99_counterpart_pair_user,l10n_vn_tt99.counterpart.pair user,l10n_vn_tt99.counterpart.pair,account.group_account_user,r,
+access_l10n_vn_tt99_counterpart_pair_manager,l10n_vn_tt99.counterpart.pair manager,l10n_vn_tt99.counterpart.pair,account.group_account_manager,crud,
+access_l10n_vn_tt99_counterpart_recompute_wizard,l10n_vn_tt99.counterpart.recompute.wizard,l10n_vn_tt99.counterpart.recompute.wizard,account.group_account_manager,crud,
+rule_counterpart_pair_company,Cặp đối ứng: đa công ty,l10n_vn_tt99.counterpart.pair,,crud,"[('company_id', 'in', company_ids)]"
+rule_account_tag_company,Nhóm tài khoản đối ứng: đa công ty,l10n_vn_tt99.account.tag,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_counterpart_rule_company,Luật đối ứng: đa công ty,l10n_vn_tt99.counterpart.rule,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

@@ -1,4 +1,4 @@
-# Vietnamese Accounting for Odoo 19 (Circular 99/2025/TT-BTC)
+# Vietnamese Accounting for Odoo 20 (Circular 99/2025/TT-BTC)
 
 Apps published on the Odoo Apps store from this branch (`19.0`):
 
@@ -13,4 +13,4 @@ The rest of the suite (financial statements B01–B09, accounting books, tax rep
 vouchers, retail price method) is in branch `19.0-dev` and is not published yet: parts of it still need
 work before their figures can be filed.
 
-License: LGPL-3. Live demo: https://odoo19.innovasol.tech · Support: support@innovasol.tech
+License: LGPL-3. Support: support@innovasol.tech

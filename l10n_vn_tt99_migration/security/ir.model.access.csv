@@ -1,4 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-l10n_vn_tt99_migration_user,l10n_vn_tt99_migration_user,model_l10n_vn_tt99_migration_wizard,account.group_account_manager,1,1,1,1
-l10n_vn_tt99_migration_line_user,l10n_vn_tt99_migration_line_user,model_l10n_vn_tt99_migration_wizard_line,account.group_account_manager,1,1,1,1
-l10n_vn_tt99_transfer_log_manager,l10n_vn_tt99_transfer_log_manager,model_l10n_vn_tt99_transfer_log,account.group_account_manager,1,0,1,0
