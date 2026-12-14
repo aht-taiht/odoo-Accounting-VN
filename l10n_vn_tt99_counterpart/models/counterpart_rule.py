@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import fields, models
 
-
 class L10nVnTT99CounterpartRule(models.Model):
     """Bang config tag<->tag: nhom nao uu tien doi ung voi nhom nao.
 
@@ -23,7 +22,7 @@ class L10nVnTT99CounterpartRule(models.Model):
     company_id = fields.Many2one('res.company', help='Để trống: áp dụng cho mọi công ty')
     active = fields.Boolean(default=True)
 
-    _unique_tag_pair = models.Constraint(
-        'unique(source_tag_id, counterpart_tag_id, company_id)',
-        'Cặp nhóm đối ứng này đã có cho công ty.',
-    )
+    _sql_constraints = [
+        ('unique_tag_pair', 'unique(source_tag_id, counterpart_tag_id, company_id)', 'Cặp nhóm đối ứng này đã có cho công ty.'),
+    ]
+

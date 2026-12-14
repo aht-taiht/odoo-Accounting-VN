@@ -1,6 +1,5 @@
 from odoo import api, fields, models
 
-
 class PITDeduction(models.Model):
     """Giảm trừ gia cảnh theo ngày hiệu lực (NQ 954/2020/UBTVQH14, NQ 110/2025/UBTVQH15)."""
     _name = 'l10n_vn_pit.deduction'
@@ -14,9 +13,17 @@ class PITDeduction(models.Model):
     company_id = fields.Many2one('res.company', 'Công ty', help="Để trống: áp dụng cho mọi công ty.")
     currency_id = fields.Many2one('res.currency', default=lambda self: self.env.ref('base.VND'))
 
-    _unique_date = models.Constraint('unique(effective_date, company_id)',
-                                     'Mỗi ngày hiệu lực chỉ có một mức giảm trừ cho mỗi công ty.')
-    _unique_shared_date = models.UniqueIndex('(effective_date) WHERE company_id IS NULL')
+    _sql_constraints = [
+        ('unique_date', 'unique(effective_date, company_id)', 'Mỗi ngày hiệu lực chỉ có một mức giảm trừ cho mỗi công ty.'),
+    ]
+
+    def init(self):
+        super().init()
+        # Bản ghi dùng chung không có công ty, mà NULL khác nhau trong ràng buộc unique
+        # ở trên, nên cần thêm index một phần cho company_id IS NULL.
+        self.env.cr.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS l10n_vn_pit_deduction_unique_shared_date "
+            "ON l10n_vn_pit_deduction (effective_date) WHERE company_id IS NULL")
 
     @api.model
     def _get_deductions(self, company, on_date):

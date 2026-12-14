@@ -24,7 +24,7 @@ class TestTT99GroupAccess(AccountTestInvoicingCommon):
             'groups': [Command.link(restricted.id)],
         })
         user_a = new_test_user(self.env, login='tt99_a', groups='base.group_user,l10n_vn_tt99_core.group_tt99_user')
-        user_a.group_ids |= restricted
+        user_a.groups_id |= restricted
         user_b = new_test_user(self.env, login='tt99_b', groups='base.group_user')
         invoice_b = self._create_invoice_one_line(price_unit=100.0, invoice_user_id=user_b.id, post=True)
 
