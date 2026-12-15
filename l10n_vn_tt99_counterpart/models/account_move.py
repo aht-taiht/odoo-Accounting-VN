@@ -76,8 +76,9 @@ class AccountMove(models.Model):
             d['rem'] -= amt
             c['rem'] -= amt
 
-        # Pha 1: ghep theo rule (theo sequence)
-        rules = self.env['l10n_vn_tt99.counterpart.rule'].search([
+        # Pha 1: ghep theo rule (theo sequence). sudo: cặp đối ứng là phần phụ của việc ghi sổ — người chỉ có quyền
+        # Invoicing vẫn ghi sổ hoá đơn được mà không cần quyền đọc cấu hình; domain đã lọc đúng công ty của bút toán.
+        rules = self.env['l10n_vn_tt99.counterpart.rule'].sudo().search([
             '|', ('company_id', '=', False),
             ('company_id', '=', self.company_id.id),
         ], order='sequence, id')
