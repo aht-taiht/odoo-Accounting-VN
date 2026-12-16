@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 04:03+0000\n"
-"PO-Revision-Date: 2026-12-16 04:03+0000\n"
+"POT-Creation-Date: 2026-12-16 04:11+0000\n"
+"PO-Revision-Date: 2026-12-16 04:11+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -212,6 +212,18 @@ msgid "Amount"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
+#. odoo-python
+#: code:addons/l10n_vn_tt99_documents/models/payroll_sheet.py:0
+msgid ""
+"An approved payroll sheet cannot be changed: set it back to draft first."
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.view_tt99_payroll_sheet_form
+msgid "Approve"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
 #: model:ir.model.fields.selection,name:l10n_vn_tt99_documents.selection__l10n_vn_tt99_payroll_sheet__state__approved
 msgid "Approved"
 msgstr ""
@@ -383,6 +395,20 @@ msgid "Number"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
+#. odoo-python
+#: code:addons/l10n_vn_tt99_documents/models/payroll_sheet.py:0
+msgid ""
+"Only an accounting advisor can approve a payroll sheet or set it back to "
+"draft."
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#. odoo-python
+#: code:addons/l10n_vn_tt99_documents/models/numbering.py:0
+msgid "Only an accounting advisor can change the number of a document."
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
 msgid "PAYMENT VOUCHER"
 msgstr ""
@@ -492,6 +518,11 @@ msgid "Receipts and Payments"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.view_tt99_payroll_sheet_form
+msgid "Set to Draft"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
 #: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_stock_picking__tt99_slip_date
 msgid "Slip date"
 msgstr ""
@@ -525,6 +556,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_vn_tt99_documents/models/numbering.py:0
 msgid "The number sequence %(code)s is missing."
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.constraint,message:l10n_vn_tt99_documents.constraint_stock_picking_tt99_slip_number_uniq
+msgid "The slip number must be unique in each company."
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.constraint,message:l10n_vn_tt99_documents.constraint_account_payment_tt99_voucher_number_uniq
+msgid "The voucher number must be unique in each company."
 msgstr ""
 
 #. module: l10n_vn_tt99_documents

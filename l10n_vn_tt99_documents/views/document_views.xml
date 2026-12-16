@@ -18,26 +18,30 @@
         <field name="arch" type="xml">
             <form>
                 <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state != 'draft'" groups="account.group_account_manager"/>
+                    <button name="action_draft" type="object" string="Set to Draft"
+                            invisible="state != 'approved'" groups="account.group_account_manager"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
                     <group>
                         <group>
-                            <field name="name"/>
-                            <field name="date"/>
-                            <field name="month"/>
+                            <field name="name" readonly="state == 'approved'"/>
+                            <field name="date" readonly="state == 'approved'"/>
+                            <field name="month" readonly="state == 'approved'"/>
                         </group>
                         <group>
-                            <field name="department_id"/>
-                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="department_id" readonly="state == 'approved'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state == 'approved'"/>
                             <field name="total_amount"/>
-                            <field name="prepared_by"/>
-                            <field name="approved_by"/>
+                            <field name="prepared_by" readonly="1"/>
+                            <field name="approved_by" readonly="1"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Payroll lines">
-                            <field name="line_ids">
+                            <field name="line_ids" readonly="state == 'approved'">
                                 <list editable="bottom">
                                     <field name="employee_id"/>
                                     <field name="position"/>

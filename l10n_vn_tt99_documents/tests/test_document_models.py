@@ -23,13 +23,18 @@ class TestL10nVnTT99Documents(common.TransactionCase):
     def _employee(self, name):
         return self.env['hr.employee'].create({'name': name, 'company_id': self.company.id})
 
+    def _sheet(self, name, month):
+        """A sheet of the company of the employees (an employee must belong to the company of the sheet)."""
+        return self.env['l10n_vn_tt99.payroll_sheet'].create(
+            {'name': name, 'month': month, 'company_id': self.company.id})
+
     def test_payroll_sheet_model(self):
-        sheet = self.env['l10n_vn_tt99.payroll_sheet'].create({'name': 'P/2025/01', 'month': '01/2025'})
+        sheet = self._sheet('P/2025/01', '01/2025')
         self.assertTrue(sheet)
         self.assertEqual(sheet.state, 'draft')
 
     def test_payroll_sheet_line_computes_its_total(self):
-        sheet = self.env['l10n_vn_tt99.payroll_sheet'].create({'name': 'P/2025/01', 'month': '01/2025'})
+        sheet = self._sheet('P/2025/01', '01/2025')
         line = self.env['l10n_vn_tt99.payroll_sheet_line'].create({
             'sheet_id': sheet.id, 'employee_id': self._employee('Test Employee').id,
             'salary_base': 10000000, 'allowance': 2000000, 'deduction': 500000, 'bonus': 1000000,
@@ -37,7 +42,7 @@ class TestL10nVnTT99Documents(common.TransactionCase):
         self.assertEqual(line.total, 12500000)
 
     def test_payroll_sheet_total_is_the_sum_of_its_lines(self):
-        sheet = self.env['l10n_vn_tt99.payroll_sheet'].create({'name': 'P/2025/02', 'month': '02/2025'})
+        sheet = self._sheet('P/2025/02', '02/2025')
         for name, base in (('Test Employee 2', 15000000), ('Test Employee 3', 5000000)):
             self.env['l10n_vn_tt99.payroll_sheet_line'].create({
                 'sheet_id': sheet.id, 'employee_id': self._employee(name).id, 'salary_base': base,
@@ -51,7 +56,7 @@ class TestL10nVnTT99Documents(common.TransactionCase):
             self.env.flush_all()
 
     def test_an_employee_appears_once_per_sheet(self):
-        sheet = self.env['l10n_vn_tt99.payroll_sheet'].create({'name': 'P/2025/05', 'month': '05/2025'})
+        sheet = self._sheet('P/2025/05', '05/2025')
         employee = self._employee('Unique Test Employee')
         Line = self.env['l10n_vn_tt99.payroll_sheet_line']
         Line.create({'sheet_id': sheet.id, 'employee_id': employee.id, 'salary_base': 10000000})

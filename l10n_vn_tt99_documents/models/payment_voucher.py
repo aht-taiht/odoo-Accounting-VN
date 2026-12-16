@@ -1,6 +1,6 @@
 from odoo import api, fields, models
 
-from .numbering import next_document_number
+from .numbering import forbid_renumbering, next_document_number
 
 
 class AccountPaymentTT99(models.Model):
@@ -13,6 +13,9 @@ class AccountPaymentTT99(models.Model):
     tt99_voucher_approver = fields.Many2one('res.users', string='Approver')
     tt99_voucher_attached = fields.Char('Attachments')
 
+    _tt99_voucher_number_uniq = models.Constraint(
+        'unique(company_id, tt99_voucher_number)', 'The voucher number must be unique in each company.')
+
     @api.model_create_multi
     def create(self, vals_list):
         """Number the voucher from the series of its own type (receipt 01-TT / payment 02-TT) and company."""
@@ -24,3 +27,7 @@ class AccountPaymentTT99(models.Model):
             code = 'l10n_vn_tt99.receipt_voucher' if payment.payment_type == 'inbound' else 'l10n_vn_tt99.payment_voucher'
             payment.tt99_voucher_number = next_document_number(self.env, code, payment.company_id)
         return payments
+
+    def write(self, vals):
+        forbid_renumbering(self, vals, 'tt99_voucher_number')
+        return super().write(vals)

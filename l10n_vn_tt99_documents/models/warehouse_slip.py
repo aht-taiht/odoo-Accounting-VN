@@ -1,6 +1,6 @@
 from odoo import api, fields, models
 
-from .numbering import next_document_number
+from .numbering import forbid_renumbering, next_document_number
 
 
 class StockPickingTT99(models.Model):
@@ -15,6 +15,9 @@ class StockPickingTT99(models.Model):
     tt99_slip_reason = fields.Text('Reason')
     tt99_slip_prepared_by = fields.Many2one('res.users', string='Prepared by', default=lambda self: self.env.user)
     tt99_slip_approver = fields.Many2one('res.users', string='Approver')
+
+    _tt99_slip_number_uniq = models.Constraint(
+        'unique(company_id, tt99_slip_number)', 'The slip number must be unique in each company.')
 
     @api.model
     def _l10n_vn_slip_type(self, vals):
@@ -42,3 +45,7 @@ class StockPickingTT99(models.Model):
             code = 'l10n_vn_tt99.warehouse_in' if picking.tt99_slip_type == 'in' else 'l10n_vn_tt99.warehouse_out'
             picking.tt99_slip_number = next_document_number(self.env, code, picking.company_id)
         return pickings
+
+    def write(self, vals):
+        forbid_renumbering(self, vals, 'tt99_slip_number')
+        return super().write(vals)

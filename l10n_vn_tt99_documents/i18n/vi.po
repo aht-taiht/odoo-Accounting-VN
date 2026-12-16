@@ -416,3 +416,31 @@ msgstr "Phiếu xuất kho"
 #. module: l10n_vn_tt99_documents
 msgid "Warehouse receipt"
 msgstr "Phiếu nhập kho"
+
+#. module: l10n_vn_tt99_documents
+msgid "An approved payroll sheet cannot be changed: set it back to draft first."
+msgstr "Bảng lương đã duyệt không được sửa: hãy chuyển về nháp trước."
+
+#. module: l10n_vn_tt99_documents
+msgid "Approve"
+msgstr "Duyệt"
+
+#. module: l10n_vn_tt99_documents
+msgid "Only an accounting advisor can approve a payroll sheet or set it back to draft."
+msgstr "Chỉ quản trị kế toán mới được duyệt bảng lương hoặc chuyển về nháp."
+
+#. module: l10n_vn_tt99_documents
+msgid "Only an accounting advisor can change the number of a document."
+msgstr "Chỉ quản trị kế toán mới được đổi số của chứng từ."
+
+#. module: l10n_vn_tt99_documents
+msgid "Set to Draft"
+msgstr "Chuyển về nháp"
+
+#. module: l10n_vn_tt99_documents
+msgid "The slip number must be unique in each company."
+msgstr "Số phiếu phải là duy nhất trong mỗi công ty."
+
+#. module: l10n_vn_tt99_documents
+msgid "The voucher number must be unique in each company."
+msgstr "Số chứng từ phải là duy nhất trong mỗi công ty."

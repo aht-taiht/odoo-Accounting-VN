@@ -1,16 +1,19 @@
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
+
+from .numbering import is_manager
 
 
 class PayrollSheet(models.Model):
     _name = 'l10n_vn_tt99.payroll_sheet'
     _description = 'Payroll Sheet (01-LDTL)'
     _order = 'date desc, name'
+    _check_company_auto = True
 
     name = fields.Char('Number', required=True, copy=False)
     date = fields.Date('Date', default=fields.Date.context_today, required=True)
     month = fields.Char('Month/Year', required=True)
-    department_id = fields.Many2one('hr.department', string='Department', ondelete='set null')
+    department_id = fields.Many2one('hr.department', string='Department', ondelete='set null', check_company=True)
     company_id = fields.Many2one('res.company', 'Company', required=True, index=True,
                                  default=lambda self: self.env.company)
     line_ids = fields.One2many('l10n_vn_tt99.payroll_sheet_line', 'sheet_id', string='Lines')
@@ -29,15 +32,30 @@ class PayrollSheet(models.Model):
         for record in self:
             record.total_amount = sum(record.line_ids.mapped('total'))
 
+    def write(self, vals):
+        # Approving is for the accounting advisor; an approved sheet is changed only after it is set back to draft.
+        if ('state' in vals or 'approved_by' in vals) and not is_manager(self.env):
+            raise AccessError(self.env._("Only an accounting advisor can approve a payroll sheet or set it back to draft."))
+        if set(vals) - {'state', 'approved_by'} and self.filtered(lambda sheet: sheet.state == 'approved'):
+            raise UserError(self.env._("An approved payroll sheet cannot be changed: set it back to draft first."))
+        return super().write(vals)
+
+    def action_approve(self):
+        self.write({'state': 'approved', 'approved_by': self.env.user.id})
+
+    def action_draft(self):
+        self.write({'state': 'draft', 'approved_by': False})
+
 
 class PayrollSheetLine(models.Model):
     _name = 'l10n_vn_tt99.payroll_sheet_line'
     _description = 'Payroll Sheet Line'
     _order = 'sheet_id, employee_id'
+    _check_company_auto = True
 
     sheet_id = fields.Many2one('l10n_vn_tt99.payroll_sheet', string='Payroll sheet', required=True, ondelete='cascade')
     company_id = fields.Many2one(related='sheet_id.company_id', store=True, index=True)
-    employee_id = fields.Many2one('hr.employee', string='Employee', required=True, ondelete='restrict')
+    employee_id = fields.Many2one('hr.employee', string='Employee', required=True, ondelete='restrict', check_company=True)
     position = fields.Char('Position')
     salary_base = fields.Float('Base salary')
     allowance = fields.Float('Allowance')
@@ -63,3 +81,23 @@ class PayrollSheetLine(models.Model):
                 if duplicate:
                     raise ValidationError(self.env._(
                         'Employee "%(name)s" is already in this payroll sheet.', name=line.employee_id.name))
+
+    def _check_sheet_is_open(self, sheets):
+        if sheets.filtered(lambda sheet: sheet.state == 'approved'):
+            raise UserError(self.env._("An approved payroll sheet cannot be changed: set it back to draft first."))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        self._check_sheet_is_open(self.env['l10n_vn_tt99.payroll_sheet'].browse(
+            [vals['sheet_id'] for vals in vals_list if vals.get('sheet_id')]))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._check_sheet_is_open(self.sheet_id)
+        if 'sheet_id' in vals:
+            self._check_sheet_is_open(self.env['l10n_vn_tt99.payroll_sheet'].browse(vals['sheet_id']))
+        return super().write(vals)
+
+    def unlink(self):
+        self._check_sheet_is_open(self.sheet_id)
+        return super().unlink()
