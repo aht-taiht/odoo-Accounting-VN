@@ -1,6 +1,6 @@
 from odoo import api, fields, models
 
-from .numbering import forbid_renumbering, forbid_supplied_number, next_document_number
+from .numbering import forbid_renumbering, forbid_supplied_number, next_document_number, without_forged_defaults
 
 
 class AccountPaymentTT99(models.Model):
@@ -19,6 +19,7 @@ class AccountPaymentTT99(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         """Number the voucher from the series of its own type (receipt 01-TT / payment 02-TT) and company."""
+        self = without_forged_defaults(self, 'tt99_voucher_number')
         forbid_supplied_number(self.env, vals_list, 'tt99_voucher_number')
         for vals in vals_list:
             if not vals.get('tt99_voucher_date'):

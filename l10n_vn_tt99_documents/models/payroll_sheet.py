@@ -1,7 +1,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
-from .numbering import is_manager
+from .numbering import is_manager, without_forged_defaults
 
 
 class PayrollSheet(models.Model):
@@ -38,6 +38,7 @@ class PayrollSheet(models.Model):
 
         The approval is applied once the lines exist: a line cannot be added to an approved sheet.
         """
+        self = without_forged_defaults(self, 'state', 'approved_by')
         approvals = []
         clean = []
         for vals in vals_list:

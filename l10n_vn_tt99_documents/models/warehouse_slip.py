@@ -1,6 +1,6 @@
 from odoo import api, fields, models
 
-from .numbering import forbid_renumbering, forbid_supplied_number, next_document_number
+from .numbering import forbid_renumbering, forbid_supplied_number, next_document_number, without_forged_defaults
 
 
 class StockPickingTT99(models.Model):
@@ -35,6 +35,7 @@ class StockPickingTT99(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         """Number the slip from the series of its own type (receipt 01-VT, issue 02-VT)."""
+        self = without_forged_defaults(self, 'tt99_slip_number')
         forbid_supplied_number(self.env, vals_list, 'tt99_slip_number')
         for vals in vals_list:
             vals['tt99_slip_type'] = self._l10n_vn_slip_type(vals)

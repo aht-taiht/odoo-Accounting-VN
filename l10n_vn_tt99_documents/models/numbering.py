@@ -36,3 +36,16 @@ def forbid_supplied_number(env, vals_list, field):
     """Same rule at creation: the sequence gives the number, unless an accounting advisor loads old documents."""
     if not is_manager(env) and any(vals.get(field) for vals in vals_list):
         raise AccessError(env._("Only an accounting advisor can choose the number of a document."))
+
+
+def without_forged_defaults(records, *fields):
+    """Records whose context carries no ``default_<field>`` for ``fields`` unless the user may set them.
+
+    A context default gives a field its value at creation without being in the values the gates above read,
+    and a caller of the API chooses the context.
+    """
+    env = records.env
+    blocked = {f'default_{field}' for field in fields}
+    if is_manager(env) or not blocked & env.context.keys():
+        return records
+    return records.with_context({key: value for key, value in env.context.items() if key not in blocked})

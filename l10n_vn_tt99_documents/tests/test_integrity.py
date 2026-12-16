@@ -146,3 +146,25 @@ class TestDocumentsIntegrity(TransactionCase):
             'location_dest_id': self.env.ref('stock.stock_location_stock').id})
         self.assertTrue(payment.tt99_voucher_number.startswith('01-TT-'))
         self.assertTrue(picking.tt99_slip_number.startswith('01-VT-'))
+
+    # -- context defaults are values too --------------------------------------
+    def test_a_context_default_does_not_approve_a_sheet_for_an_accountant(self):
+        sheet = self.env['l10n_vn_tt99.payroll_sheet'].with_user(self.accountant).with_context(
+            default_state='approved', default_approved_by=self.manager.id).create({'name': 'INT-CTX', 'month': '01/2026'})
+        self.assertEqual((sheet.state, sheet.approved_by.id), ('draft', False))
+
+    def test_a_context_default_does_not_choose_a_number_for_an_accountant(self):
+        payment = self.env['account.payment'].with_user(self.accountant).with_context(
+            default_tt99_voucher_number='CTX-1').create(
+            {'partner_type': 'customer', 'partner_id': self.partner.id, 'amount': 1})
+        self.assertTrue(payment.tt99_voucher_number.startswith('01-TT-'), payment.tt99_voucher_number)
+        picking = self.env['stock.picking'].with_user(self.accountant).with_context(default_tt99_slip_number='CTX-2').create({
+            'picking_type_id': self.env.ref('stock.picking_type_in').id,
+            'location_id': self.env.ref('stock.stock_location_suppliers').id,
+            'location_dest_id': self.env.ref('stock.stock_location_stock').id})
+        self.assertTrue(picking.tt99_slip_number.startswith('01-VT-'), picking.tt99_slip_number)
+
+    def test_a_manager_keeps_the_context_defaults(self):
+        sheet = self.env['l10n_vn_tt99.payroll_sheet'].with_user(self.manager).with_context(
+            default_state='approved', default_approved_by=self.manager.id).create({'name': 'INT-CTX-M', 'month': '01/2026'})
+        self.assertEqual(sheet.state, 'approved')
