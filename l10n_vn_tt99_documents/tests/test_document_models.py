@@ -1,7 +1,7 @@
 from psycopg2 import IntegrityError
 
 from odoo.exceptions import ValidationError
-from odoo.tests import common, tagged
+from odoo.tests import Form, common, new_test_user, tagged
 from odoo.tools import mute_logger
 
 
@@ -92,3 +92,45 @@ class TestFieldLabels(common.TransactionCase):
     def test_voucher_attachment_label_differs_from_chatter_attachments(self):
         fields_ = self.env['account.payment']._fields
         self.assertNotEqual(fields_['tt99_voucher_attached'].string, fields_['attachment_ids'].string)
+
+
+@tagged('post_install', '-at_install')
+class TestPayrollSheetNumbering(common.TransactionCase):
+    """A payroll sheet is numbered from its sequence when the user leaves the number empty."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.accountant = new_test_user(cls.env, login='payroll_num_accountant', groups='account.group_account_user')
+        cls.Sheet = cls.env['l10n_vn_tt99.payroll_sheet']
+
+    def test_the_form_saves_without_a_typed_number(self):
+        """The Number field is not required on the form: the sequence gives it at save."""
+        with Form(self.Sheet.with_user(self.accountant)) as form:
+            form.month = '01/2026'
+        sheet = form.record
+        self.assertTrue(sheet.name.startswith('01-LDTL-'), sheet.name)
+
+    def test_each_sheet_gets_the_next_number(self):
+        first = self.Sheet.with_user(self.accountant).create({'month': '01/2026'})
+        second = self.Sheet.with_user(self.accountant).create({'month': '02/2026'})
+        self.assertNotEqual(first.name, second.name)
+        self.assertTrue(second.name.startswith('01-LDTL-'))
+
+    def test_a_number_typed_by_hand_is_kept_and_skipped_by_the_sequence(self):
+        sequence = self.env['ir.sequence'].search([('code', '=', 'l10n_vn_tt99.payroll_sheet')], limit=1)
+        taken = sequence.get_next_char(sequence.number_next_actual)
+        manual = self.Sheet.create({'name': taken, 'month': '03/2026'})
+        self.assertEqual(manual.name, taken)
+        automatic = self.Sheet.with_user(self.accountant).create({'month': '04/2026'})
+        self.assertNotEqual(automatic.name, taken)
+
+    def test_a_copy_gets_a_new_number(self):
+        sheet = self.Sheet.with_user(self.accountant).create({'month': '05/2026'})
+        self.assertNotEqual(sheet.copy().name, sheet.name)
+
+    def test_another_company_numbers_its_own_sheets(self):
+        other = self.env['res.company'].create({'name': 'Payroll Numbering Company B'})
+        sheet = self.Sheet.create({'month': '06/2026', 'company_id': other.id})
+        self.assertTrue(sheet.name.startswith('01-LDTL-'), sheet.name)
+        self.assertEqual(sheet.company_id, other)

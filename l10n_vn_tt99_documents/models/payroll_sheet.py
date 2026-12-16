@@ -1,7 +1,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
-from .numbering import is_manager, without_forged_defaults
+from .numbering import is_manager, next_free_document_number, without_forged_defaults
 
 
 class PayrollSheet(models.Model):
@@ -10,7 +10,7 @@ class PayrollSheet(models.Model):
     _order = 'date desc, name'
     _check_company_auto = True
 
-    name = fields.Char('Number', required=True, copy=False)
+    name = fields.Char('Number', index=True, copy=False)
     date = fields.Date('Date', default=fields.Date.context_today, required=True)
     month = fields.Char('Month/Year', required=True)
     department_id = fields.Many2one('hr.department', string='Department', ondelete='set null', check_company=True)
@@ -48,6 +48,11 @@ class PayrollSheet(models.Model):
         if not is_manager(self.env) and any(a.get('state', 'draft') != 'draft' or a.get('approved_by') for a in approvals):
             raise AccessError(self.env._("Only an accounting advisor can approve a payroll sheet or set it back to draft."))
         sheets = super().create(clean)
+        for sheet in sheets.filtered(lambda s: not s.name):
+            # the sequence numbers the sheet, whoever creates it: not a change made by the user
+            number = next_free_document_number(
+                self.env, 'l10n_vn_tt99.payroll_sheet', sheet.company_id, self._name, 'name')
+            super(PayrollSheet, sheet).write({'name': number})
         for sheet, approval in zip(sheets, approvals):
             if approval:
                 super(PayrollSheet, sheet).write(approval)

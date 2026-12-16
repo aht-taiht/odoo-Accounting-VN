@@ -448,3 +448,11 @@ msgstr "Số chứng từ phải là duy nhất trong mỗi công ty."
 #. module: l10n_vn_tt99_documents
 msgid "Only an accounting advisor can choose the number of a document."
 msgstr "Chỉ quản trị kế toán mới được chọn số của chứng từ."
+
+#. module: l10n_vn_tt99_documents
+msgid "Assigned when saved"
+msgstr "Tự đánh số khi lưu"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Sheet No.:</strong>"
+msgstr "<strong>Số phiếu:</strong>"

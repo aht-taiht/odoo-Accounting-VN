@@ -624,3 +624,13 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_vn_tt99_documents.selection__stock_picking__tt99_slip_type__in
 msgid "Warehouse receipt"
 msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.view_tt99_payroll_sheet_form
+msgid "Assigned when saved"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "<strong>Sheet No.:</strong>"
+msgstr ""

@@ -75,6 +75,12 @@ class TestVoucherRender(TransactionCase):
         self.assertIn('PAYROLL SHEET', html)
         self.assertIn('01/2026', html)
 
+    def test_payroll_sheet_print_shows_its_number(self):
+        sheet = self.env['l10n_vn_tt99.payroll_sheet'].create({'month': '02/2026'})
+        self.assertTrue(sheet.name)
+        html = self._html('l10n_vn_tt99_documents.action_report_payroll_sheet', sheet)
+        self.assertIn(sheet.name, html)
+
     def test_incoming_picking_gets_receipt_number(self):
         picking = self._incoming()
         self.assertEqual(picking.tt99_slip_type, 'in')

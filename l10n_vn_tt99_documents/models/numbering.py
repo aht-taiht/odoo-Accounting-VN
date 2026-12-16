@@ -24,6 +24,15 @@ def next_document_number(env, code, company):
     return Sequence.next_by_code(code)
 
 
+def next_free_document_number(env, code, company, model, field):
+    """Like ``next_document_number``, skipping numbers that someone typed by hand and the sequence reaches."""
+    taken = env[model].sudo()
+    while True:
+        number = next_document_number(env, code, company)
+        if not taken.search_count([('company_id', '=', company.id), (field, '=', number)]):
+            return number
+
+
 def forbid_renumbering(records, vals, field):
     """The number comes from the sequence: only an accounting advisor sets or corrects it by hand."""
     if field not in vals or is_manager(records.env):

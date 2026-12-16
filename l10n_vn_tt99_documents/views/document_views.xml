@@ -27,7 +27,7 @@
                 <sheet>
                     <group>
                         <group>
-                            <field name="name" readonly="state == 'approved'"/>
+                            <field name="name" readonly="state == 'approved'" placeholder="Assigned when saved"/>
                             <field name="date" readonly="state == 'approved'"/>
                             <field name="month" readonly="state == 'approved'"/>
                         </group>
