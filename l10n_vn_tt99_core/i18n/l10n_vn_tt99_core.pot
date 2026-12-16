@@ -1,0 +1,36 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_vn_tt99_core
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 07:30+0000\n"
+"PO-Revision-Date: 2026-12-16 07:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_vn_tt99_core
+#: model:ir.ui.menu,name:l10n_vn_tt99_core.menu_tt99_chung_tu_ke_toan
+msgid "Accounting Documents"
+msgstr ""
+
+#. module: l10n_vn_tt99_core
+#: model:ir.ui.menu,name:l10n_vn_tt99_core.menu_tt99_so_ke_toan
+msgid "Accounting Ledgers"
+msgstr ""
+
+#. module: l10n_vn_tt99_core
+#: model:ir.ui.menu,name:l10n_vn_tt99_core.menu_tt99_bao_cao_tai_chinh
+msgid "Financial Statements"
+msgstr ""
+
+#. module: l10n_vn_tt99_core
+#: model:ir.ui.menu,name:l10n_vn_tt99_core.menu_tt99_bao_cao_thue
+msgid "Tax Reports"
+msgstr ""

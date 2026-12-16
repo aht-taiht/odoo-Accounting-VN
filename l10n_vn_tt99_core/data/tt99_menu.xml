@@ -8,25 +8,25 @@
 
     <!-- Financial Reports (parent menu - submenus added by l10n_vn_tt99_reports) -->
     <menuitem id="menu_tt99_bao_cao_tai_chinh"
-              name="Báo cáo tài chính"
+              name="Financial Statements"
               parent="menu_tt99_root"
               sequence="10"/>
 
     <!-- Tax Reports (parent menu - submenus added by l10n_vn_tt99_tax) -->
     <menuitem id="menu_tt99_bao_cao_thue"
-              name="Báo cáo thuế"
+              name="Tax Reports"
               parent="menu_tt99_root"
               sequence="20"/>
 
     <!-- Accounting Documents (parent menu - submenus added by l10n_vn_tt99_documents) -->
     <menuitem id="menu_tt99_chung_tu_ke_toan"
-              name="Chứng từ kế toán"
+              name="Accounting Documents"
               parent="menu_tt99_root"
               sequence="30"/>
 
     <!-- Accounting Ledgers (parent menu - submenus added by l10n_vn_tt99_ledgers) -->
     <menuitem id="menu_tt99_so_ke_toan"
-              name="Sổ kế toán"
+              name="Accounting Ledgers"
               parent="menu_tt99_root"
               sequence="40"/>
 </odoo>
