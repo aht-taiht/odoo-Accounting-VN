@@ -20,9 +20,9 @@ class PayrollSheet(models.Model):
     state = fields.Selection([
         ('draft', 'Draft'),
         ('approved', 'Approved'),
-    ], default='draft', string='Status')
+    ], default='draft', string='Status', copy=False)
     prepared_by = fields.Many2one('res.users', string='Prepared by', default=lambda self: self.env.user)
-    approved_by = fields.Many2one('res.users', string='Approved by')
+    approved_by = fields.Many2one('res.users', string='Approved by', copy=False)
     total_amount = fields.Float('Total amount', compute='_compute_total', store=True)
 
     _name_uniq = models.Constraint('unique(company_id, name)', 'The number must be unique in each company.')
@@ -31,6 +31,26 @@ class PayrollSheet(models.Model):
     def _compute_total(self):
         for record in self:
             record.total_amount = sum(record.line_ids.mapped('total'))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """A sheet starts as a draft; an accounting advisor may load approved ones (old data).
+
+        The approval is applied once the lines exist: a line cannot be added to an approved sheet.
+        """
+        approvals = []
+        clean = []
+        for vals in vals_list:
+            vals = dict(vals)
+            approvals.append({key: vals.pop(key) for key in ('state', 'approved_by') if key in vals})
+            clean.append(vals)
+        if not is_manager(self.env) and any(a.get('state', 'draft') != 'draft' or a.get('approved_by') for a in approvals):
+            raise AccessError(self.env._("Only an accounting advisor can approve a payroll sheet or set it back to draft."))
+        sheets = super().create(clean)
+        for sheet, approval in zip(sheets, approvals):
+            if approval:
+                super(PayrollSheet, sheet).write(approval)
+        return sheets
 
     def write(self, vals):
         # Approving is for the accounting advisor; an approved sheet is changed only after it is set back to draft.

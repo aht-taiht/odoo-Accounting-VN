@@ -1,6 +1,6 @@
 from odoo import api, fields, models
 
-from .numbering import forbid_renumbering, next_document_number
+from .numbering import forbid_renumbering, forbid_supplied_number, next_document_number
 
 
 class AccountPaymentTT99(models.Model):
@@ -19,13 +19,15 @@ class AccountPaymentTT99(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         """Number the voucher from the series of its own type (receipt 01-TT / payment 02-TT) and company."""
+        forbid_supplied_number(self.env, vals_list, 'tt99_voucher_number')
         for vals in vals_list:
             if not vals.get('tt99_voucher_date'):
                 vals['tt99_voucher_date'] = fields.Date.context_today(self)
         payments = super().create(vals_list)
         for payment in payments.filtered(lambda p: not p.tt99_voucher_number):
             code = 'l10n_vn_tt99.receipt_voucher' if payment.payment_type == 'inbound' else 'l10n_vn_tt99.payment_voucher'
-            payment.tt99_voucher_number = next_document_number(self.env, code, payment.company_id)
+            # the sequence numbers the voucher, whoever creates it: not a change made by the user
+            payment.sudo().tt99_voucher_number = next_document_number(self.env, code, payment.company_id)
         return payments
 
     def write(self, vals):

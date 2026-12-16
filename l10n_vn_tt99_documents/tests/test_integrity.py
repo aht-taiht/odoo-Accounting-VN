@@ -104,3 +104,45 @@ class TestDocumentsIntegrity(TransactionCase):
         # the first number is given by the sequence, to everybody
         self.assertTrue(self.env['account.payment'].with_user(self.accountant).create({
             'partner_type': 'customer', 'partner_id': self.partner.id, 'amount': 3}).tt99_voucher_number)
+
+    # -- the same gates when the document is created or copied ----------------
+    def test_an_accountant_cannot_create_an_approved_sheet_nor_copy_an_approval(self):
+        with self.assertRaises(AccessError):
+            self.sheet(state='approved')
+        with self.assertRaises(AccessError):
+            self.sheet(approved_by=self.manager.id)
+        approved = self.sheet(user=self.manager)
+        approved.with_user(self.manager).action_approve()
+        copy = approved.with_user(self.accountant).copy({'name': 'INT-COPY'})
+        self.assertEqual((copy.state, copy.approved_by.id), ('draft', False))
+
+    def test_a_manager_may_create_an_approved_sheet_to_load_old_data(self):
+        sheet = self.sheet(user=self.manager, state='approved', approved_by=self.manager.id)
+        self.assertEqual(sheet.state, 'approved')
+
+    def test_an_accountant_cannot_choose_a_number_when_creating(self):
+        with self.assertRaises(AccessError):
+            self.env['account.payment'].with_user(self.accountant).create({
+                'partner_type': 'customer', 'partner_id': self.partner.id, 'amount': 1, 'tt99_voucher_number': 'MINE-1'})
+        with self.assertRaises(AccessError):
+            self.env['stock.picking'].with_user(self.accountant).create({
+                'picking_type_id': self.env.ref('stock.picking_type_in').id,
+                'location_id': self.env.ref('stock.stock_location_suppliers').id,
+                'location_dest_id': self.env.ref('stock.stock_location_stock').id, 'tt99_slip_number': 'MINE-2'})
+
+    def test_an_accountant_cannot_number_a_document_that_has_no_number(self):
+        payment = self.env['account.payment'].create({'partner_type': 'customer', 'partner_id': self.partner.id, 'amount': 1})
+        self.env.cr.execute('UPDATE account_payment SET tt99_voucher_number = NULL WHERE id = %s', (payment.id,))
+        payment.invalidate_recordset(['tt99_voucher_number'])
+        with self.assertRaises(AccessError):
+            payment.with_user(self.accountant).write({'tt99_voucher_number': 'MINE-3'})
+
+    def test_the_sequence_still_numbers_what_an_accountant_creates(self):
+        payment = self.env['account.payment'].with_user(self.accountant).create({
+            'partner_type': 'customer', 'partner_id': self.partner.id, 'amount': 5})
+        picking = self.env['stock.picking'].with_user(self.accountant).create({
+            'picking_type_id': self.env.ref('stock.picking_type_in').id,
+            'location_id': self.env.ref('stock.stock_location_suppliers').id,
+            'location_dest_id': self.env.ref('stock.stock_location_stock').id})
+        self.assertTrue(payment.tt99_voucher_number.startswith('01-TT-'))
+        self.assertTrue(picking.tt99_slip_number.startswith('01-VT-'))

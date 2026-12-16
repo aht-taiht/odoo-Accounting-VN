@@ -25,8 +25,14 @@ def next_document_number(env, code, company):
 
 
 def forbid_renumbering(records, vals, field):
-    """A number given by the sequence stays: only an accounting advisor corrects it."""
+    """The number comes from the sequence: only an accounting advisor sets or corrects it by hand."""
     if field not in vals or is_manager(records.env):
         return
-    if any(record[field] and record[field] != vals[field] for record in records):
+    if any(record[field] != vals[field] for record in records):
         raise AccessError(records.env._("Only an accounting advisor can change the number of a document."))
+
+
+def forbid_supplied_number(env, vals_list, field):
+    """Same rule at creation: the sequence gives the number, unless an accounting advisor loads old documents."""
+    if not is_manager(env) and any(vals.get(field) for vals in vals_list):
+        raise AccessError(env._("Only an accounting advisor can choose the number of a document."))
