@@ -83,3 +83,12 @@ class TestL10nVnTT99Documents(common.TransactionCase):
         module = self.env['ir.module.module'].search([('name', '=', 'l10n_vn_tt99_documents')])
         self.assertNotIn('account_asset', module.dependencies_id.mapped('name'))
         self.assertNotIn('l10n_vn_tt99.fixed_asset_handover', self.env)
+
+
+@tagged('post_install', '-at_install')
+class TestFieldLabels(common.TransactionCase):
+    """Two fields of one model with the same label are ambiguous in search, import and export."""
+
+    def test_voucher_attachment_label_differs_from_chatter_attachments(self):
+        fields_ = self.env['account.payment']._fields
+        self.assertNotEqual(fields_['tt99_voucher_attached'].string, fields_['attachment_ids'].string)

@@ -162,8 +162,8 @@ msgid "Approver"
 msgstr "Người duyệt"
 
 #. module: l10n_vn_tt99_documents
-msgid "Attachments"
-msgstr "Kèm theo"
+msgid "Attached documents"
+msgstr "Chứng từ gốc kèm theo"
 
 #. module: l10n_vn_tt99_documents
 msgid "Base salary"

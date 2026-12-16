@@ -11,7 +11,7 @@ class AccountPaymentTT99(models.Model):
     tt99_voucher_reason = fields.Text('Reason', default=lambda self: self.env._('Payment'))
     tt99_voucher_prepared_by = fields.Many2one('res.users', string='Prepared by', default=lambda self: self.env.user)
     tt99_voucher_approver = fields.Many2one('res.users', string='Approver')
-    tt99_voucher_attached = fields.Char('Attachments')
+    tt99_voucher_attached = fields.Char('Attached documents')
 
     _tt99_voucher_number_uniq = models.Constraint(
         'unique(company_id, tt99_voucher_number)', 'The voucher number must be unique in each company.')

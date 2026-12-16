@@ -241,7 +241,7 @@ msgstr ""
 
 #. module: l10n_vn_tt99_documents
 #: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_account_payment__tt99_voucher_attached
-msgid "Attachments"
+msgid "Attached documents"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
