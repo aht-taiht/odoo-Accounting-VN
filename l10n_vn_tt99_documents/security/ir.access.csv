@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_payroll_sheet_user,l10n_vn_tt99.payroll_sheet accountant,l10n_vn_tt99.payroll_sheet,account.group_account_user,cru,
+access_payroll_sheet_line_user,l10n_vn_tt99.payroll_sheet_line accountant,l10n_vn_tt99.payroll_sheet_line,account.group_account_user,cru,
+rule_payroll_sheet_company,Payroll sheet: multi-company,l10n_vn_tt99.payroll_sheet,,crud,"[('company_id', 'in', company_ids)]"
+rule_payroll_sheet_line_company,Payroll sheet line: multi-company,l10n_vn_tt99.payroll_sheet_line,,crud,"[('company_id', 'in', company_ids)]"

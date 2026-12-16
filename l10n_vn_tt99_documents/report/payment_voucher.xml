@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_payment_voucher_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <h2 class="text-center">PAYMENT VOUCHER</h2>
+                        <p class="text-center">Form No.: 02-TT</p>
+                        <p><strong>Voucher No.:</strong> <span t-field="doc.tt99_voucher_number"/></p>
+                        <p><strong>Date:</strong> <span t-field="doc.tt99_voucher_date"/></p>
+                        <p><strong>Payee:</strong></p>
+                        <p><strong>Reason for payment:</strong> <span t-field="doc.tt99_voucher_reason"/></p>
+                        <p><strong>Amount:</strong> <span t-field="doc.amount" t-options='{"widget": "monetary"}'/></p>
+                        <p><strong>In words:</strong> <span t-out="doc.currency_id.amount_to_text(doc.amount)"/></p>
+                        <p><strong>Attachments:</strong> <span t-field="doc.tt99_voucher_attached"/></p>
+                        <table class="table table-borderless">
+                            <tr>
+                                <td><strong>Prepared by</strong></td>
+                                <td><strong>Chief accountant</strong></td>
+                                <td><strong>Director</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

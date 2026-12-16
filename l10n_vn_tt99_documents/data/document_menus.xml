@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_tt99_receipt_vouchers"
+              name="Receipts and Payments"
+              parent="l10n_vn_tt99_core.menu_tt99_chung_tu_ke_toan"
+              action="account.action_account_payments"
+              sequence="10"/>
+
+    <menuitem id="menu_tt99_warehouse_slips"
+              name="Warehouse Receipts and Issues"
+              parent="l10n_vn_tt99_core.menu_tt99_chung_tu_ke_toan"
+              action="stock.stock_picking_action_picking_type"
+              sequence="20"/>
+
+    <menuitem id="menu_tt99_payroll_sheets"
+              name="Payroll Sheets"
+              parent="l10n_vn_tt99_core.menu_tt99_chung_tu_ke_toan"
+              action="action_tt99_payroll_sheet"
+              groups="account.group_account_user"
+              sequence="30"/>
+</odoo>

@@ -1,0 +1,579 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_vn_tt99_documents
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 04:03+0000\n"
+"PO-Revision-Date: 2026-12-16 04:03+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.actions.report,print_report_name:l10n_vn_tt99_documents.action_report_payment_voucher
+msgid "'Payment Voucher - %s' % (object.name)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.actions.report,print_report_name:l10n_vn_tt99_documents.action_report_payroll_sheet
+msgid "'Payroll Sheet - %s' % (object.name)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.actions.report,print_report_name:l10n_vn_tt99_documents.action_report_receipt_voucher
+msgid "'Receipt Voucher - %s' % (object.name)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.actions.report,print_report_name:l10n_vn_tt99_documents.action_report_warehouse_slip_out
+msgid "'Warehouse Issue - %s' % (object.name)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.actions.report,print_report_name:l10n_vn_tt99_documents.action_report_warehouse_slip_in
+msgid "'Warehouse Receipt - %s' % (object.name)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "<strong>Accountant</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "<strong>Amount:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "<strong>Attachments:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+msgid "<strong>Chief accountant</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "<strong>Chief accountant</strong><br/>(Signature, full name)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "<strong>Date:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+msgid "<strong>Delivered by</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "<strong>Department:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "<strong>Director</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "<strong>Director</strong><br/>(Signature, full name)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "<strong>Human resources</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "<strong>In words:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "<strong>Issued by</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "<strong>Issued from warehouse:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "<strong>Month/Year:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+msgid "<strong>Payee:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "<strong>Payer:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+msgid "<strong>Prepared by</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "<strong>Prepared by</strong><br/>(Signature, full name)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+msgid "<strong>Reason for payment:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "<strong>Reason:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+msgid "<strong>Received into warehouse:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "<strong>Receiver</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "<strong>Slip No.:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "<strong>Storekeeper</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "<strong>Total</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "<strong>Voucher No.:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.module.module,summary:base.module_l10n_vn_tt99_documents
+msgid ""
+"Accounting documents of Circular 99/2025/TT-BTC: receipt and payment "
+"vouchers, warehouse slips and payroll sheet"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__allowance
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "Allowance"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__total
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "Amount"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields.selection,name:l10n_vn_tt99_documents.selection__l10n_vn_tt99_payroll_sheet__state__approved
+msgid "Approved"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__approved_by
+msgid "Approved by"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_account_payment__tt99_voucher_approver
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_stock_picking__tt99_slip_approver
+msgid "Approver"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_account_payment__tt99_voucher_attached
+msgid "Attachments"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__salary_base
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "Base salary"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__bonus
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "Bonus"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "Code"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__company_id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__create_uid
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__create_date
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__date
+msgid "Date"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__deduction
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "Deduction"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__department_id
+msgid "Department"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_account_payment__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__display_name
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields.selection,name:l10n_vn_tt99_documents.selection__l10n_vn_tt99_payroll_sheet__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__employee_id
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "Employee"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#. odoo-python
+#: code:addons/l10n_vn_tt99_documents/models/payroll_sheet.py:0
+msgid "Employee \"%(name)s\" is already in this payroll sheet."
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "Form No.: 01-LDTL"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "Form No.: 01-TT"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+msgid "Form No.: 01-VT"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+msgid "Form No.: 02-TT"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "Form No.: 02-VT"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_account_payment__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__id
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__write_uid
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__write_date
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__line_ids
+msgid "Lines"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__month
+msgid "Month/Year"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "No."
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__note
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "Note"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__name
+msgid "Number"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+msgid "PAYMENT VOUCHER"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "PAYROLL SHEET"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#. odoo-python
+#: code:addons/l10n_vn_tt99_documents/models/payment_voucher.py:0
+#: model:ir.model,name:l10n_vn_tt99_documents.model_account_payment
+msgid "Payment"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model,name:l10n_vn_tt99_documents.model_l10n_vn_tt99_payroll_sheet
+msgid "Payroll Sheet (01-LDTL)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model,name:l10n_vn_tt99_documents.model_l10n_vn_tt99_payroll_sheet_line
+msgid "Payroll Sheet Line"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.actions.act_window,name:l10n_vn_tt99_documents.action_tt99_payroll_sheet
+#: model:ir.ui.menu,name:l10n_vn_tt99_documents.menu_tt99_payroll_sheets
+msgid "Payroll Sheets"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.view_tt99_payroll_sheet_form
+msgid "Payroll lines"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__sheet_id
+msgid "Payroll sheet"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__position
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "Position"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_account_payment__tt99_voucher_prepared_by
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__prepared_by
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_stock_picking__tt99_slip_prepared_by
+msgid "Prepared by"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.actions.report,name:l10n_vn_tt99_documents.action_report_payment_voucher
+msgid "Print Payment Voucher (02-TT)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.actions.report,name:l10n_vn_tt99_documents.action_report_payroll_sheet
+msgid "Print Payroll Sheet (01-LDTL)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.actions.report,name:l10n_vn_tt99_documents.action_report_receipt_voucher
+msgid "Print Receipt Voucher (01-TT)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.actions.report,name:l10n_vn_tt99_documents.action_report_warehouse_slip_out
+msgid "Print Warehouse Issue (02-VT)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.actions.report,name:l10n_vn_tt99_documents.action_report_warehouse_slip_in
+msgid "Print Warehouse Receipt (01-VT)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "Product"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "Quantity"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "RECEIPT VOUCHER"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_account_payment__tt99_voucher_reason
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_stock_picking__tt99_slip_reason
+msgid "Reason"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.ui.menu,name:l10n_vn_tt99_documents.menu_tt99_receipt_vouchers
+msgid "Receipts and Payments"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_stock_picking__tt99_slip_date
+msgid "Slip date"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_stock_picking__tt99_slip_number
+msgid "Slip number"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_stock_picking__tt99_slip_type
+msgid "Slip type"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__state
+msgid "Status"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_account_payment__tt99_voucher_number
+msgid "TT99 voucher number"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.constraint,message:l10n_vn_tt99_documents.constraint_l10n_vn_tt99_payroll_sheet_name_uniq
+msgid "The number must be unique in each company."
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#. odoo-python
+#: code:addons/l10n_vn_tt99_documents/models/numbering.py:0
+msgid "The number sequence %(code)s is missing."
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__total_amount
+msgid "Total amount"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model,name:l10n_vn_tt99_documents.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "Unit"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.module.module,shortdesc:base.module_l10n_vn_tt99_documents
+msgid "Vietnam - Thong tu 99 Documents"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_account_payment__tt99_voucher_date
+msgid "Voucher date"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
+msgid "WAREHOUSE ISSUE"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
+msgid "WAREHOUSE RECEIPT"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.ui.menu,name:l10n_vn_tt99_documents.menu_tt99_warehouse_slips
+msgid "Warehouse Receipts and Issues"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields.selection,name:l10n_vn_tt99_documents.selection__stock_picking__tt99_slip_type__out
+msgid "Warehouse issue"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model:ir.model.fields.selection,name:l10n_vn_tt99_documents.selection__stock_picking__tt99_slip_type__in
+msgid "Warehouse receipt"
+msgstr ""

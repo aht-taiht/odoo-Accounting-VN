@@ -1,0 +1,418 @@
+# Translation of Odoo Server.
+# * l10n_vn_tt99_documents
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: l10n_vn_tt99_documents
+msgid "'Payment Voucher - %s' % (object.name)"
+msgstr "'Phiếu chi - %s' % (object.name)"
+
+#. module: l10n_vn_tt99_documents
+msgid "'Payroll Sheet - %s' % (object.name)"
+msgstr "'Bảng lương - %s' % (object.name)"
+
+#. module: l10n_vn_tt99_documents
+msgid "'Receipt Voucher - %s' % (object.name)"
+msgstr "'Phiếu thu - %s' % (object.name)"
+
+#. module: l10n_vn_tt99_documents
+msgid "'Warehouse Issue - %s' % (object.name)"
+msgstr "'Phiếu xuất kho - %s' % (object.name)"
+
+#. module: l10n_vn_tt99_documents
+msgid "'Warehouse Receipt - %s' % (object.name)"
+msgstr "'Phiếu nhập kho - %s' % (object.name)"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Accountant</strong>"
+msgstr "<strong>Kế toán</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Amount:</strong>"
+msgstr "<strong>Số tiền:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Attachments:</strong>"
+msgstr "<strong>Kèm theo:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Chief accountant</strong>"
+msgstr "<strong>Kế toán trưởng</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Chief accountant</strong><br/>(Signature, full name)"
+msgstr "<strong>Kế toán trưởng</strong><br/>(Ký, ghi rõ họ tên)"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Date:</strong>"
+msgstr "<strong>Ngày:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Delivered by</strong>"
+msgstr "<strong>Người giao</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Department:</strong>"
+msgstr "<strong>Phòng ban:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Director</strong>"
+msgstr "<strong>Giám đốc</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Director</strong><br/>(Signature, full name)"
+msgstr "<strong>Giám đốc</strong><br/>(Ký, ghi rõ họ tên)"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Human resources</strong>"
+msgstr "<strong>Phòng nhân sự</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>In words:</strong>"
+msgstr "<strong>Bằng chữ:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Issued by</strong>"
+msgstr "<strong>Người xuất</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Issued from warehouse:</strong>"
+msgstr "<strong>Xuất tại kho:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Month/Year:</strong>"
+msgstr "<strong>Tháng/năm:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Payee:</strong>"
+msgstr "<strong>Họ tên người nhận tiền:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Payer:</strong>"
+msgstr "<strong>Họ tên người nộp:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Prepared by</strong>"
+msgstr "<strong>Người lập</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Prepared by</strong><br/>(Signature, full name)"
+msgstr "<strong>Người lập</strong><br/>(Ký, ghi rõ họ tên)"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Reason for payment:</strong>"
+msgstr "<strong>Nội dung thanh toán:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Reason:</strong>"
+msgstr "<strong>Nội dung:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Received into warehouse:</strong>"
+msgstr "<strong>Nhập tại kho:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Receiver</strong>"
+msgstr "<strong>Người nhận</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Slip No.:</strong>"
+msgstr "<strong>Số phiếu:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Storekeeper</strong>"
+msgstr "<strong>Thủ kho</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Total</strong>"
+msgstr "<strong>Tổng cộng</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Voucher No.:</strong>"
+msgstr "<strong>Số chứng từ:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "Accounting documents of Circular 99/2025/TT-BTC: receipt and payment vouchers, warehouse slips and payroll sheet"
+msgstr "Chứng từ kế toán theo Thông tư 99/2025/TT-BTC: phiếu thu, phiếu chi, phiếu nhập xuất kho và bảng thanh toán tiền lương"
+
+#. module: l10n_vn_tt99_documents
+msgid "Allowance"
+msgstr "Phụ cấp"
+
+#. module: l10n_vn_tt99_documents
+msgid "Amount"
+msgstr "Thành tiền"
+
+#. module: l10n_vn_tt99_documents
+msgid "Approved"
+msgstr "Đã duyệt"
+
+#. module: l10n_vn_tt99_documents
+msgid "Approved by"
+msgstr "Người duyệt"
+
+#. module: l10n_vn_tt99_documents
+msgid "Approver"
+msgstr "Người duyệt"
+
+#. module: l10n_vn_tt99_documents
+msgid "Attachments"
+msgstr "Kèm theo"
+
+#. module: l10n_vn_tt99_documents
+msgid "Base salary"
+msgstr "Lương cơ bản"
+
+#. module: l10n_vn_tt99_documents
+msgid "Bonus"
+msgstr "Thưởng"
+
+#. module: l10n_vn_tt99_documents
+msgid "Code"
+msgstr "Mã hàng"
+
+#. module: l10n_vn_tt99_documents
+msgid "Company"
+msgstr "Công ty"
+
+#. module: l10n_vn_tt99_documents
+msgid "Created by"
+msgstr "Người tạo"
+
+#. module: l10n_vn_tt99_documents
+msgid "Created on"
+msgstr "Ngày tạo"
+
+#. module: l10n_vn_tt99_documents
+msgid "Date"
+msgstr "Ngày"
+
+#. module: l10n_vn_tt99_documents
+msgid "Deduction"
+msgstr "Khấu trừ"
+
+#. module: l10n_vn_tt99_documents
+msgid "Department"
+msgstr "Phòng ban"
+
+#. module: l10n_vn_tt99_documents
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: l10n_vn_tt99_documents
+msgid "Draft"
+msgstr "Nháp"
+
+#. module: l10n_vn_tt99_documents
+msgid "Employee"
+msgstr "Nhân viên"
+
+#. module: l10n_vn_tt99_documents
+msgid "Employee \"%(name)s\" is already in this payroll sheet."
+msgstr "Nhân viên \"%(name)s\" đã có trong bảng lương này."
+
+#. module: l10n_vn_tt99_documents
+msgid "Form No.: 01-LDTL"
+msgstr "Mẫu số: 01-LDTL"
+
+#. module: l10n_vn_tt99_documents
+msgid "Form No.: 01-TT"
+msgstr "Mẫu số: 01-TT"
+
+#. module: l10n_vn_tt99_documents
+msgid "Form No.: 01-VT"
+msgstr "Mẫu số: 01-VT"
+
+#. module: l10n_vn_tt99_documents
+msgid "Form No.: 02-TT"
+msgstr "Mẫu số: 02-TT"
+
+#. module: l10n_vn_tt99_documents
+msgid "Form No.: 02-VT"
+msgstr "Mẫu số: 02-VT"
+
+#. module: l10n_vn_tt99_documents
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_vn_tt99_documents
+msgid "Last Updated by"
+msgstr "Người cập nhật cuối"
+
+#. module: l10n_vn_tt99_documents
+msgid "Last Updated on"
+msgstr "Ngày cập nhật cuối"
+
+#. module: l10n_vn_tt99_documents
+msgid "Lines"
+msgstr "Dòng"
+
+#. module: l10n_vn_tt99_documents
+msgid "Month/Year"
+msgstr "Tháng/năm"
+
+#. module: l10n_vn_tt99_documents
+msgid "No."
+msgstr "STT"
+
+#. module: l10n_vn_tt99_documents
+msgid "Note"
+msgstr "Ghi chú"
+
+#. module: l10n_vn_tt99_documents
+msgid "Number"
+msgstr "Số phiếu"
+
+#. module: l10n_vn_tt99_documents
+msgid "PAYMENT VOUCHER"
+msgstr "PHIẾU CHI"
+
+#. module: l10n_vn_tt99_documents
+msgid "PAYROLL SHEET"
+msgstr "BẢNG THANH TOÁN TIỀN LƯƠNG"
+
+#. module: l10n_vn_tt99_documents
+msgid "Payment"
+msgstr "Thanh toán"
+
+#. module: l10n_vn_tt99_documents
+msgid "Payroll Sheet (01-LDTL)"
+msgstr "Bảng thanh toán tiền lương (01-LDTL)"
+
+#. module: l10n_vn_tt99_documents
+msgid "Payroll Sheet Line"
+msgstr "Dòng bảng lương"
+
+#. module: l10n_vn_tt99_documents
+msgid "Payroll Sheets"
+msgstr "Bảng lương"
+
+#. module: l10n_vn_tt99_documents
+msgid "Payroll lines"
+msgstr "Dòng lương"
+
+#. module: l10n_vn_tt99_documents
+msgid "Payroll sheet"
+msgstr "Bảng lương"
+
+#. module: l10n_vn_tt99_documents
+msgid "Position"
+msgstr "Chức vụ"
+
+#. module: l10n_vn_tt99_documents
+msgid "Prepared by"
+msgstr "Người lập"
+
+#. module: l10n_vn_tt99_documents
+msgid "Print Payment Voucher (02-TT)"
+msgstr "In phiếu chi (02-TT)"
+
+#. module: l10n_vn_tt99_documents
+msgid "Print Payroll Sheet (01-LDTL)"
+msgstr "In bảng thanh toán tiền lương (01-LDTL)"
+
+#. module: l10n_vn_tt99_documents
+msgid "Print Receipt Voucher (01-TT)"
+msgstr "In phiếu thu (01-TT)"
+
+#. module: l10n_vn_tt99_documents
+msgid "Print Warehouse Issue (02-VT)"
+msgstr "In phiếu xuất kho (02-VT)"
+
+#. module: l10n_vn_tt99_documents
+msgid "Print Warehouse Receipt (01-VT)"
+msgstr "In phiếu nhập kho (01-VT)"
+
+#. module: l10n_vn_tt99_documents
+msgid "Product"
+msgstr "Tên hàng hóa"
+
+#. module: l10n_vn_tt99_documents
+msgid "Quantity"
+msgstr "Số lượng"
+
+#. module: l10n_vn_tt99_documents
+msgid "RECEIPT VOUCHER"
+msgstr "PHIẾU THU"
+
+#. module: l10n_vn_tt99_documents
+msgid "Reason"
+msgstr "Nội dung"
+
+#. module: l10n_vn_tt99_documents
+msgid "Receipts and Payments"
+msgstr "Phiếu thu chi"
+
+#. module: l10n_vn_tt99_documents
+msgid "Slip date"
+msgstr "Ngày phiếu"
+
+#. module: l10n_vn_tt99_documents
+msgid "Slip number"
+msgstr "Số phiếu"
+
+#. module: l10n_vn_tt99_documents
+msgid "Slip type"
+msgstr "Loại phiếu"
+
+#. module: l10n_vn_tt99_documents
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: l10n_vn_tt99_documents
+msgid "TT99 voucher number"
+msgstr "Số chứng từ TT99"
+
+#. module: l10n_vn_tt99_documents
+msgid "The number must be unique in each company."
+msgstr "Số phiếu phải là duy nhất trong mỗi công ty."
+
+#. module: l10n_vn_tt99_documents
+msgid "The number sequence %(code)s is missing."
+msgstr "Thiếu dãy số %(code)s."
+
+#. module: l10n_vn_tt99_documents
+msgid "Total amount"
+msgstr "Tổng tiền"
+
+#. module: l10n_vn_tt99_documents
+msgid "Transfer"
+msgstr "Chuyển kho"
+
+#. module: l10n_vn_tt99_documents
+msgid "Unit"
+msgstr "Đơn vị tính"
+
+#. module: l10n_vn_tt99_documents
+msgid "Vietnam - Thong tu 99 Documents"
+msgstr "Việt Nam - Chứng từ Thông tư 99"
+
+#. module: l10n_vn_tt99_documents
+msgid "Voucher date"
+msgstr "Ngày chứng từ"
+
+#. module: l10n_vn_tt99_documents
+msgid "WAREHOUSE ISSUE"
+msgstr "PHIẾU XUẤT KHO"
+
+#. module: l10n_vn_tt99_documents
+msgid "WAREHOUSE RECEIPT"
+msgstr "PHIẾU NHẬP KHO"
+
+#. module: l10n_vn_tt99_documents
+msgid "Warehouse Receipts and Issues"
+msgstr "Phiếu nhập xuất kho"
+
+#. module: l10n_vn_tt99_documents
+msgid "Warehouse issue"
+msgstr "Phiếu xuất kho"
+
+#. module: l10n_vn_tt99_documents
+msgid "Warehouse receipt"
+msgstr "Phiếu nhập kho"

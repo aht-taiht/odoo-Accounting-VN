@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_tt99_receipt_voucher" model="ir.sequence">
+        <field name="name">Receipt Voucher Number</field>
+        <field name="code">l10n_vn_tt99.receipt_voucher</field>
+        <field name="prefix">01-TT-%(year)s-</field>
+        <field name="padding">5</field>
+    </record>
+    <record id="seq_tt99_payment_voucher" model="ir.sequence">
+        <field name="name">Payment Voucher Number</field>
+        <field name="code">l10n_vn_tt99.payment_voucher</field>
+        <field name="prefix">02-TT-%(year)s-</field>
+        <field name="padding">5</field>
+    </record>
+    <record id="seq_tt99_warehouse_in" model="ir.sequence">
+        <field name="name">Warehouse Receipt Number</field>
+        <field name="code">l10n_vn_tt99.warehouse_in</field>
+        <field name="prefix">01-VT-%(year)s-</field>
+        <field name="padding">5</field>
+    </record>
+    <record id="seq_tt99_warehouse_out" model="ir.sequence">
+        <field name="name">Warehouse Issue Number</field>
+        <field name="code">l10n_vn_tt99.warehouse_out</field>
+        <field name="prefix">02-VT-%(year)s-</field>
+        <field name="padding">5</field>
+    </record>
+    <record id="seq_tt99_payroll" model="ir.sequence">
+        <field name="name">Payroll Sheet Number</field>
+        <field name="code">l10n_vn_tt99.payroll_sheet</field>
+        <field name="prefix">01-LDTL-%(year)s-</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

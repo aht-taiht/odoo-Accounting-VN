@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_warehouse_slip_in_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <h2 class="text-center">WAREHOUSE RECEIPT</h2>
+                        <p class="text-center">Form No.: 01-VT</p>
+                        <p><strong>Slip No.:</strong> <span t-field="doc.tt99_slip_number"/></p>
+                        <p><strong>Date:</strong> <span t-field="doc.tt99_slip_date"/></p>
+                        <p><strong>Received into warehouse:</strong> <span t-field="doc.location_dest_id"/></p>
+                        <p><strong>Reason:</strong> <span t-field="doc.tt99_slip_reason"/></p>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Product</th>
+                                    <th>Code</th>
+                                    <th>Unit</th>
+                                    <th>Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.move_ids" t-as="move">
+                                    <tr>
+                                        <td><t t-esc="move_index + 1"/></td>
+                                        <td><span t-field="move.product_id.name"/></td>
+                                        <td><span t-field="move.product_id.default_code"/></td>
+                                        <td><span t-field="move.product_id.uom_id.name"/></td>
+                                        <td><span t-field="move.quantity"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <table class="table table-borderless">
+                            <tr>
+                                <td><strong>Delivered by</strong></td>
+                                <td><strong>Receiver</strong></td>
+                                <td><strong>Storekeeper</strong></td>
+                                <td><strong>Accountant</strong></td>
+                                <td><strong>Director</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
