@@ -45,11 +45,11 @@
                                 <list editable="bottom">
                                     <field name="employee_id"/>
                                     <field name="position"/>
-                                    <field name="salary_base"/>
+                                    <field name="salary_base" width="140"/>
                                     <field name="allowance"/>
                                     <field name="deduction"/>
                                     <field name="bonus"/>
-                                    <field name="total"/>
+                                    <field name="total" width="140"/>
                                     <field name="note"/>
                                 </list>
                             </field>
