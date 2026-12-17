@@ -27,7 +27,7 @@
                             <tbody>
                                 <t t-foreach="doc.line_ids" t-as="line">
                                     <tr>
-                                        <td><t t-esc="line_index + 1"/></td>
+                                        <td><t t-out="line_index + 1"/></td>
                                         <td><span t-field="line.employee_id.name"/></td>
                                         <td><span t-field="line.position"/></td>
                                         <td><span t-field="line.salary_base"/></td>

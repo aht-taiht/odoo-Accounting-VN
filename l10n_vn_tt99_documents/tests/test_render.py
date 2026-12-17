@@ -81,6 +81,24 @@ class TestVoucherRender(TransactionCase):
         html = self._html('l10n_vn_tt99_documents.action_report_payroll_sheet', sheet)
         self.assertIn(sheet.name, html)
 
+    @staticmethod
+    def _first_cell_of_row(html, text):
+        """The first cell of the table row that contains ``text``."""
+        start = html.rindex('<tr', 0, html.index(text))
+        cell = html.index('<td', start)
+        return html[html.index('>', cell) + 1:html.index('</td>', cell)].strip()
+
+    def test_payroll_sheet_rows_are_numbered(self):
+        employee = self.env['hr.employee'].create({'name': 'Numbered Employee'})
+        sheet = self.env['l10n_vn_tt99.payroll_sheet'].create({
+            'month': '03/2026', 'line_ids': [(0, 0, {'employee_id': employee.id, 'salary_base': 10})]})
+        html = self._html('l10n_vn_tt99_documents.action_report_payroll_sheet', sheet)
+        self.assertEqual(self._first_cell_of_row(html, 'Numbered Employee'), '1')
+
+    def test_slip_rows_are_numbered(self):
+        html = self._html('l10n_vn_tt99_documents.action_report_warehouse_slip_in', self._incoming())
+        self.assertEqual(self._first_cell_of_row(html, 'TT99 material'), '1')
+
     def test_incoming_picking_gets_receipt_number(self):
         picking = self._incoming()
         self.assertEqual(picking.tt99_slip_type, 'in')
