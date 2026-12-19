@@ -123,6 +123,16 @@ class TestVoucherRender(TransactionCase):
         html = self._html('l10n_vn_tt99_documents.action_report_payroll_sheet', sheet)
         self.assertEqual(self._first_cell_of_row(html, 'Numbered Employee'), '1')
 
+    def test_payroll_amounts_print_in_whole_dong(self):
+        """The amounts of the payroll sheet are dong: 15,000,000, not the 15,000,000.0 of a bare float."""
+        employee = self.env['hr.employee'].create({'name': 'Dong Employee'})
+        sheet = self.env['l10n_vn_tt99.payroll_sheet'].create({
+            'month': '04/2026', 'line_ids': [(0, 0, {'employee_id': employee.id, 'salary_base': 15_000_000})]})
+        html = self._html('l10n_vn_tt99_documents.action_report_payroll_sheet', sheet)
+        self.assertIn('15,000,000', html)
+        self.assertNotIn('15,000,000.0', html)
+        self.assertNotIn('>0.0<', html)
+
     def test_slip_rows_are_numbered(self):
         html = self._html('l10n_vn_tt99_documents.action_report_warehouse_slip_in', self._incoming())
         self.assertEqual(self._first_cell_of_row(html, 'TT99 material'), '1')

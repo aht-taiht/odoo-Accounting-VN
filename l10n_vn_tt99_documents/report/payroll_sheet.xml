@@ -30,17 +30,17 @@
                                         <td><t t-out="line_index + 1"/></td>
                                         <td><span t-field="line.employee_id.name"/></td>
                                         <td><span t-field="line.position"/></td>
-                                        <td><span t-field="line.salary_base"/></td>
-                                        <td><span t-field="line.allowance"/></td>
-                                        <td><span t-field="line.deduction"/></td>
-                                        <td><span t-field="line.bonus"/></td>
-                                        <td><span t-field="line.total"/></td>
+                                        <td><span t-field="line.salary_base" t-options='{"widget": "float", "precision": 0}'/></td>
+                                        <td><span t-field="line.allowance" t-options='{"widget": "float", "precision": 0}'/></td>
+                                        <td><span t-field="line.deduction" t-options='{"widget": "float", "precision": 0}'/></td>
+                                        <td><span t-field="line.bonus" t-options='{"widget": "float", "precision": 0}'/></td>
+                                        <td><span t-field="line.total" t-options='{"widget": "float", "precision": 0}'/></td>
                                         <td><span t-field="line.note"/></td>
                                     </tr>
                                 </t>
                                 <tr>
                                     <td colspan="7"><strong>Total</strong></td>
-                                    <td><strong><span t-field="doc.total_amount"/></strong></td>
+                                    <td><strong><span t-field="doc.total_amount" t-options='{"widget": "float", "precision": 0}'/></strong></td>
                                     <td></td>
                                 </tr>
                             </tbody>
