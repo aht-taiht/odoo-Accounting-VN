@@ -5,8 +5,8 @@
             <t t-foreach="docs" t-as="doc">
                 <t t-call="web.internal_layout">
                     <div class="page">
+                        <t t-call="l10n_vn_tt99_documents.report_document_header" form_number="'02-VT'"/>
                         <h2 class="text-center">WAREHOUSE ISSUE</h2>
-                        <p class="text-center">Form No.: 02-VT</p>
                         <p><strong>Slip No.:</strong> <span t-field="doc.tt99_slip_number"/></p>
                         <p><strong>Date:</strong> <span t-field="doc.tt99_slip_date"/></p>
                         <p><strong>Issued from warehouse:</strong> <span t-field="doc.location_id"/></p>

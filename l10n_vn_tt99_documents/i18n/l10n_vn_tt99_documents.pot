@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 04:18+0000\n"
-"PO-Revision-Date: 2026-12-16 04:18+0000\n"
+"POT-Creation-Date: 2026-12-19 04:58+0000\n"
+"PO-Revision-Date: 2026-12-19 04:58+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -41,10 +41,24 @@ msgid "'Warehouse Receipt - %s' % (object.name)"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_document_header
+msgid ""
+"(Issued under Circular No. 99/2025/TT-BTC dated 27/10/2025 of the Ministry "
+"of Finance)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
 msgid "<strong>Accountant</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_document_header
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "<strong>Address:</strong>"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
@@ -61,17 +75,17 @@ msgstr ""
 
 #. module: l10n_vn_tt99_documents
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
-msgid "<strong>Chief accountant</strong>"
-msgstr ""
-
-#. module: l10n_vn_tt99_documents
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
-msgid "<strong>Chief accountant</strong><br/>(Signature, full name)"
+msgid "<strong>Cashier</strong><br/>(Signature, full name)"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "<strong>Chief accountant</strong><br/>(Signature, full name)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
 msgid "<strong>Date:</strong>"
@@ -88,7 +102,6 @@ msgid "<strong>Department:</strong>"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
-#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
@@ -96,8 +109,9 @@ msgid "<strong>Director</strong>"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
-msgid "<strong>Director</strong><br/>(Signature, full name)"
+msgid "<strong>Director</strong><br/>(Signature, full name, seal)"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
@@ -137,11 +151,12 @@ msgid "<strong>Payer:</strong>"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
-#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
-msgid "<strong>Prepared by</strong>"
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "<strong>Payer</strong><br/>(Signature, full name)"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
 msgid "<strong>Prepared by</strong><br/>(Signature, full name)"
 msgstr ""
@@ -170,6 +185,16 @@ msgid "<strong>Receiver</strong>"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+msgid "<strong>Recipient</strong><br/>(Signature, full name)"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
+msgid "<strong>Sheet No.:</strong>"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
 msgid "<strong>Slip No.:</strong>"
@@ -187,9 +212,8 @@ msgid "<strong>Total</strong>"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
-#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
-#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
-msgid "<strong>Voucher No.:</strong>"
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_document_header
+msgid "<strong>Unit:</strong>"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
@@ -209,6 +233,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__total
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
 msgid "Amount"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid ""
+"Amount received (in words): "
+"................................................................"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
@@ -240,6 +272,11 @@ msgid "Approver"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.view_tt99_payroll_sheet_form
+msgid "Assigned when saved"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
 #: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_account_payment__tt99_voucher_attached
 msgid "Attached documents"
 msgstr ""
@@ -254,6 +291,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet_line__bonus
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
 msgid "Bonus"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_voucher_book
+msgid "Book No.:"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
@@ -281,8 +323,18 @@ msgid "Created on"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_voucher_book
+msgid "Credit:"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
 #: model:ir.model.fields,field_description:l10n_vn_tt99_documents.field_l10n_vn_tt99_payroll_sheet__date
 msgid "Date"
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_voucher_book
+msgid "Debit:"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
@@ -322,28 +374,8 @@ msgid "Employee \"%(name)s\" is already in this payroll sheet."
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
-#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
-msgid "Form No.: 01-LDTL"
-msgstr ""
-
-#. module: l10n_vn_tt99_documents
-#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
-msgid "Form No.: 01-TT"
-msgstr ""
-
-#. module: l10n_vn_tt99_documents
-#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
-msgid "Form No.: 01-VT"
-msgstr ""
-
-#. module: l10n_vn_tt99_documents
-#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
-msgid "Form No.: 02-TT"
-msgstr ""
-
-#. module: l10n_vn_tt99_documents
-#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
-msgid "Form No.: 02-VT"
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_document_header
+msgid "Form No.:"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
@@ -381,6 +413,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_in_template
 #: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_warehouse_slip_out_template
 msgid "No."
+msgstr ""
+
+#. module: l10n_vn_tt99_documents
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_voucher_book
+msgid "No.:"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
@@ -433,7 +470,7 @@ msgstr ""
 
 #. module: l10n_vn_tt99_documents
 #: model:ir.model,name:l10n_vn_tt99_documents.model_l10n_vn_tt99_payroll_sheet
-msgid "Payroll Sheet (01-LDTL)"
+msgid "Payroll Sheet (01-LĐTL)"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
@@ -477,7 +514,7 @@ msgstr ""
 
 #. module: l10n_vn_tt99_documents
 #: model:ir.actions.report,name:l10n_vn_tt99_documents.action_report_payroll_sheet
-msgid "Print Payroll Sheet (01-LDTL)"
+msgid "Print Payroll Sheet (01-LĐTL)"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
@@ -626,11 +663,7 @@ msgid "Warehouse receipt"
 msgstr ""
 
 #. module: l10n_vn_tt99_documents
-#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.view_tt99_payroll_sheet_form
-msgid "Assigned when saved"
-msgstr ""
-
-#. module: l10n_vn_tt99_documents
-#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payroll_sheet_template
-msgid "<strong>Sheet No.:</strong>"
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_payment_voucher_template
+#: model_terms:ir.ui.view,arch_db:l10n_vn_tt99_documents.report_receipt_voucher_template
+msgid "original documents"
 msgstr ""

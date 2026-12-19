@@ -6,7 +6,7 @@ from .numbering import is_manager, next_free_document_number, without_forged_def
 
 class PayrollSheet(models.Model):
     _name = 'l10n_vn_tt99.payroll_sheet'
-    _description = 'Payroll Sheet (01-LDTL)'
+    _description = 'Payroll Sheet (01-LĐTL)'
     _order = 'date desc, name'
     _check_company_auto = True
 

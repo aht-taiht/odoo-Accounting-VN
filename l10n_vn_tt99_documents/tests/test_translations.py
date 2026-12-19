@@ -17,7 +17,7 @@ class TestDocumentsTranslations(TransactionCase):
             'action_report_payment_voucher': 'In phiếu chi (02-TT)',
             'action_report_warehouse_slip_in': 'In phiếu nhập kho (01-VT)',
             'action_report_warehouse_slip_out': 'In phiếu xuất kho (02-VT)',
-            'action_report_payroll_sheet': 'In bảng thanh toán tiền lương (01-LDTL)',
+            'action_report_payroll_sheet': 'In bảng thanh toán tiền lương (01-LĐTL)',
         }
         for xmlid, vietnamese in names.items():
             report = self.env.ref(f'l10n_vn_tt99_documents.{xmlid}')

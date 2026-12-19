@@ -44,6 +44,26 @@ class TestVoucherRender(TransactionCase):
         self.assertIn(payment.currency_id.amount_to_text(payment.amount), html)
         self.assertIn('RECEIPT VOUCHER', html)
 
+    def test_receipt_voucher_carries_the_content_of_form_01_tt(self):
+        """Appendix I of TT99, form 01-TT: name and address of the unit, book and number, name and address of the payer,
+        reason, amount in figures and in words, attached documents; signed by the director, the chief accountant, the
+        payer, the preparer and the cashier."""
+        self.partner.write({'street': '12 Le Loi', 'city': 'Hue'})
+        payment = self._receipt()
+        html = self._html('l10n_vn_tt99_documents.action_report_receipt_voucher', payment)
+        for text in (payment.company_id.name, 'TT99 customer', '12 Le Loi', 'Book No.', '99/2025/TT-BTC',
+                     'Director', 'Chief accountant', 'Payer', 'Prepared by', 'Cashier'):
+            self.assertIn(text, html)
+
+    def test_payment_voucher_carries_the_content_of_form_02_tt(self):
+        self.partner.write({'street': '7 Tran Phu', 'city': 'Da Nang'})
+        payment = self.env['account.payment'].create({
+            'payment_type': 'outbound', 'partner_type': 'supplier', 'partner_id': self.partner.id, 'amount': 900_000})
+        html = self._html('l10n_vn_tt99_documents.action_report_payment_voucher', payment)
+        for text in (payment.company_id.name, 'TT99 customer', '7 Tran Phu', 'Book No.', '99/2025/TT-BTC',
+                     'Director', 'Chief accountant', 'Cashier', 'Prepared by', 'Recipient'):
+            self.assertIn(text, html)
+
     def test_payment_voucher_renders_amount_in_words(self):
         payment = self.env['account.payment'].create({
             'payment_type': 'outbound', 'partner_type': 'supplier', 'partner_id': self.partner.id, 'amount': 2_500_000})
@@ -74,6 +94,14 @@ class TestVoucherRender(TransactionCase):
         html = self._html('l10n_vn_tt99_documents.action_report_payroll_sheet', sheet)
         self.assertIn('PAYROLL SHEET', html)
         self.assertIn('01/2026', html)
+
+    def test_payroll_sheet_form_number_is_written_with_its_letters(self):
+        """Appendix I of TT99: the payroll sheet is form 01-LĐTL (the document numbers keep the ASCII prefix 01-LDTL)."""
+        sheet = self.env['l10n_vn_tt99.payroll_sheet'].create({'month': '03/2026'})
+        html = self._html('l10n_vn_tt99_documents.action_report_payroll_sheet', sheet)
+        self.assertIn('Form No.: 01-LĐTL', html)
+        self.assertEqual(self.env.ref('l10n_vn_tt99_documents.action_report_payroll_sheet').name,
+                         'Print Payroll Sheet (01-LĐTL)')
 
     def test_payroll_sheet_print_shows_its_number(self):
         sheet = self.env['l10n_vn_tt99.payroll_sheet'].create({'month': '02/2026'})

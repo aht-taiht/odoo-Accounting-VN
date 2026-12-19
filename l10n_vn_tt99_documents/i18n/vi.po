@@ -42,10 +42,6 @@ msgid "<strong>Attachments:</strong>"
 msgstr "<strong>Kèm theo:</strong>"
 
 #. module: l10n_vn_tt99_documents
-msgid "<strong>Chief accountant</strong>"
-msgstr "<strong>Kế toán trưởng</strong>"
-
-#. module: l10n_vn_tt99_documents
 msgid "<strong>Chief accountant</strong><br/>(Signature, full name)"
 msgstr "<strong>Kế toán trưởng</strong><br/>(Ký, ghi rõ họ tên)"
 
@@ -64,10 +60,6 @@ msgstr "<strong>Phòng ban:</strong>"
 #. module: l10n_vn_tt99_documents
 msgid "<strong>Director</strong>"
 msgstr "<strong>Giám đốc</strong>"
-
-#. module: l10n_vn_tt99_documents
-msgid "<strong>Director</strong><br/>(Signature, full name)"
-msgstr "<strong>Giám đốc</strong><br/>(Ký, ghi rõ họ tên)"
 
 #. module: l10n_vn_tt99_documents
 msgid "<strong>Human resources</strong>"
@@ -96,10 +88,6 @@ msgstr "<strong>Họ tên người nhận tiền:</strong>"
 #. module: l10n_vn_tt99_documents
 msgid "<strong>Payer:</strong>"
 msgstr "<strong>Họ tên người nộp:</strong>"
-
-#. module: l10n_vn_tt99_documents
-msgid "<strong>Prepared by</strong>"
-msgstr "<strong>Người lập</strong>"
 
 #. module: l10n_vn_tt99_documents
 msgid "<strong>Prepared by</strong><br/>(Signature, full name)"
@@ -132,10 +120,6 @@ msgstr "<strong>Thủ kho</strong>"
 #. module: l10n_vn_tt99_documents
 msgid "<strong>Total</strong>"
 msgstr "<strong>Tổng cộng</strong>"
-
-#. module: l10n_vn_tt99_documents
-msgid "<strong>Voucher No.:</strong>"
-msgstr "<strong>Số chứng từ:</strong>"
 
 #. module: l10n_vn_tt99_documents
 msgid "Accounting documents of Circular 99/2025/TT-BTC: receipt and payment vouchers, warehouse slips and payroll sheet"
@@ -218,26 +202,6 @@ msgid "Employee \"%(name)s\" is already in this payroll sheet."
 msgstr "Nhân viên \"%(name)s\" đã có trong bảng lương này."
 
 #. module: l10n_vn_tt99_documents
-msgid "Form No.: 01-LDTL"
-msgstr "Mẫu số: 01-LDTL"
-
-#. module: l10n_vn_tt99_documents
-msgid "Form No.: 01-TT"
-msgstr "Mẫu số: 01-TT"
-
-#. module: l10n_vn_tt99_documents
-msgid "Form No.: 01-VT"
-msgstr "Mẫu số: 01-VT"
-
-#. module: l10n_vn_tt99_documents
-msgid "Form No.: 02-TT"
-msgstr "Mẫu số: 02-TT"
-
-#. module: l10n_vn_tt99_documents
-msgid "Form No.: 02-VT"
-msgstr "Mẫu số: 02-VT"
-
-#. module: l10n_vn_tt99_documents
 msgid "ID"
 msgstr "ID"
 
@@ -282,8 +246,8 @@ msgid "Payment"
 msgstr "Thanh toán"
 
 #. module: l10n_vn_tt99_documents
-msgid "Payroll Sheet (01-LDTL)"
-msgstr "Bảng thanh toán tiền lương (01-LDTL)"
+msgid "Payroll Sheet (01-LĐTL)"
+msgstr "Bảng thanh toán tiền lương (01-LĐTL)"
 
 #. module: l10n_vn_tt99_documents
 msgid "Payroll Sheet Line"
@@ -314,8 +278,8 @@ msgid "Print Payment Voucher (02-TT)"
 msgstr "In phiếu chi (02-TT)"
 
 #. module: l10n_vn_tt99_documents
-msgid "Print Payroll Sheet (01-LDTL)"
-msgstr "In bảng thanh toán tiền lương (01-LDTL)"
+msgid "Print Payroll Sheet (01-LĐTL)"
+msgstr "In bảng thanh toán tiền lương (01-LĐTL)"
 
 #. module: l10n_vn_tt99_documents
 msgid "Print Receipt Voucher (01-TT)"
@@ -456,3 +420,59 @@ msgstr "Tự đánh số khi lưu"
 #. module: l10n_vn_tt99_documents
 msgid "<strong>Sheet No.:</strong>"
 msgstr "<strong>Số phiếu:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "(Issued under Circular No. 99/2025/TT-BTC dated 27/10/2025 of the Ministry of Finance)"
+msgstr "(Ban hành theo Thông tư số 99/2025/TT-BTC ngày 27/10/2025 của Bộ trưởng Bộ Tài chính)"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Address:</strong>"
+msgstr "<strong>Địa chỉ:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Cashier</strong><br/>(Signature, full name)"
+msgstr "<strong>Thủ quỹ</strong><br/>(Ký, họ tên)"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Director</strong><br/>(Signature, full name, seal)"
+msgstr "<strong>Giám đốc</strong><br/>(Ký, họ tên, đóng dấu)"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Payer</strong><br/>(Signature, full name)"
+msgstr "<strong>Người nộp tiền</strong><br/>(Ký, họ tên)"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Recipient</strong><br/>(Signature, full name)"
+msgstr "<strong>Người nhận tiền</strong><br/>(Ký, họ tên)"
+
+#. module: l10n_vn_tt99_documents
+msgid "<strong>Unit:</strong>"
+msgstr "<strong>Đơn vị:</strong>"
+
+#. module: l10n_vn_tt99_documents
+msgid "Amount received (in words): ................................................................"
+msgstr "Đã nhận đủ số tiền (viết bằng chữ): ................................................................"
+
+#. module: l10n_vn_tt99_documents
+msgid "Book No.:"
+msgstr "Quyển số:"
+
+#. module: l10n_vn_tt99_documents
+msgid "Credit:"
+msgstr "Có:"
+
+#. module: l10n_vn_tt99_documents
+msgid "Debit:"
+msgstr "Nợ:"
+
+#. module: l10n_vn_tt99_documents
+msgid "Form No.:"
+msgstr "Mẫu số:"
+
+#. module: l10n_vn_tt99_documents
+msgid "No.:"
+msgstr "Số:"
+
+#. module: l10n_vn_tt99_documents
+msgid "original documents"
+msgstr "chứng từ gốc"

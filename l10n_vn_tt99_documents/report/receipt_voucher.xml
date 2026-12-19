@@ -1,26 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Form 01-TT, Appendix I of Circular 99/2025/TT-BTC -->
     <template id="report_receipt_voucher_template">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
                 <t t-call="web.internal_layout">
                     <div class="page">
+                        <t t-call="l10n_vn_tt99_documents.report_document_header" form_number="'01-TT'"/>
                         <h2 class="text-center">RECEIPT VOUCHER</h2>
-                        <p class="text-center">Form No.: 01-TT</p>
-                        <p><strong>Voucher No.:</strong> <span t-field="doc.tt99_voucher_number"/></p>
-                        <p><strong>Date:</strong> <span t-field="doc.tt99_voucher_date"/></p>
+                        <p class="text-center"><span t-field="doc.tt99_voucher_date"/></p>
+                        <t t-call="l10n_vn_tt99_documents.report_voucher_book"/>
+                        <p><strong>Payer:</strong> <span t-field="doc.partner_id.name"/></p>
+                        <p><strong>Address:</strong>
+                            <span t-field="doc.partner_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": true}'/>
+                        </p>
                         <p><strong>Reason:</strong> <span t-field="doc.tt99_voucher_reason"/></p>
-                        <p><strong>Payer:</strong></p>
                         <p><strong>Amount:</strong> <span t-field="doc.amount" t-options='{"widget": "monetary"}'/></p>
                         <p><strong>In words:</strong> <span t-out="doc.currency_id.amount_to_text(doc.amount)"/></p>
-                        <p><strong>Attachments:</strong> <span t-field="doc.tt99_voucher_attached"/></p>
-                        <table class="table table-borderless">
+                        <p><strong>Attachments:</strong> <span t-field="doc.tt99_voucher_attached"/> original documents</p>
+                        <table class="table table-borderless text-center">
                             <tr>
-                                <td><strong>Prepared by</strong><br/>(Signature, full name)</td>
+                                <td><strong>Director</strong><br/>(Signature, full name, seal)</td>
                                 <td><strong>Chief accountant</strong><br/>(Signature, full name)</td>
-                                <td><strong>Director</strong><br/>(Signature, full name)</td>
+                                <td><strong>Payer</strong><br/>(Signature, full name)</td>
+                                <td><strong>Prepared by</strong><br/>(Signature, full name)</td>
+                                <td><strong>Cashier</strong><br/>(Signature, full name)</td>
                             </tr>
                         </table>
+                        <p class="mt-5">Amount received (in words): ................................................................</p>
                     </div>
                 </t>
             </t>

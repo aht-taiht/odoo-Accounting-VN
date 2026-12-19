@@ -5,8 +5,8 @@
             <t t-foreach="docs" t-as="doc">
                 <t t-call="web.internal_layout">
                     <div class="page">
+                        <t t-call="l10n_vn_tt99_documents.report_document_header" form_number="'01-LĐTL'"/>
                         <h2 class="text-center">PAYROLL SHEET</h2>
-                        <p class="text-center">Form No.: 01-LDTL</p>
                         <p><strong>Sheet No.:</strong> <span t-field="doc.name"/></p>
                         <p><strong>Month/Year:</strong> <span t-field="doc.month"/></p>
                         <p><strong>Department:</strong> <span t-field="doc.department_id.name"/></p>

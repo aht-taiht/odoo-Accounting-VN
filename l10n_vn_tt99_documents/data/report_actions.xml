@@ -33,7 +33,7 @@
     </record>
 
     <record id="action_report_payroll_sheet" model="ir.actions.report">
-        <field name="name">Print Payroll Sheet (01-LDTL)</field>
+        <field name="name">Print Payroll Sheet (01-LĐTL)</field>
         <field name="model">l10n_vn_tt99.payroll_sheet</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">l10n_vn_tt99_documents.report_payroll_sheet_template</field>

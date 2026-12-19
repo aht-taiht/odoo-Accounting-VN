@@ -1,6 +1,6 @@
 {
     'name': 'Vietnam - Thong tu 99 Documents',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'category': 'Accounting/Localizations',
     'summary': 'Accounting documents of Circular 99/2025/TT-BTC: receipt and payment vouchers, warehouse slips and payroll sheet',
     'author': 'RobertHoang',
@@ -15,6 +15,7 @@
         'views/document_views.xml',
         'data/report_actions.xml',
         'data/document_menus.xml',
+        'report/document_header.xml',
         'report/receipt_voucher.xml',
         'report/payment_voucher.xml',
         'report/warehouse_slip_in.xml',

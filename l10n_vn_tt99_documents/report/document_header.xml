@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Appendix I of Circular 99/2025/TT-BTC: every form carries the name and address of the unit, and its form number.
+         Call with `doc` (a record with company_id) in the values and form_number="'01-TT'" on the t-call. -->
+    <template id="report_document_header">
+        <div class="row mb-2">
+            <div class="col-7">
+                <div><strong>Unit:</strong> <span t-field="doc.company_id.name"/></div>
+                <div><strong>Address:</strong>
+                    <span t-field="doc.company_id.partner_id"
+                          t-options='{"widget": "contact", "fields": ["address"], "no_marker": true}'/>
+                </div>
+            </div>
+            <div class="col-5 text-center">
+                <div><strong>Form No.: <t t-out="form_number"/></strong></div>
+                <div style="font-size: 11px; font-style: italic;">(Issued under Circular No. 99/2025/TT-BTC dated 27/10/2025 of the Ministry of Finance)</div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Book (the journal), number and the accounts of a receipt or payment voucher -->
+    <template id="report_voucher_book">
+        <div class="row">
+            <div class="col-8"/>
+            <div class="col-4">
+                <div>Book No.: <span t-field="doc.journal_id.code"/></div>
+                <div>No.: <span t-field="doc.tt99_voucher_number"/></div>
+                <t t-if="doc.move_id">
+                    <div>Debit: <t t-out="', '.join(doc.move_id.line_ids.filtered(lambda l: l.debit).account_id.mapped('code'))"/></div>
+                    <div>Credit: <t t-out="', '.join(doc.move_id.line_ids.filtered(lambda l: l.credit).account_id.mapped('code'))"/></div>
+                </t>
+            </div>
+        </div>
+    </template>
+</odoo>
