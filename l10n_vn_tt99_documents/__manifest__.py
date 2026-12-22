@@ -7,6 +7,7 @@
     'maintainer': 'RobertHoang',
     'website': 'https://innovasol.tech',
     'support': 'support@innovasol.tech',
+    'live_test_url': 'https://odoo20.innovasol.tech',
     'license': 'LGPL-3',
     'depends': ['account', 'stock', 'hr', 'l10n_vn_tt99_core'],
     'data': [
