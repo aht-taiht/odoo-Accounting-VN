@@ -3,7 +3,10 @@
     'version': '19.0.1.0.4',
     'category': 'Accounting/Localizations',
     'description': 'Accounting documents for Thong tu 99/2025/TT-BTC: receipts, payments, warehouse slips, payroll',
-    'author': 'Your Company',
+    'author': 'RobertHoang',
+    'maintainer': 'RobertHoang',
+    'website': 'https://innovasol.tech',
+    'support': 'support@innovasol.tech',
     'depends': ['account', 'stock', 'hr', 'account_asset', 'l10n_vn_tt99_core'],
     'data': [
         'security/ir.model.access.csv',

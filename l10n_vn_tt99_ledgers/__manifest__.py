@@ -3,7 +3,10 @@
     'version': '19.0.1.0.1',
     'category': 'Accounting/Localizations',
     'description': 'Accounting ledgers for Thong tu 99/2025/TT-BTC: S03a General Journal, S02c Cash Book, S07 Sales, S08 Purchase, S10 Receivable, S21 Payable, S31 Bank',
-    'author': 'Your Company',
+    'author': 'RobertHoang',
+    'maintainer': 'RobertHoang',
+    'website': 'https://innovasol.tech',
+    'support': 'support@innovasol.tech',
     'depends': ['account_reports', 'l10n_vn_tt99_core', 'l10n_vn_tt99_counterpart'],
     'data': [
         'security/ir.model.access.csv',

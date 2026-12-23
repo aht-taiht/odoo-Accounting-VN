@@ -3,7 +3,10 @@
     'version': '19.0.1.0.2',
     'category': 'Accounting/Localizations',
     'description': 'Financial reports B01-DN, B02-DN, B03-DN, B09-DN for Thong tu 99/2025/TT-BTC',
-    'author': 'Your Company',
+    'author': 'RobertHoang',
+    'maintainer': 'RobertHoang',
+    'website': 'https://innovasol.tech',
+    'support': 'support@innovasol.tech',
     'depends': ['account_reports', 'l10n_vn_reports', 'l10n_vn_tt99_core'],
     'data': [
         'security/ir.model.access.csv',

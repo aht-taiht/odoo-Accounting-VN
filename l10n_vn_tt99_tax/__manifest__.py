@@ -3,7 +3,10 @@
     'version': '19.0.1.0.3',
     'category': 'Accounting/Localizations',
     'description': 'Tax reports for Thong tu 99/2025/TT-BTC: 01A/GTGT, CIT, PIT',
-    'author': 'Your Company',
+    'author': 'RobertHoang',
+    'maintainer': 'RobertHoang',
+    'website': 'https://innovasol.tech',
+    'support': 'support@innovasol.tech',
     'depends': ['account_reports', 'l10n_vn', 'l10n_vn_reports', 'l10n_vn_tt99_core'],
     'data': [
         'data/form_01a_gtgt.xml',

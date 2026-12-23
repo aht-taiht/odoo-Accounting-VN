@@ -3,7 +3,10 @@
     'version': '19.0.1.0.5',
     'license': 'LGPL-3',
     'category': 'Accounting/Localizations',
-    'author': 'Your Company',
+    'author': 'RobertHoang',
+    'maintainer': 'RobertHoang',
+    'website': 'https://innovasol.tech',
+    'support': 'support@innovasol.tech',
     'summary': 'Tax compliance features: VAT declaration GDT XML export, license fee tracking',
     'depends': [
         'l10n_vn_tt99_tax',

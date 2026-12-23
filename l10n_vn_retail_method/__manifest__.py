@@ -3,7 +3,10 @@
     'version': '19.0.1.0.2',
     'license': 'LGPL-3',
     'category': 'Accounting/Localizations',
-    'author': 'Your Company',
+    'author': 'RobertHoang',
+    'maintainer': 'RobertHoang',
+    'website': 'https://innovasol.tech',
+    'support': 'support@innovasol.tech',
     'summary': 'Tính giá vốn hàng bán theo phương pháp giá bán lẻ — TT 99/2025/TT-BTC',
     'depends': [
         'l10n_vn',
